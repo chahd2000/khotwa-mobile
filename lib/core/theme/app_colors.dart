@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../models/enums.dart';
-
 /// Palette de Khotwa. Chaque couleur garde un seul sens dans toute l'app.
 class AppColors {
   AppColors._();
@@ -36,20 +34,4 @@ class AppColors {
   static const blueSoft = Color(0xFFE4EFF5);
   static const redSoft = Color(0xFFFCE8E9);
   static const greySoft = Color(0xFFEEF1F3);
-
-  /// Couleur d'une probabilité d'affectation.
-  /// « صعيب » reste en gris pour que le rouge ne signifie que « urgent ».
-  static Color chance(AdmissionChance c) => switch (c) {
-        AdmissionChance.sure => green,
-        AdmissionChance.probable => blue,
-        AdmissionChance.uncertain => amber,
-        AdmissionChance.unlikely => faint,
-      };
-
-  static Color chanceSoft(AdmissionChance c) => switch (c) {
-        AdmissionChance.sure => greenSoft,
-        AdmissionChance.probable => blueSoft,
-        AdmissionChance.uncertain => amberSoft,
-        AdmissionChance.unlikely => greySoft,
-      };
 }

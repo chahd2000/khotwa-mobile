@@ -23,6 +23,8 @@
 
 ## Correspondance avec le diagramme de classes
 
+Les lignes marquées 🔜 sont prévues pour la deuxième moitié du projet.
+
 | Paquet UML | Classe UML | Fichier |
 |---|---|---|
 | Authentification | Student, PendingRegistration, VerificationCode, Session | `lib/models/auth_models.dart` |
@@ -33,20 +35,13 @@
 | Profil académique | AcademicProfile, BacProfile, PrepaProfile, LicenceProfile, SubjectGrade | `lib/models/academic_profile.dart` |
 | | BacSection, PrepaTrack | `lib/models/enums.dart` |
 | | FGCalculator | `lib/services/fg_calculator.dart` |
-| Test | OrientationTest, Question, AnswerOption, OptionWeight, TestAttempt, Answer, DomainResult | `lib/models/orientation.dart` |
-| | Domain | `lib/models/reference.dart` |
-| | OrientationService | `lib/services/orientation_service.dart` |
-| Spécialités | Specialty, Institution, AdmissionCriterion, BacCriterion, PrepaCriterion, SpecialtyFilter, SpecialtyMatch | `lib/models/specialty.dart` |
-| | AdmissionChance | `lib/models/enums.dart` |
-| | AdmissionEstimator, BacAdmissionEstimator, PrepaAdmissionEstimator | `lib/services/admission_estimator.dart` |
-| | SpecialtySearchService | `lib/services/specialty_search_service.dart` |
+| Test | OrientationTest, Question, AnswerOption, OptionWeight, TestAttempt, Answer, DomainResult, Domain, OrientationService | 🔜 |
+| Spécialités | Specialty, Institution, AdmissionCriterion, BacCriterion, PrepaCriterion, AdmissionEstimator, SpecialtySearchService… | 🔜 |
 | Contenu | NewsItem, Article, ArticleCategory, ArticleSection, WeeklyTip, Notification (→ `AppNotification`) | `lib/models/content.dart` |
 | | ArticleRead | `LocalDatabase.articleReads` (article → date de lecture) |
 | | ContentService, NotificationService | `lib/services/content_service.dart`, `notification_service.dart` |
-| Documents | DocumentCategory, RequiredPaper, AdminInfo, VaultProgress | `lib/models/documents.dart` |
-| | ChecklistProgress | `LocalDatabase.checkedPapers` (pièce → date où elle a été cochée) |
-| | DocumentVaultService | `lib/services/document_vault_service.dart` |
-| Profil | UserSettings, HelpEntry, ProfileSummary | `lib/models/profile.dart` |
+| Documents | DocumentCategory, RequiredPaper, AdminInfo, ChecklistProgress, VaultProgress, DocumentVaultService | 🔜 |
+| Profil | UserSettings, ProfileSummary (HelpEntry 🔜) | `lib/models/profile.dart` |
 | | ProfileService | `lib/services/profile_service.dart` |
 
 `Notification` est renommée `AppNotification`, parce que Flutter a déjà une classe `Notification`.
@@ -62,8 +57,8 @@ Les diagrammes de classes d'origine sont dans [docs/uml/](uml/).
 | Accueil et notifications | `HomeScreen`, `PageHeader` (pastille), `showNotificationsSheet` (tout marquer lu) |
 | Actualités | `NewsScreen` (`getNews` : urgentes d'abord) → `NewsDetailScreen` (source) |
 | Conseils, marquer comme lu | `TipsScreen` → `ArticleScreen` → `ContentService.markAsRead` (une seule fois, + points) |
-| Test et spécialités | `openOrientation` → `TestScreen` → `ResultsScreen` → `SpecialtiesScreen` |
-| Coffre de documents | `VaultScreen` → `ChecklistScreen` → `DocumentVaultService.toggleItem` |
+| Test et spécialités | 🔜 (écran « قيد التطوير » depuis l'accueil) |
+| Coffre de documents | 🔜 (onglet « قيد التطوير ») |
 | Profil et déconnexion | `ProfileScreen` → `showConfirmSheet` → `AuthService.logout` (session invalidée) |
 
 ## Règles du code e-mail

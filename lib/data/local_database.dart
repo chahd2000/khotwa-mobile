@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import '../models/auth_models.dart';
-import '../models/orientation.dart';
 import '../models/profile.dart';
 import 'key_value_store.dart';
 
@@ -152,23 +151,13 @@ class LocalDatabase {
 
   // ------------------------------------------- Données par étudiant
   static const _articleReads = 'kh_reads_';
-  static const _checklist = 'kh_checklist_';
   static const _notifRead = 'kh_notif_read_';
   static const _settings = 'kh_settings_';
-  static const _attempts = 'kh_attempts_';
-  static const _choices = 'kh_choices_';
-  static const _favorites = 'kh_favorites_';
-  static const _mbti = 'kh_mbti_';
 
   static const _perStudentKeys = [
     _articleReads,
-    _checklist,
     _notifRead,
     _settings,
-    _attempts,
-    _choices,
-    _favorites,
-    _mbti,
   ];
 
   /// ArticleRead : identifiant de l'article → date de lecture.
@@ -179,15 +168,6 @@ class LocalDatabase {
 
   Future<void> saveArticleReads(int studentId, Map<int, DateTime> reads) => store.writeJson(
       '$_articleReads$studentId', reads.map((k, v) => MapEntry('$k', v.toIso8601String())));
-
-  /// ChecklistProgress : identifiant de la pièce → date où elle a été cochée.
-  Future<Map<int, DateTime>> checkedPapers(int studentId) async {
-    final raw = await store.readJson('$_checklist$studentId') as Map? ?? const {};
-    return raw.map((k, v) => MapEntry(int.parse(k as String), DateTime.parse(v as String)));
-  }
-
-  Future<void> saveCheckedPapers(int studentId, Map<int, DateTime> papers) => store.writeJson(
-      '$_checklist$studentId', papers.map((k, v) => MapEntry('$k', v.toIso8601String())));
 
   Future<Set<String>> readNotificationIds(int studentId) async {
     final raw = await store.readJson('$_notifRead$studentId') as List? ?? const [];
@@ -206,37 +186,6 @@ class LocalDatabase {
 
   Future<void> saveSettings(int studentId, UserSettings s) =>
       store.writeJson('$_settings$studentId', s.toJson());
-
-  Future<List<TestAttempt>> attempts(int studentId) async {
-    final raw = await store.readJson('$_attempts$studentId') as List? ?? const [];
-    return raw.map((a) => TestAttempt.fromJson(Map<String, dynamic>.from(a as Map))).toList();
-  }
-
-  Future<void> addAttempt(int studentId, TestAttempt attempt) async {
-    final all = await attempts(studentId)
-      ..add(attempt);
-    await store.writeJson('$_attempts$studentId', all.map((a) => a.toJson()).toList());
-  }
-
-  Future<List<String>> choices(int studentId) async {
-    final raw = await store.readJson('$_choices$studentId') as List? ?? const [];
-    return raw.cast<String>().toList();
-  }
-
-  Future<void> saveChoices(int studentId, List<String> ids) =>
-      store.writeJson('$_choices$studentId', ids);
-
-  Future<Set<int>> favorites(int studentId) async {
-    final raw = await store.readJson('$_favorites$studentId') as List? ?? const [];
-    return raw.cast<int>().toSet();
-  }
-
-  Future<void> saveFavorites(int studentId, Set<int> ids) =>
-      store.writeJson('$_favorites$studentId', ids.toList());
-
-  Future<String?> mbtiType(int studentId) => store.read('$_mbti$studentId');
-
-  Future<void> saveMbtiType(int studentId, String code) => store.write('$_mbti$studentId', code);
 }
 
 String normalizeEmail(String email) => email.trim().toLowerCase();

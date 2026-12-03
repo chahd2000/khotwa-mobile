@@ -49,11 +49,8 @@ class _NewsScreenState extends State<NewsScreen> {
     }).toList();
 
     return SafeArea(
-      child: FutureBuilder<Set<int>>(
-        key: ValueKey(state.version),
-        future: state.content.favorites(student),
-        builder: (context, snap) {
-          final favs = snap.data ?? const <int>{};
+      child: Builder(
+        builder: (context) {
           return ListView(
             padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
             children: [
@@ -105,7 +102,7 @@ class _NewsScreenState extends State<NewsScreen> {
                   icon: Icons.search_off,
                   text: 'ما فماش عروض بالفلاتر هاذم. شيل «على قد مستواي» ولا بدّل البحث.',
                 ),
-              for (final n in list) NewsCard(item: n, favorite: favs.contains(n.id)),
+              for (final n in list) NewsCard(item: n),
               const ExampleNote('الأخبار أمثلة من النسخة التجريبية. تثبّت ديما من المصدر الرسمي وتاريخ النشر.'),
             ],
           );
@@ -127,10 +124,9 @@ class _NewsScreenState extends State<NewsScreen> {
 
 /// Carte d'actualité : badge urgent, source et date.
 class NewsCard extends StatelessWidget {
-  const NewsCard({super.key, required this.item, this.favorite = false});
+  const NewsCard({super.key, required this.item});
 
   final NewsItem item;
-  final bool favorite;
 
   @override
   Widget build(BuildContext context) {
@@ -147,8 +143,6 @@ class NewsCard extends StatelessWidget {
             children: [
               if (urgent) const Padding(padding: EdgeInsetsDirectional.only(end: 6), child: Pill.red('عاجل')),
               Pill.blue(item.categoryName),
-              const Spacer(),
-              if (favorite) const Icon(Icons.bookmark, color: AppColors.blue, size: 18),
             ],
           ),
           const SizedBox(height: 8),

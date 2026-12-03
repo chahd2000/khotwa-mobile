@@ -1,0 +1,159 @@
+[
+ {
+  "id": 1,
+  "title": "منحة تفوّق لماستر في أوروبا (مثال)",
+  "summary": "تغطية المصاريف ومنحة شهرية لماستر في الخارج.",
+  "requiredDocs": [
+   "كشوفات النقاط",
+   "رسالة تحفيزية",
+   "شهادة في اللغة"
+  ],
+  "source": "برنامج المنح الدولية",
+  "sourceUrl": null,
+  "publishedAt": "2026-11-10",
+  "verifiedAt": "2026-11-10",
+  "deadline": "2026-12-15",
+  "category": "etranger",
+  "categoryName": "القراية في الخارج",
+  "levels": [
+   "BAC",
+   "PREPA",
+   "LICENCE"
+  ],
+  "urgent": false,
+  "isExample": true
+ },
+ {
+  "id": 2,
+  "title": "تبادل جامعي لسداسي واحد (مثال)",
+  "summary": "سداسي في جامعة شريكة مع معادلة الأرصدة.",
+  "requiredDocs": [
+   "كشوفات النقاط",
+   "مشروع الدراسة"
+  ],
+  "source": "العلاقات الدولية في جامعتك",
+  "sourceUrl": null,
+  "publishedAt": "2026-11-10",
+  "verifiedAt": "2026-11-10",
+  "deadline": "2027-02-28",
+  "category": "etranger",
+  "categoryName": "القراية في الخارج",
+  "levels": [
+   "PREPA",
+   "LICENCE"
+  ],
+  "urgent": false,
+  "isExample": true
+ },
+ {
+  "id": 3,
+  "title": "مناظرة على الملف : من الإجازة لدورة مهندس (مثال)",
+  "summary": "الدخول لدورة مهندس لأصحاب الإجازة.",
+  "requiredDocs": [
+   "كشوفات النقاط",
+   "CV",
+   "نسخة من بطاقة التعريف"
+  ],
+  "source": "مدرسة مهندسين",
+  "sourceUrl": null,
+  "publishedAt": "2026-11-10",
+  "verifiedAt": "2026-11-10",
+  "deadline": "2026-12-20",
+  "category": "ingenieur",
+  "categoryName": "من الإجازة للهندسة",
+  "levels": [
+   "LICENCE"
+  ],
+  "urgent": false,
+  "isExample": true
+ },
+ {
+  "id": 4,
+  "title": "جسر من الإجازة للهندسة في الإعلامية (مثال)",
+  "summary": "سنة تأهيلية وبعدها الدخول لدورة مهندس.",
+  "requiredDocs": [
+   "شهادة الإجازة",
+   "رسالة تحفيزية"
+  ],
+  "source": "مدرسة مهندسين",
+  "sourceUrl": null,
+  "publishedAt": "2026-11-10",
+  "verifiedAt": "2026-11-10",
+  "deadline": "2027-01-31",
+  "category": "ingenieur",
+  "categoryName": "من الإجازة للهندسة",
+  "levels": [
+   "LICENCE"
+  ],
+  "urgent": false,
+  "isExample": true
+ },
+ {
+  "id": 5,
+  "title": "مناظرة انتداب أعوان الحرس الوطني (مثال)",
+  "summary": "انتداب بمناظرة عمومية مع اختبارات كتابية وبدنية.",
+  "requiredDocs": [
+   "نسخة من بطاقة التعريف",
+   "مضمون ولادة",
+   "شهادة طبية"
+  ],
+  "source": "وزارة الداخلية",
+  "sourceUrl": null,
+  "publishedAt": "2026-11-10",
+  "verifiedAt": "2026-11-10",
+  "deadline": "2027-01-10",
+  "category": "securite",
+  "categoryName": "مناظرات الأمن",
+  "levels": [
+   "BAC",
+   "LICENCE"
+  ],
+  "urgent": false,
+  "isExample": true
+ },
+ {
+  "id": 6,
+  "title": "مناظرة الشرطة Chorta (مثال)",
+  "summary": "تسجيل في الأنترنت وبعدها اختبارات الانتقاء.",
+  "requiredDocs": [
+   "نسخة من بطاقة التعريف",
+   "الشهادة",
+   "صور شمسية"
+  ],
+  "source": "وزارة الداخلية",
+  "sourceUrl": null,
+  "publishedAt": "2026-11-10",
+  "verifiedAt": "2026-11-10",
+  "deadline": "2026-12-28",
+  "category": "securite",
+  "categoryName": "مناظرات الأمن",
+  "levels": [
+   "BAC",
+   "LICENCE"
+  ],
+  "urgent": false,
+  "isExample": true
+ },
+ {
+  "id": 7,
+  "title": "مناظرة الديوانة (مثال)",
+  "summary": "مناظرة تسكّرت، حطيناها باش تشوف كيفاش تظهر حالة «تسكّرت».",
+  "requiredDocs": [
+   "نسخة من بطاقة التعريف",
+   "الشهادة"
+  ],
+  "source": "الإدارة العامة للديوانة",
+  "sourceUrl": null,
+  "publishedAt": "2026-11-10",
+  "verifiedAt": "2026-11-10",
+  "deadline": "2026-10-30",
+  "category": "securite",
+  "categoryName": "مناظرات الأمن",
+  "levels": [
+   "BAC",
+   "LICENCE"
+  ],
+  "urgent": false,
+  "isExample": true
+ }
+]

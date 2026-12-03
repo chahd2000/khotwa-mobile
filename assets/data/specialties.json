@@ -1,0 +1,2118 @@
+{
+ "isExample": true,
+ "bac": [
+  {
+   "id": "10301",
+   "name": "الإجازة في علوم التصرف",
+   "domainCode": "ges",
+   "institution": {
+    "name": "IHEC Carthage",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "lettres",
+     "minScore": 116.51,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 156.92,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 151.14,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "economie-gestion",
+     "minScore": 142.34,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 149.13,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 141.78,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10306",
+   "name": "الإجازة في علوم التصرف",
+   "domainCode": "ges",
+   "institution": {
+    "name": "FSEG Tunis",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 131.59,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 125.09,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "economie-gestion",
+     "minScore": 114.66,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 124.21,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 124.66,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10308",
+   "name": "الإجازة في المحاسبة",
+   "domainCode": "ges",
+   "institution": {
+    "name": "IHEC Carthage",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 134.91,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 126.25,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "economie-gestion",
+     "minScore": 123.7,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 125.25,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 123.38,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10309",
+   "name": "الإجازة في إعلامية التصرف",
+   "domainCode": "ges",
+   "institution": {
+    "name": "IHEC Carthage",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 147.82,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 143.47,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "economie-gestion",
+     "minScore": 138.94,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 140.42,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 136.47,
+     "formula": "FG",
+     "extraCoefficients": {},
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10801",
+   "name": "الطب",
+   "domainCode": "san",
+   "institution": {
+    "name": "Fac. Médecine Tunis",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 205.51,
+     "formula": "FG + 0.5×M + 0.5×SP + 0.5×SVT + 0.5×F + 0.5×Ang",
+     "extraCoefficients": {
+      "M": 0.5,
+      "SP": 0.5,
+      "SVT": 0.5,
+      "F": 0.5,
+      "Ang": 0.5
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 202.5,
+     "formula": "FG + 0.5×M + 0.5×SP + 0.5×SVT + 0.5×F + 0.5×Ang",
+     "extraCoefficients": {
+      "M": 0.5,
+      "SP": 0.5,
+      "SVT": 0.5,
+      "F": 0.5,
+      "Ang": 0.5
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "40801",
+   "name": "الطب",
+   "domainCode": "san",
+   "institution": {
+    "name": "Fac. Médecine Monastir",
+    "city": "المنستير",
+    "region": "monastir",
+    "regionGroup": "monastir",
+    "type": "university"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 201.39,
+     "formula": "FG + 0.5×M + 0.5×SP + 0.5×SVT + 0.5×F + 0.5×Ang",
+     "extraCoefficients": {
+      "M": 0.5,
+      "SP": 0.5,
+      "SVT": 0.5,
+      "F": 0.5,
+      "Ang": 0.5
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 200.68,
+     "formula": "FG + 0.5×M + 0.5×SP + 0.5×SVT + 0.5×F + 0.5×Ang",
+     "extraCoefficients": {
+      "M": 0.5,
+      "SP": 0.5,
+      "SVT": 0.5,
+      "F": 0.5,
+      "Ang": 0.5
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10201",
+   "name": "القانون العام",
+   "domainCode": "dro",
+   "institution": {
+    "name": "FDSPT El Manar",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "lettres",
+     "minScore": 138.94,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 143.54,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 147.25,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "economie-gestion",
+     "minScore": 124.22,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 148.62,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 140.53,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sport",
+     "minScore": 146.97,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10202",
+   "name": "القانون الخاص",
+   "domainCode": "dro",
+   "institution": {
+    "name": "FDSPT El Manar",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "lettres",
+     "minScore": 140.07,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 155.34,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 147.82,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "economie-gestion",
+     "minScore": 127.08,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 144.69,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 140.42,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sport",
+     "minScore": 167.07,
+     "formula": "FG + AR + F",
+     "extraCoefficients": {
+      "AR": 1.0,
+      "F": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10601",
+   "name": "رياضيات-فيزياء (MP)",
+   "domainCode": "ing",
+   "institution": {
+    "name": "IPEIT Montfleury",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 167.8,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 169.39,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 172.07,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10602",
+   "name": "رياضيات-فيزياء (MP)",
+   "domainCode": "ing",
+   "institution": {
+    "name": "IPEIEM El Manar",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 171.65,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 174.16,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 176.29,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10611",
+   "name": "فيزياء-كيمياء (PC)",
+   "domainCode": "ing",
+   "institution": {
+    "name": "IPEIT Montfleury",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 149.49,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 156.92,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10612",
+   "name": "فيزياء-كيمياء (PC)",
+   "domainCode": "ing",
+   "institution": {
+    "name": "IPEIEM El Manar",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 149.1,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 155.8,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10621",
+   "name": "تكنولوجيا (PT)",
+   "domainCode": "ing",
+   "institution": {
+    "name": "IPEIT Montfleury",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 158.93,
+     "formula": "FG + M + SP + TE",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0,
+      "TE": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10622",
+   "name": "تكنولوجيا (PT)",
+   "domainCode": "ing",
+   "institution": {
+    "name": "IPEIEM El Manar",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 159.43,
+     "formula": "FG + M + SP + TE",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0,
+      "TE": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10501",
+   "name": "الإجازة في الرياضيات",
+   "domainCode": "sci",
+   "institution": {
+    "name": "FST Tunis",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 111.78,
+     "formula": "FG + M",
+     "extraCoefficients": {
+      "M": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 121.65,
+     "formula": "FG + M",
+     "extraCoefficients": {
+      "M": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 135.75,
+     "formula": "FG + M",
+     "extraCoefficients": {
+      "M": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 125.92,
+     "formula": "FG + M",
+     "extraCoefficients": {
+      "M": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10502",
+   "name": "الإجازة في الفيزياء",
+   "domainCode": "sci",
+   "institution": {
+    "name": "FST Tunis",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 105.77,
+     "formula": "FG + SP",
+     "extraCoefficients": {
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 109.16,
+     "formula": "FG + SP",
+     "extraCoefficients": {
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 119.3,
+     "formula": "FG + SP",
+     "extraCoefficients": {
+      "SP": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10514",
+   "name": "الإجازة في علوم الإعلامية",
+   "domainCode": "inf",
+   "institution": {
+    "name": "FST Tunis",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 176.96,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 170.72,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 164.08,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 167.26,
+     "formula": "FG + M + ALGO",
+     "extraCoefficients": {
+      "M": 1.0,
+      "ALGO": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10517",
+   "name": "الإجازة في هندسة نظم الإعلامية",
+   "domainCode": "inf",
+   "institution": {
+    "name": "FST Tunis",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 160.26,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 158.13,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 155.81,
+     "formula": "FG + M + SP",
+     "extraCoefficients": {
+      "M": 1.0,
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 153.25,
+     "formula": "FG + M + ALGO",
+     "extraCoefficients": {
+      "M": 1.0,
+      "ALGO": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10701",
+   "name": "تكنولوجيا الإعلامية",
+   "domainCode": "inf",
+   "institution": {
+    "name": "ISET Radès",
+    "city": "بن عروس",
+    "region": "ben-arous",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 128.05,
+     "formula": "FG + M",
+     "extraCoefficients": {
+      "M": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 135.42,
+     "formula": "FG + M",
+     "extraCoefficients": {
+      "M": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "economie-gestion",
+     "minScore": 106.59,
+     "formula": "FG + M",
+     "extraCoefficients": {
+      "M": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 123.51,
+     "formula": "FG + M",
+     "extraCoefficients": {
+      "M": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 115.4,
+     "formula": "FG + ALGO",
+     "extraCoefficients": {
+      "ALGO": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10702",
+   "name": "تكنولوجيا الإعلامية",
+   "domainCode": "inf",
+   "institution": {
+    "name": "ISET Charguia",
+    "city": "أريانة",
+    "region": "ariana",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 140.42,
+     "formula": "FG + M",
+     "extraCoefficients": {
+      "M": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 144.84,
+     "formula": "FG + M",
+     "extraCoefficients": {
+      "M": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "economie-gestion",
+     "minScore": 110.22,
+     "formula": "FG + M",
+     "extraCoefficients": {
+      "M": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 132.4,
+     "formula": "FG + M",
+     "extraCoefficients": {
+      "M": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 126.94,
+     "formula": "FG + ALGO",
+     "extraCoefficients": {
+      "ALGO": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10722",
+   "name": "الهندسة الكهربائية",
+   "domainCode": "ing",
+   "institution": {
+    "name": "ISET Radès",
+    "city": "بن عروس",
+    "region": "ben-arous",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 108.05,
+     "formula": "FG + SP",
+     "extraCoefficients": {
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 104.24,
+     "formula": "FG + SP",
+     "extraCoefficients": {
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 109.75,
+     "formula": "FG + TE",
+     "extraCoefficients": {
+      "TE": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 102.71,
+     "formula": "FG + SP",
+     "extraCoefficients": {
+      "SP": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10744",
+   "name": "الهندسة الميكانيكية",
+   "domainCode": "ing",
+   "institution": {
+    "name": "ISET Radès",
+    "city": "بن عروس",
+    "region": "ben-arous",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 115.63,
+     "formula": "FG + SP",
+     "extraCoefficients": {
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 103.57,
+     "formula": "FG + SP",
+     "extraCoefficients": {
+      "SP": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 108.4,
+     "formula": "FG + TE",
+     "extraCoefficients": {
+      "TE": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10101",
+   "name": "الإجازة في العربية",
+   "domainCode": "let",
+   "institution": {
+    "name": "FSHST (Faculté du 9 Avril)",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "lettres",
+     "minScore": 99.87,
+     "formula": "FG + AR",
+     "extraCoefficients": {
+      "AR": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 122.11,
+     "formula": "FG + AR",
+     "extraCoefficients": {
+      "AR": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "economie-gestion",
+     "minScore": 92.35,
+     "formula": "FG + AR",
+     "extraCoefficients": {
+      "AR": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 117.42,
+     "formula": "FG + AR",
+     "extraCoefficients": {
+      "AR": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10102",
+   "name": "الإجازة في الإنجليزية",
+   "domainCode": "let",
+   "institution": {
+    "name": "FSHST (Faculté du 9 Avril)",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "lettres",
+     "minScore": 104.79,
+     "formula": "FG + ANG",
+     "extraCoefficients": {
+      "Ang": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 136.07,
+     "formula": "FG + ANG",
+     "extraCoefficients": {
+      "Ang": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 124.25,
+     "formula": "FG + ANG",
+     "extraCoefficients": {
+      "Ang": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "economie-gestion",
+     "minScore": 81.2,
+     "formula": "FG + ANG",
+     "extraCoefficients": {
+      "Ang": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 127.63,
+     "formula": "FG + ANG",
+     "extraCoefficients": {
+      "Ang": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 131.53,
+     "formula": "FG + ANG",
+     "extraCoefficients": {
+      "Ang": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sport",
+     "minScore": 147.63,
+     "formula": "FG + ANG",
+     "extraCoefficients": {
+      "Ang": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10124",
+   "name": "الإجازة في علم النفس",
+   "domainCode": "ens",
+   "institution": {
+    "name": "FSHST (Faculté du 9 Avril)",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "lettres",
+     "minScore": 120.77,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 136.68,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 134.81,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "economie-gestion",
+     "minScore": 111.7,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 134.62,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 132.89,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sport",
+     "minScore": 141.79,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    }
+   ]
+  },
+  {
+   "id": "10125",
+   "name": "الإجازة في علم الاجتماع",
+   "domainCode": "ens",
+   "institution": {
+    "name": "FSHST (Faculté du 9 Avril)",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "university"
+   },
+   "geoBonus": true,
+   "criteria": [
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "lettres",
+     "minScore": 105.62,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "mathematiques",
+     "minScore": 134.65,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-experimentales",
+     "minScore": 120.41,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "economie-gestion",
+     "minScore": 98.81,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-techniques",
+     "minScore": 122.42,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sciences-informatique",
+     "minScore": 118.49,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    },
+    {
+     "type": "BAC",
+     "year": 2025,
+     "section": "sport",
+     "minScore": 131.65,
+     "formula": "FG + PH",
+     "extraCoefficients": {
+      "PH": 1.0
+     },
+     "seats": null
+    }
+   ]
+  }
+ ],
+ "prepa": [
+  {
+   "id": "ept",
+   "name": "EPT",
+   "domainCodes": [
+    "inf",
+    "ele",
+    "ind"
+   ],
+   "institution": {
+    "name": "مدرسة بوليتقنية تونس (La Marsa)",
+    "city": "La Marsa",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "engineering-school"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "MP",
+     "maxRank": 43,
+     "firstRank": null,
+     "seats": 20,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PC",
+     "maxRank": 32,
+     "firstRank": null,
+     "seats": 20,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PT",
+     "maxRank": 11,
+     "firstRank": null,
+     "seats": 10,
+     "estimated": false
+    }
+   ]
+  },
+  {
+   "id": "supcom",
+   "name": "SUP'COM",
+   "domainCodes": [
+    "ele",
+    "inf"
+   ],
+   "institution": {
+    "name": "المدرسة العليا للاتصالات بتونس (أريانة)",
+    "city": "أريانة",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "engineering-school"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "MP",
+     "maxRank": 169,
+     "firstRank": null,
+     "seats": 98,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PC",
+     "maxRank": 84,
+     "firstRank": null,
+     "seats": 44,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PT",
+     "maxRank": 32,
+     "firstRank": null,
+     "seats": 20,
+     "estimated": false
+    }
+   ]
+  },
+  {
+   "id": "ensi",
+   "name": "ENSI",
+   "domainCodes": [
+    "inf"
+   ],
+   "institution": {
+    "name": "المدرسة الوطنية لعلوم الإعلامية (منوبة)",
+    "city": "منوبة",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "engineering-school"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "MP",
+     "maxRank": 367,
+     "firstRank": null,
+     "seats": 150,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PC",
+     "maxRank": 89,
+     "firstRank": null,
+     "seats": 25,
+     "estimated": true
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PT",
+     "maxRank": 55,
+     "firstRank": null,
+     "seats": 25,
+     "estimated": true
+    }
+   ]
+  },
+  {
+   "id": "enit-techniques-avancees",
+   "name": "ENIT — تقنيات متقدمة",
+   "domainCodes": [
+    "ind"
+   ],
+   "institution": {
+    "name": "المدرسة الوطنية للمهندسين بتونس",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "engineering-school"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PC",
+     "maxRank": 3,
+     "firstRank": 1,
+     "seats": 2,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PT",
+     "maxRank": 1,
+     "firstRank": null,
+     "seats": 1,
+     "estimated": false
+    }
+   ]
+  },
+  {
+   "id": "enit-modelisation-pour-l-indu",
+   "name": "ENIT — النمذجة للصناعة والخدمات",
+   "domainCodes": [
+    "ind",
+    "inf"
+   ],
+   "institution": {
+    "name": "المدرسة الوطنية للمهندسين بتونس",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "engineering-school"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "MP",
+     "maxRank": 259,
+     "firstRank": 41,
+     "seats": 25,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PC",
+     "maxRank": 82,
+     "firstRank": null,
+     "seats": 1,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PT",
+     "maxRank": 19,
+     "firstRank": null,
+     "seats": 1,
+     "estimated": false
+    }
+   ]
+  },
+  {
+   "id": "enit-informatique",
+   "name": "ENIT — الإعلامية",
+   "domainCodes": [
+    "inf"
+   ],
+   "institution": {
+    "name": "المدرسة الوطنية للمهندسين بتونس",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "engineering-school"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "MP",
+     "maxRank": 442,
+     "firstRank": 187,
+     "seats": 32,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PC",
+     "maxRank": 127,
+     "firstRank": 110,
+     "seats": 10,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PT",
+     "maxRank": 98,
+     "firstRank": 56,
+     "seats": 9,
+     "estimated": false
+    }
+   ]
+  },
+  {
+   "id": "enit-telecommunications",
+   "name": "ENIT — الاتصالات",
+   "domainCodes": [
+    "ele"
+   ],
+   "institution": {
+    "name": "المدرسة الوطنية للمهندسين بتونس",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "engineering-school"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "MP",
+     "maxRank": 487,
+     "firstRank": 249,
+     "seats": 26,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PC",
+     "maxRank": 146,
+     "firstRank": 105,
+     "seats": 16,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PT",
+     "maxRank": 117,
+     "firstRank": 36,
+     "seats": 9,
+     "estimated": false
+    }
+   ]
+  },
+  {
+   "id": "enit-genie-industriel",
+   "name": "ENIT — الهندسة الصناعية",
+   "domainCodes": [
+    "ind"
+   ],
+   "institution": {
+    "name": "المدرسة الوطنية للمهندسين بتونس",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "engineering-school"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "MP",
+     "maxRank": 527,
+     "firstRank": 217,
+     "seats": 40,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PC",
+     "maxRank": 208,
+     "firstRank": 62,
+     "seats": 25,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PT",
+     "maxRank": 55,
+     "firstRank": 34,
+     "seats": 6,
+     "estimated": false
+    }
+   ]
+  },
+  {
+   "id": "enit-genie-electrique",
+   "name": "ENIT — الهندسة الكهربائية",
+   "domainCodes": [
+    "ele"
+   ],
+   "institution": {
+    "name": "المدرسة الوطنية للمهندسين بتونس",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "engineering-school"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "MP",
+     "maxRank": 781,
+     "firstRank": 208,
+     "seats": 39,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PC",
+     "maxRank": 289,
+     "firstRank": 194,
+     "seats": 12,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PT",
+     "maxRank": 175,
+     "firstRank": 74,
+     "seats": 17,
+     "estimated": false
+    }
+   ]
+  },
+  {
+   "id": "enit-genie-mecanique",
+   "name": "ENIT — الهندسة الميكانيكية",
+   "domainCodes": [
+    "mec"
+   ],
+   "institution": {
+    "name": "المدرسة الوطنية للمهندسين بتونس",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "engineering-school"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "MP",
+     "maxRank": 878,
+     "firstRank": 71,
+     "seats": 22,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PC",
+     "maxRank": 355,
+     "firstRank": 77,
+     "seats": 11,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PT",
+     "maxRank": 305,
+     "firstRank": 64,
+     "seats": 19,
+     "estimated": false
+    }
+   ]
+  },
+  {
+   "id": "enit-genie-hydraulique-et-env",
+   "name": "ENIT — الهندسة الهيدروليكية والبيئة",
+   "domainCodes": [
+    "civ"
+   ],
+   "institution": {
+    "name": "المدرسة الوطنية للمهندسين بتونس",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "engineering-school"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "MP",
+     "maxRank": 1276,
+     "firstRank": 1080,
+     "seats": 5,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PC",
+     "maxRank": 700,
+     "firstRank": 479,
+     "seats": 6,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PT",
+     "maxRank": 602,
+     "firstRank": 498,
+     "seats": 5,
+     "estimated": false
+    }
+   ]
+  },
+  {
+   "id": "enit-genie-civil",
+   "name": "ENIT — الهندسة المدنية",
+   "domainCodes": [
+    "civ"
+   ],
+   "institution": {
+    "name": "المدرسة الوطنية للمهندسين بتونس",
+    "city": "تونس",
+    "region": "tunis",
+    "regionGroup": "grand-tunis",
+    "type": "engineering-school"
+   },
+   "geoBonus": false,
+   "criteria": [
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "MP",
+     "maxRank": 1316,
+     "firstRank": 597,
+     "seats": 22,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PC",
+     "maxRank": 719,
+     "firstRank": 590,
+     "seats": 18,
+     "estimated": false
+    },
+    {
+     "type": "PREPA",
+     "year": 2025,
+     "track": "PT",
+     "maxRank": 579,
+     "firstRank": 176,
+     "seats": 9,
+     "estimated": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "tunis",
+  "name": "تونس",
+  "group": "grand-tunis"
+ },
+ {
+  "id": "ariana",
+  "name": "أريانة",
+  "group": "grand-tunis"
+ },
+ {
+  "id": "ben-arous",
+  "name": "بن عروس",
+  "group": "grand-tunis"
+ },
+ {
+  "id": "manouba",
+  "name": "منوبة",
+  "group": "grand-tunis"
+ },
+ {
+  "id": "nabeul",
+  "name": "نابل",
+  "group": "nabeul"
+ },
+ {
+  "id": "zaghouan",
+  "name": "زغوان",
+  "group": "zaghouan"
+ },
+ {
+  "id": "bizerte",
+  "name": "بنزرت",
+  "group": "bizerte"
+ },
+ {
+  "id": "beja",
+  "name": "باجة",
+  "group": "beja"
+ },
+ {
+  "id": "jendouba",
+  "name": "جندوبة",
+  "group": "jendouba"
+ },
+ {
+  "id": "kef",
+  "name": "الكاف",
+  "group": "kef"
+ },
+ {
+  "id": "siliana",
+  "name": "سليانة",
+  "group": "siliana"
+ },
+ {
+  "id": "sousse",
+  "name": "سوسة",
+  "group": "sousse"
+ },
+ {
+  "id": "monastir",
+  "name": "المنستير",
+  "group": "monastir"
+ },
+ {
+  "id": "mahdia",
+  "name": "المهدية",
+  "group": "mahdia"
+ },
+ {
+  "id": "sfax",
+  "name": "صفاقس",
+  "group": "sfax"
+ },
+ {
+  "id": "kairouan",
+  "name": "القيروان",
+  "group": "kairouan"
+ },
+ {
+  "id": "kasserine",
+  "name": "القصرين",
+  "group": "kasserine"
+ },
+ {
+  "id": "sidi-bouzid",
+  "name": "سيدي بوزيد",
+  "group": "sidi-bouzid"
+ },
+ {
+  "id": "gabes",
+  "name": "قابس",
+  "group": "gabes"
+ },
+ {
+  "id": "medenine",
+  "name": "مدنين",
+  "group": "medenine"
+ },
+ {
+  "id": "tataouine",
+  "name": "تطاوين",
+  "group": "tataouine"
+ },
+ {
+  "id": "kebili",
+  "name": "قبلي",
+  "group": "kebili"
+ },
+ {
+  "id": "tozeur",
+  "name": "توزر",
+  "group": "tozeur"
+ },
+ {
+  "id": "gafsa",
+  "name": "قفصة",
+  "group": "gafsa"
+ }
+]

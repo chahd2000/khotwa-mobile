@@ -1,0 +1,189 @@
+{
+ "subjects": {
+  "MG": "المعدل العام",
+  "AR": "عربية",
+  "PH": "فلسفة",
+  "HG": "تاريخ وجغرافيا",
+  "F": "فرنسية",
+  "Ang": "إنجليزية",
+  "M": "رياضيات",
+  "SP": "علوم فيزيائية",
+  "SVT": "علوم الحياة والأرض",
+  "Ec": "اقتصاد",
+  "Ge": "تصرف",
+  "TE": "تكنولوجيا",
+  "ALGO": "خوارزميات",
+  "STI": "STI",
+  "SB": "علوم بيولوجية",
+  "SPS": "الاختصاص الرياضي",
+  "EP": "تربية بدنية"
+ },
+ "sections": [
+  {
+   "id": "lettres",
+   "enum": "LETTRES",
+   "name": "الآداب",
+   "coefficients": {
+    "MG": 4,
+    "AR": 1.5,
+    "PH": 1.5,
+    "HG": 1,
+    "F": 1,
+    "Ang": 1
+   },
+   "subjects": [
+    "MG",
+    "AR",
+    "PH",
+    "HG",
+    "F",
+    "Ang"
+   ]
+  },
+  {
+   "id": "mathematiques",
+   "enum": "MATHS",
+   "name": "الرياضيات",
+   "coefficients": {
+    "MG": 4,
+    "M": 2,
+    "SP": 1.5,
+    "SVT": 0.5,
+    "F": 1,
+    "Ang": 1
+   },
+   "subjects": [
+    "MG",
+    "M",
+    "SP",
+    "SVT",
+    "F",
+    "Ang",
+    "AR",
+    "PH"
+   ]
+  },
+  {
+   "id": "sciences-experimentales",
+   "enum": "SCIENCES",
+   "name": "العلوم التجريبية",
+   "coefficients": {
+    "MG": 4,
+    "M": 1,
+    "SP": 1.5,
+    "SVT": 1.5,
+    "F": 1,
+    "Ang": 1
+   },
+   "subjects": [
+    "MG",
+    "M",
+    "SP",
+    "SVT",
+    "F",
+    "Ang",
+    "AR",
+    "PH"
+   ]
+  },
+  {
+   "id": "economie-gestion",
+   "enum": "ECO",
+   "name": "اقتصاد وتصرف",
+   "coefficients": {
+    "MG": 4,
+    "Ec": 1.5,
+    "Ge": 1.5,
+    "M": 0.5,
+    "HG": 0.5,
+    "F": 1,
+    "Ang": 1
+   },
+   "subjects": [
+    "MG",
+    "Ec",
+    "Ge",
+    "M",
+    "HG",
+    "F",
+    "Ang",
+    "AR",
+    "PH"
+   ]
+  },
+  {
+   "id": "sciences-techniques",
+   "enum": "TECH",
+   "name": "العلوم التقنية",
+   "coefficients": {
+    "MG": 4,
+    "TE": 1.5,
+    "M": 1.5,
+    "SP": 1,
+    "F": 1,
+    "Ang": 1
+   },
+   "subjects": [
+    "MG",
+    "TE",
+    "M",
+    "SP",
+    "F",
+    "Ang",
+    "AR",
+    "PH"
+   ]
+  },
+  {
+   "id": "sciences-informatique",
+   "enum": "INFO",
+   "name": "علوم الإعلامية",
+   "coefficients": {
+    "MG": 4,
+    "M": 1.5,
+    "ALGO": 1.5,
+    "SP": 0.5,
+    "STI": 0.5,
+    "F": 1,
+    "Ang": 1
+   },
+   "subjects": [
+    "MG",
+    "M",
+    "ALGO",
+    "SP",
+    "STI",
+    "F",
+    "Ang",
+    "AR",
+    "PH"
+   ]
+  },
+  {
+   "id": "sport",
+   "enum": "SPORT",
+   "name": "الرياضة",
+   "coefficients": {
+    "MG": 4,
+    "SB": 1.5,
+    "SPS": 1,
+    "EP": 0.5,
+    "SP": 0.5,
+    "PH": 0.5,
+    "F": 1,
+    "Ang": 1
+   },
+   "subjects": [
+    "MG",
+    "SB",
+    "SPS",
+    "EP",
+    "SP",
+    "PH",
+    "F",
+    "Ang",
+    "AR"
+   ]
+  }
+ ]
+}

@@ -63,16 +63,4 @@ enum PrepaTrack {
       PrepaTrack.values.firstWhere((t) => t.code == code);
 }
 
-/// Probabilité d'affectation. Libellés repris du site web.
-enum AdmissionChance {
-  sure('مضمون'),
-  probable('ممكن برشا'),
-  uncertain('مش مضمون'),
-  unlikely('صعيب');
-
-  const AdmissionChance(this.label);
-
-  final String label;
-}
-
 enum NotificationType { urgentNews, deadline, tip }

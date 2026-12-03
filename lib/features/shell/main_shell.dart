@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../documents/vault_screen.dart';
 import '../home/home_screen.dart';
 import '../news/news_screen.dart';
 import '../profile/profile_screen.dart';
 import '../tips/tips_screen.dart';
+import 'coming_soon_screen.dart';
 
 /// Barre d'onglets à 5 entrées : Accueil, Actualités, Conseils, Documents, Profil.
 class MainShell extends StatefulWidget {
@@ -41,7 +41,17 @@ class MainShellState extends State<MainShell> {
           const HomeScreen(),
           NewsScreen(initialFilter: newsFilter, key: ValueKey('news-$newsFilter')),
           const TipsScreen(),
-          const VaultScreen(),
+          const ComingSoonScreen(
+            title: 'خزنة الوثائق 🗂️',
+            subtitle: 'حضّر أوراقك الإدارية خطوة بخطوة.',
+            icon: Icons.folder_open_outlined,
+            planned: [
+              'CIN، Passeport، CTI، Bourse',
+              'قائمة الوثائق اللي لازمك تحضّرها',
+              'تقدّم كل ملف والتقدّم الكلّي',
+              'المعاليم ومكان الإيداع والمصدر الرسمي',
+            ],
+          ),
           const ProfileScreen(),
         ],
       ),

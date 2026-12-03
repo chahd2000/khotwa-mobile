@@ -37,27 +37,6 @@ class UserSettings {
       );
 }
 
-class HelpEntry {
-  const HelpEntry({
-    required this.id,
-    required this.question,
-    required this.answer,
-    required this.category,
-  });
-
-  final int id;
-  final String question;
-  final String answer;
-  final String category;
-
-  factory HelpEntry.fromJson(Map<String, dynamic> j) => HelpEntry(
-        id: j['id'] as int,
-        question: j['question'] as String,
-        answer: j['answer'] as String,
-        category: j['category'] as String,
-      );
-}
-
 class ProfileSummary {
   const ProfileSummary({
     required this.fullName,
@@ -67,7 +46,6 @@ class ProfileSummary {
     required this.academicLine,
     required this.articlesRead,
     required this.articlesTotal,
-    required this.documentsPercent,
   });
 
   final String fullName;
@@ -79,5 +57,4 @@ class ProfileSummary {
   final String academicLine;
   final int articlesRead;
   final int articlesTotal;
-  final int documentsPercent;
 }

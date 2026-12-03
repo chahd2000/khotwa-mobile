@@ -3,22 +3,16 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
-import '../../models/enums.dart';
 import '../../models/profile.dart';
 import '../../state/app_state.dart';
-import '../orientation/orientation_entry.dart';
 import '../shell/page_header.dart';
-import 'choices_screen.dart';
 import 'edit_academic_screen.dart';
-import 'favorites_screen.dart';
-import 'help_screen.dart';
-import 'mbti_screen.dart';
-import 'settings_screen.dart';
 
-/// Profil : résumé, raccourcis, paramètres, aide, déconnexion.
+/// Profil : résumé, modification des données, déconnexion.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
+  /// Déconnexion avec feuille de confirmation (séquence UML Profil 2/2).
   Future<void> _logout(BuildContext context) async {
     final ok = await showConfirmSheet(
       context,
@@ -34,7 +28,6 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     final student = state.student!;
-    void open(Widget w) => Navigator.push(context, MaterialPageRoute(builder: (_) => w));
 
     return SafeArea(
       child: FutureBuilder<ProfileSummary>(
@@ -76,43 +69,25 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     if (p != null) ...[
                       const SizedBox(height: 14),
-                      Row(
-                        children: [
-                          _Stat(value: '${p.articlesRead}/${p.articlesTotal}', label: 'نصائح مقروءة'),
-                          _Stat(value: '${p.documentsPercent}%', label: 'أوراق جاهزة'),
-                        ],
-                      ),
+                      Text('نصائح مقروءة : ${p.articlesRead} / ${p.articlesTotal}',
+                          style: const TextStyle(fontWeight: FontWeight.w700)),
                     ],
                   ],
                 ),
               ),
               KCard(
                 padding: EdgeInsets.zero,
-                child: Column(
-                  children: [
-                    _Row(
-                      icon: Icons.school_outlined,
-                      label: 'معطياتي الدراسية',
-                      onTap: () => open(EditAcademicScreen(status: student.status)),
-                    ),
-                    if (student.status != StudyStatus.licence) ...[
-                      _Row(icon: Icons.explore_outlined, label: 'اختبار التوجيه ونتائجي', onTap: () => openOrientation(context)),
-                      _Row(icon: Icons.format_list_numbered, label: 'رغباتي', onTap: () => open(const ChoicesScreen())),
-                    ],
-                    _Row(icon: Icons.bookmark_border, label: 'الآجال المحفوظة', onTap: () => open(const FavoritesScreen())),
-                    _Row(icon: Icons.psychology_outlined, label: 'شخصيتي (MBTI)', onTap: () => open(const MbtiScreen())),
-                  ],
+                child: ListTile(
+                  leading: const Icon(Icons.school_outlined, color: AppColors.blue),
+                  title: const Text('معطياتي الدراسية', style: TextStyle(fontWeight: FontWeight.w700)),
+                  trailing: const Icon(Icons.chevron_right, color: AppColors.faint),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => EditAcademicScreen(status: student.status)),
+                  ),
                 ),
               ),
-              KCard(
-                padding: EdgeInsets.zero,
-                child: Column(
-                  children: [
-                    _Row(icon: Icons.tune, label: 'الإعدادات والإشعارات', onTap: () => open(const SettingsScreen())),
-                    _Row(icon: Icons.help_outline, label: 'المساعدة', onTap: () => open(const HelpScreen()), last: true),
-                  ],
-                ),
-              ),
+              const ExampleNote('الإعدادات، المساعدة واختبار الشخصية باش يتزادو في المرحلة الجاية.'),
               const SizedBox(height: 6),
               FilledButton.icon(
                 style: FilledButton.styleFrom(backgroundColor: AppColors.red),
@@ -126,50 +101,4 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label});
-
-  final String value;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => Expanded(
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 4),
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(14)),
-          child: Column(
-            children: [
-              Text(value,
-                  textDirection: TextDirection.ltr,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.blue)),
-              Text(label, style: Theme.of(context).textTheme.bodySmall),
-            ],
-          ),
-        ),
-      );
-}
-
-class _Row extends StatelessWidget {
-  const _Row({required this.icon, required this.label, required this.onTap, this.last = false});
-
-  final IconData icon;
-  final String label;
-  final VoidCallback onTap;
-  final bool last;
-
-  @override
-  Widget build(BuildContext context) => Column(
-        children: [
-          ListTile(
-            leading: Icon(icon, color: AppColors.blue),
-            title: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
-            trailing: const Icon(Icons.chevron_right, color: AppColors.faint),
-            onTap: onTap,
-          ),
-          if (!last) const Divider(indent: 16, endIndent: 16),
-        ],
-      );
 }

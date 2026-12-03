@@ -7,7 +7,7 @@ import '../../models/enums.dart';
 import '../../services/profile_service.dart';
 import '../../state/app_state.dart';
 import '../news/news_detail_screen.dart';
-import '../orientation/orientation_entry.dart';
+import '../shell/coming_soon_screen.dart';
 import '../shell/main_shell.dart';
 import '../shell/page_header.dart';
 import '../tips/article_screen.dart';
@@ -23,7 +23,7 @@ class HomeScreen extends StatelessWidget {
     final firstName = student.fullName.split(' ').first;
     final latest = state.content.getLatestNews(1, student.status);
     final tip = state.content.getWeeklyTip();
-    final hasTest = state.orientation.hasTest(student.status);
+    final hasTest = student.status != StudyStatus.licence;
 
     return SafeArea(
       child: ListView(
@@ -58,7 +58,10 @@ class HomeScreen extends StatelessWidget {
                 : 'مناظرات، ماسترات وقراية في الخارج، في بلاصة وحدة.',
             button: hasTest ? 'ابدأ اختبار التوجيه' : 'شوف المناظرات',
             onTap: () => hasTest
-                ? openOrientation(context)
+                ? Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const _OrientationSoon()),
+                  )
                 : MainShell.of(context).goTo(MainShellState.news, filter: 'ingenieur'),
           ),
           SectionTitle(
@@ -183,6 +186,27 @@ class _Hero extends StatelessWidget {
                 ),
               ],
             ),
+          ],
+        ),
+      );
+}
+
+/// Le test d'orientation et les spécialités arrivent dans la deuxième moitié.
+class _OrientationSoon extends StatelessWidget {
+  const _OrientationSoon();
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('اختبار التوجيه')),
+        body: const ComingSoonScreen(
+          title: 'اختبار التوجيه 🧭',
+          subtitle: 'اعرف الاختصاصات اللي تلائمك.',
+          icon: Icons.explore_outlined,
+          planned: [
+            'اختبار للباك (أحسن 5 شعب) وللتحضيرية (أحسن 3)',
+            'الاختصاصات حسب الولاية والمدينة',
+            'حظوظك : مضمون، ممكن برشا، مش مضمون، صعيب',
+            'رغباتي : ترتيب الاختيارات',
           ],
         ),
       );

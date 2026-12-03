@@ -17,18 +17,20 @@ Version mobile du site [khotwa-web1](https://github.com/takwaessalemselmi-glitch
 | Coordinatrice | Takwa Essalem Selmi |
 | Membres | Sarah Rabaoui · Rayhana Ahmadi · Chahd Berrached · Yassine Hajji |
 
-## Fonctionnalités
+## Avancement (environ 50 %)
 
-| Module | Ce que fait l'app |
-|---|---|
-| **Inscription** | Nom, e-mail, mot de passe → statut (BAC / PREPA / LICENCE) → profil académique → **code à 6 chiffres par e-mail**. Le compte n'est créé qu'après validation du code. |
-| **Connexion** | E-mail + mot de passe, puis **nouveau code à chaque connexion**. Message d'erreur générique. |
-| **Accueil** | Bouton du test d'orientation, dernière actualité, conseil de la semaine, pastille rouge seulement s'il y a du non lu. |
-| **Actualités** | Urgentes d'abord, filtres (catégorie, niveau, ouvertes), détail avec source officielle, sauvegarde des dates limites. |
-| **Conseils** | Articles avec catégorie, durée de lecture, statut lu / non lu, points gagnés à la lecture. |
-| **Orientation** | Test Bac (top 5 domaines) ou Prépa (top 3), spécialités filtrées par région / ville / probabilité, estimation **مضمون · ممكن برشا · مش مضمون · صعيب**, choix ordonnés (رغباتي). |
-| **Documents** | CIN, Passeport, CTI, Bourse, OOUS, Carnet blanc : pièces à cocher, progression par dossier et globale, infos administratives. |
-| **Profil** | Résumé, données académiques modifiables, test MBTI, paramètres, aide, déconnexion avec feuille de confirmation, suppression du compte. |
+| Module | État | Ce que fait l'app |
+|---|---|---|
+| **Socle technique** | ✅ Fait | Thème, RTL, police Tajawal, widgets communs, navigation à 5 onglets, stockage local |
+| **Inscription** | ✅ Fait | Nom, e-mail, mot de passe → statut (BAC / PREPA / LICENCE) → profil académique (FG calculé) → **code à 6 chiffres par e-mail**. Le compte n'est créé qu'après le code. |
+| **Connexion / déconnexion** | ✅ Fait | E-mail + mot de passe, puis **nouveau code à chaque connexion**. Déconnexion avec feuille de confirmation. |
+| **Accueil** | ✅ Fait | Dernière actualité, conseil de la semaine, pastille rouge seulement s'il y a du non lu. |
+| **Actualités** | ✅ Fait | Urgentes d'abord, recherche, filtres, détail avec source officielle. |
+| **Conseils** | ✅ Fait | Articles avec catégorie, durée de lecture, statut lu / non lu, points. |
+| **Profil** | 🟡 Partiel | Résumé et modification des données. Restent : paramètres, aide, MBTI. |
+| **Test d'orientation et spécialités** | 🔜 À venir | Top 5 (Bac) / top 3 (Prépa), estimation des chances, choix ordonnés. |
+| **Coffre de documents** | 🔜 À venir | CIN, Passeport, CTI, Bourse : pièces à cocher et progression. |
+| **Firebase** | 🔜 À venir | Envoi réel des e-mails, base en ligne. |
 
 ## Démarrer
 
@@ -58,7 +60,7 @@ flutter analyze      # analyse statique
 flutter test         # tests unitaires
 ```
 
-Les tests vérifient notamment que le FG, le score T avec bonus de 7 % et les probabilités donnent **exactement les mêmes résultats que le site web**. Les valeurs attendues ont été calculées avec `frontend/js/orient.js`. Les tests couvrent aussi le cycle complet du code e-mail : expiration à 5 min, 3 essais, renvoi après 60 s, code haché, usage unique.
+Les tests vérifient que le FG donne **exactement le même résultat que le site web** (valeur calculée avec `frontend/js/orient.js`), le cycle complet du code e-mail (expiration à 5 min, 3 essais, renvoi après 60 s, code haché, usage unique), la lecture des conseils et les notifications.
 
 La CI GitHub (`.github/workflows/flutter.yml`) lance l'analyse et les tests à chaque push.
 
@@ -68,13 +70,13 @@ La CI GitHub (`.github/workflows/flutter.yml`) lance l'analyse et les tests à c
 lib/
 ├── main.dart, app.dart          # démarrage, thème, RTL, choix connexion / onglets
 ├── core/                        # config métier, thème, widgets communs, sécurité
-├── models/                      # classes de l'UML (Student, BacProfile, Specialty…)
+├── models/                      # classes de l'UML (Student, BacProfile, NewsItem…)
 ├── data/                        # catalogue (assets/data) + base locale
 ├── services/                    # AuthService, VerificationService, FGCalculator,
-│                                # estimateurs, OrientationService, ContentService…
+│                                # ContentService, NotificationService, ProfileService
 ├── state/app_state.dart         # état global (Provider)
 └── features/                    # écrans par module
-    ├── auth/  home/  news/  tips/  orientation/  documents/  profile/  shell/
+    ├── auth/  home/  news/  tips/  profile/  shell/
 assets/data/                     # données converties depuis le site web
 tool/convert_web_data.py         # conversion db.json → assets/data
 test/                            # tests unitaires
@@ -86,7 +88,7 @@ Décisions prises quand le site et l'UML divergent : [docs/ECARTS.md](docs/ECART
 
 ## Données
 
-Toutes les données viennent de `backend/db.json` du site web. Elles sont converties par `tool/convert_web_data.py`. **Aucune donnée officielle n'est inventée.** Scores minimums, rangs, frais, délais et listes de pièces sont des **valeurs d'exemple**, signalées comme telles dans l'app. Il faut les vérifier dans les sources officielles avant toute utilisation réelle.
+Toutes les données viennent de `backend/db.json` du site web. Elles sont converties par `tool/convert_web_data.py`, qui prépare aussi les fichiers de la deuxième moitié (spécialités, tests, documents). **Aucune donnée officielle n'est inventée.** Scores minimums, rangs, frais, délais et listes de pièces sont des **valeurs d'exemple**, signalées comme telles dans l'app. Il faut les vérifier dans les sources officielles avant toute utilisation réelle.
 
 Pour mettre les données à jour après une modification du site :
 

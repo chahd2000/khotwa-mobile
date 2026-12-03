@@ -23,14 +23,6 @@ class NewsDetailScreen extends StatelessWidget {
     if (!ok && context.mounted) showToast(context, 'ما نجمناش نحلّو الرابط.');
   }
 
-  Future<void> _toggleFavorite(BuildContext context) async {
-    final state = context.read<AppState>();
-    final added = await state.content.toggleFavorite(state.student!, item.id);
-    if (!context.mounted) return;
-    state.refresh();
-    showToast(context, added ? 'تحفظ الأجل في «محفوظاتي».' : 'تنحّى من «محفوظاتي».');
-  }
-
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
@@ -39,20 +31,6 @@ class NewsDetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('تفاصيل الخبر'),
-        actions: [
-          FutureBuilder<Set<int>>(
-            key: ValueKey(state.version),
-            future: state.content.favorites(state.student!),
-            builder: (context, snap) {
-              final fav = snap.data?.contains(item.id) ?? false;
-              return IconButton(
-                tooltip: fav ? 'نحّي من المحفوظات' : 'احفظ الأجل',
-                icon: Icon(fav ? Icons.bookmark : Icons.bookmark_border, color: AppColors.blue),
-                onPressed: () => _toggleFavorite(context),
-              );
-            },
-          ),
-        ],
       ),
       body: SafeArea(
         child: ListView(

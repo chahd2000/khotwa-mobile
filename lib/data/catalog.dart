@@ -3,46 +3,33 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
 import '../models/content.dart';
-import '../models/documents.dart';
 import '../models/enums.dart';
-import '../models/orientation.dart';
-import '../models/profile.dart';
 import '../models/reference.dart';
-import '../models/specialty.dart';
 
-/// Données de référence (contenu, orientation, documents), lues une fois
-/// depuis assets/data/. Elles viennent de backend/db.json du site web
-/// (voir tool/convert_web_data.py) et restent des valeurs d'exemple.
+/// Données de référence, lues une fois depuis assets/data/.
+///
+/// Elles viennent de backend/db.json du site web (voir
+/// tool/convert_web_data.py) et restent des valeurs d'exemple.
+///
+/// Avancement : contenu (actualités, articles) et profil académique
+/// (sections du Bac, gouvernorats). Les spécialités, tests et documents
+/// arrivent dans la deuxième moitié du projet.
 class Catalog {
   Catalog({
     required this.subjectLabels,
     required this.sections,
     required this.regions,
-    required this.domains,
-    required this.tests,
-    required this.mbtiQuestions,
-    required this.mbtiTypes,
-    required this.specialties,
     required this.news,
     required this.articleCategories,
     required this.articles,
-    required this.documents,
-    required this.help,
   });
 
   final Map<String, String> subjectLabels;
   final List<BacSectionInfo> sections;
   final List<Region> regions;
-  final List<Domain> domains;
-  final List<OrientationTest> tests;
-  final List<Question> mbtiQuestions;
-  final List<MbtiType> mbtiTypes;
-  final List<Specialty> specialties;
   final List<NewsItem> news;
   final List<ArticleCategory> articleCategories;
   final List<Article> articles;
-  final List<DocumentCategory> documents;
-  final List<HelpEntry> help;
 
   BacSectionInfo section(BacSection s) => sections.firstWhere((x) => x.section == s);
 
@@ -53,41 +40,17 @@ class Catalog {
     return null;
   }
 
-  Domain? domain(StudyStatus target, String code) {
-    for (final d in domains) {
-      if (d.target == target && d.code == code) return d;
-    }
-    return null;
-  }
-
-  OrientationTest? testFor(StudyStatus status) {
-    for (final t in tests) {
-      if (t.targetStatus == status) return t;
-    }
-    return null;
-  }
-
   String subjectLabel(String code) => subjectLabels[code] ?? code;
 
   static Future<Catalog> load([AssetBundle? bundle]) async {
     final b = bundle ?? rootBundle;
     Future<dynamic> j(String name) async => jsonDecode(await b.loadString('assets/data/$name'));
 
-    final sections = await j('bac_sections.json') as Map<String, dynamic>;
-    final mbti = await j('mbti.json') as Map<String, dynamic>;
-    final specs = await j('specialties.json') as Map<String, dynamic>;
-    final art = await j('articles.json') as Map<String, dynamic>;
     return fromJson(
-      sections: sections,
+      sections: await j('bac_sections.json') as Map<String, dynamic>,
       regions: await j('regions.json') as List,
-      domains: await j('domains.json') as List,
-      tests: await j('orientation_tests.json') as List,
-      mbti: mbti,
-      specialties: specs,
       news: await j('news.json') as List,
-      articles: art,
-      documents: await j('documents.json') as List,
-      help: await j('help.json') as List,
+      articles: await j('articles.json') as Map<String, dynamic>,
     );
   }
 
@@ -95,14 +58,8 @@ class Catalog {
   static Catalog fromJson({
     required Map<String, dynamic> sections,
     required List regions,
-    required List domains,
-    required List tests,
-    required Map<String, dynamic> mbti,
-    required Map<String, dynamic> specialties,
     required List news,
     required Map<String, dynamic> articles,
-    required List documents,
-    required List help,
   }) {
     Map<String, dynamic> m(dynamic x) => Map<String, dynamic>.from(x as Map);
 
@@ -113,19 +70,9 @@ class Catalog {
       subjectLabels: Map<String, String>.from(sections['subjects'] as Map),
       sections: (sections['sections'] as List).map((s) => BacSectionInfo.fromJson(m(s))).toList(),
       regions: regions.map((r) => Region.fromJson(m(r))).toList(),
-      domains: domains.map((d) => Domain.fromJson(m(d))).toList(),
-      tests: tests.map((t) => OrientationTest.fromJson(m(t))).toList(),
-      mbtiQuestions: (mbti['questions'] as List).map((q) => Question.fromJson(m(q))).toList(),
-      mbtiTypes: (mbti['types'] as List).map((t) => MbtiType.fromJson(m(t))).toList(),
-      specialties: [
-        ...(specialties['bac'] as List).map((s) => Specialty.fromJson(m(s), StudyStatus.bac)),
-        ...(specialties['prepa'] as List).map((s) => Specialty.fromJson(m(s), StudyStatus.prepa)),
-      ],
       news: news.map((n) => NewsItem.fromJson(m(n))).toList(),
       articleCategories: cats,
       articles: (articles['articles'] as List).map((a) => Article.fromJson(m(a), catById)).toList(),
-      documents: documents.map((d) => DocumentCategory.fromJson(m(d))).toList(),
-      help: help.map((h) => HelpEntry.fromJson(m(h))).toList(),
     );
   }
 }

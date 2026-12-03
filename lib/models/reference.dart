@@ -42,30 +42,3 @@ class Region {
         group: j['group'] as String,
       );
 }
-
-class Domain {
-  const Domain({
-    required this.id,
-    required this.code,
-    required this.target,
-    required this.name,
-    required this.description,
-    required this.careers,
-  });
-
-  final String id;
-  final String code;
-  final StudyStatus target;
-  final String name;
-  final String description;
-  final String careers;
-
-  factory Domain.fromJson(Map<String, dynamic> j) => Domain(
-        id: j['id'] as String,
-        code: j['code'] as String,
-        target: StudyStatus.fromCode(j['target'] as String),
-        name: j['name'] as String,
-        description: j['description'] as String,
-        careers: j['careers'] as String,
-      );
-}

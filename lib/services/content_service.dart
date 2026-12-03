@@ -73,15 +73,4 @@ class ContentService {
     final weekStart = DateTime(now.year, now.month, now.day).subtract(Duration(days: now.weekday - 1));
     return WeeklyTip(article: articles[week % articles.length], weekStart: weekStart);
   }
-
-  // ---- Favoris (dates limites sauvegardées, repris du site web) ----
-  Future<Set<int>> favorites(Student s) => db.favorites(s.id);
-
-  Future<bool> toggleFavorite(Student s, int newsId) async {
-    final f = await db.favorites(s.id);
-    final added = f.add(newsId);
-    if (!added) f.remove(newsId);
-    await db.saveFavorites(s.id, f);
-    return added;
-  }
 }

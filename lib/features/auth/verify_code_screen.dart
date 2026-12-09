@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../l10n/strings.dart';
 import '../../models/enums.dart';
 import '../../services/auth_service.dart';
 import '../../services/email_service.dart';
@@ -26,7 +27,7 @@ class VerifyCodeScreen extends StatefulWidget {
 
 class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
   final _code = TextEditingController();
-  String? _error;
+  AuthException? _error;
   bool _busy = false;
   int _wait = AppConfig.resendDelay.inSeconds;
   Timer? _timer;
@@ -61,18 +62,17 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
       _error = null;
     });
     try {
-      final session = await state.auth.verifyCode(widget.email, _code.text, widget.purpose);
+      final student = await state.backend.verifyCode(widget.email, _code.text, widget.purpose);
       if (!mounted) return;
       final messenger = ScaffoldMessenger.of(context);
-      final welcome =
-          widget.purpose == CodePurpose.signup ? 'مرحبا بيك في خطوة! 🌿' : 'تم تسجيل الدخول بنجاح';
+      final welcome = context.tr(widget.purpose == CodePurpose.signup ? 'verify.welcome' : 'verify.loggedIn');
       // Retour à la racine : l'app affiche alors l'accueil.
       Navigator.of(context).popUntil((r) => r.isFirst);
-      await state.signIn(session);
+      state.signIn(student);
       messenger.showSnackBar(SnackBar(content: Text(welcome)));
     } on AuthException catch (e) {
       if (mounted) {
-        setState(() => _error = e.message);
+        setState(() => _error = e);
         _code.clear();
       }
     } finally {
@@ -82,104 +82,101 @@ class _VerifyCodeScreenState extends State<VerifyCodeScreen> {
 
   Future<void> _resend() async {
     try {
-      await context.read<AppState>().auth.resendCode(widget.email, widget.purpose);
+      await context.read<AppState>().backend.resendCode(widget.email, widget.purpose);
       if (!mounted) return;
       setState(() => _error = null);
       _code.clear();
       _startCountdown();
-      showToast(context, 'بعثنالك كود جديد.');
+      showToast(context, context.tr('verify.resent'), icon: Icons.mark_email_unread_rounded);
     } on AuthException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) setState(() => _error = e);
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final inbox = context.read<AppState>().devInbox;
-    final titles = widget.purpose == CodePurpose.signup
-        ? ('أكّد بريدك الإلكتروني', 'الحساب يتعمل كي تأكّد الكود.')
-        : ('كود الدخول', 'لحماية حسابك، نطلبو كود جديد في كل دخول.');
-    return Scaffold(
-      appBar: AppBar(title: const Text('كود التأكيد')),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (inbox != null) _DevInboxBanner(inbox: inbox, email: widget.email),
-              KCard(
-                padding: const EdgeInsets.all(22),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const IconTile(
-                      background: AppColors.blueSoft,
-                      size: 56,
-                      child: Icon(Icons.mark_email_read_outlined, color: AppColors.blue, size: 28),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(titles.$1, style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center),
-                    const SizedBox(height: 6),
-                    Text(
-                      'بعثنا كود من ${AppConfig.codeLength} أرقام لـ',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    Text(
-                      widget.email,
-                      textAlign: TextAlign.center,
-                      textDirection: TextDirection.ltr,
-                      style: const TextStyle(fontWeight: FontWeight.w800),
-                    ),
-                    Text(titles.$2, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
-                    const SizedBox(height: 18),
-                    TextField(
-                      controller: _code,
-                      autofocus: true,
-                      keyboardType: TextInputType.number,
-                      textAlign: TextAlign.center,
-                      textDirection: TextDirection.ltr,
-                      maxLength: AppConfig.codeLength,
-                      autofillHints: const [AutofillHints.oneTimeCode],
-                      inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                      style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: 12),
-                      decoration: const InputDecoration(counterText: '', hintText: '••••••'),
-                      onChanged: (v) {
-                        if (v.length == AppConfig.codeLength && !_busy) _verify();
-                      },
-                    ),
-                    FormError(_error),
-                    const SizedBox(height: 16),
-                    FilledButton(
-                      onPressed: _busy ? null : _verify,
-                      child: _busy
-                          ? const SizedBox(
-                              width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4))
-                          : const Text('أكّد'),
-                    ),
-                    const SizedBox(height: 8),
-                    TextButton(
-                      onPressed: _wait > 0 ? null : _resend,
-                      child: Text(_wait > 0 ? 'تنجم تطلب كود جديد بعد $_wait ثانية' : 'عاود ابعث الكود'),
-                    ),
-                    Text(
-                      'الكود صالح ${AppConfig.codeValidity.inMinutes} دقايق، وعندك ${AppConfig.codeMaxAttempts} محاولات.',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ],
+    final state = context.read<AppState>();
+    final inbox = state.devInbox;
+    final t = Theme.of(context).textTheme;
+    final signup = widget.purpose == CodePurpose.signup;
+    return AuthScaffold(
+      showBack: true,
+      title: context.tr('verify.title'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (inbox != null) _DevInboxBanner(inbox: inbox, email: widget.email),
+          AuthCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Center(
+                  child: IconTile(
+                    background: AppColors.blueSoft,
+                    size: 68,
+                    child: Icon(Icons.mark_email_read_rounded, color: AppColors.blue, size: 32),
+                  ),
                 ),
-              ),
-            ],
+                const SizedBox(height: 16),
+                Text(context.tr(signup ? 'verify.signupTitle' : 'verify.loginTitle'),
+                    style: t.headlineSmall, textAlign: TextAlign.center),
+                const SizedBox(height: 8),
+                Text(context.tr('verify.sentTo', {'n': AppConfig.codeLength}),
+                    textAlign: TextAlign.center, style: t.bodyMedium?.copyWith(color: AppColors.muted)),
+                Text(widget.email,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.ltr,
+                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                const SizedBox(height: 4),
+                Text(context.tr(signup ? 'verify.signupNote' : 'verify.loginNote'),
+                    textAlign: TextAlign.center, style: t.bodySmall),
+                if (state.isCloud) ...[
+                  const SizedBox(height: 4),
+                  Text(context.tr('verify.spam'), textAlign: TextAlign.center, style: t.bodySmall),
+                ],
+                const SizedBox(height: 20),
+                TextField(
+                  controller: _code,
+                  autofocus: true,
+                  keyboardType: TextInputType.number,
+                  textAlign: TextAlign.center,
+                  textDirection: TextDirection.ltr,
+                  maxLength: AppConfig.codeLength,
+                  autofillHints: const [AutofillHints.oneTimeCode],
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: 14),
+                  decoration: const InputDecoration(counterText: '', hintText: '••••••', fillColor: AppColors.surfaceAlt),
+                  onChanged: (v) {
+                    if (v.length == AppConfig.codeLength && !_busy) _verify();
+                  },
+                ),
+                FormError(_error == null ? null : context.trError(_error!)),
+                const SizedBox(height: 18),
+                BusyButton(label: context.tr('verify.submit'), busy: _busy, onPressed: _verify),
+                const SizedBox(height: 8),
+                TextButton.icon(
+                  onPressed: _wait > 0 ? null : _resend,
+                  icon: const Icon(Icons.refresh_rounded, size: 18),
+                  label: Text(_wait > 0 ? context.tr('verify.resendIn', {'s': _wait}) : context.tr('verify.resend')),
+                ),
+                Text(
+                  context.tr('verify.rules', {
+                    'min': AppConfig.codeValidity.inMinutes,
+                    'n': AppConfig.codeMaxAttempts,
+                  }),
+                  textAlign: TextAlign.center,
+                  style: t.bodySmall,
+                ),
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
 }
 
-/// Encadré du mode simulé : montre le code « reçu » par e-mail.
+/// Encadré du mode local : montre le code « reçu » par e-mail.
 class _DevInboxBanner extends StatelessWidget {
   const _DevInboxBanner({required this.inbox, required this.email});
 
@@ -192,11 +189,11 @@ class _DevInboxBanner extends StatelessWidget {
         builder: (context, mail, _) {
           if (mail == null || mail.email != email.trim().toLowerCase()) return const SizedBox.shrink();
           return Container(
-            margin: const EdgeInsets.only(bottom: 12),
+            margin: const EdgeInsets.only(bottom: 14),
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: AppColors.amberSoft,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(18),
               border: Border.all(color: AppColors.amber),
             ),
             child: Row(
@@ -207,9 +204,9 @@ class _DevInboxBanner extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('وضع تجريبي : ما فماش إيميل حقيقي',
-                          style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.amberText)),
-                      Text('الكود اللي كان باش يوصلك :', style: Theme.of(context).textTheme.bodySmall),
+                      Text(context.tr('verify.demoTitle'),
+                          style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.amberText)),
+                      Text(context.tr('verify.demoText'), style: Theme.of(context).textTheme.bodySmall),
                     ],
                   ),
                 ),

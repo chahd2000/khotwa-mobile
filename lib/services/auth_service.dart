@@ -8,14 +8,18 @@ import '../models/auth_models.dart';
 import '../models/enums.dart';
 import 'verification_service.dart';
 
-/// Erreur affichable telle quelle à l'étudiant.
+/// Erreur à montrer à l'étudiant.
+///
+/// [key] est une clé de traduction (lib/l10n/strings.dart) et [args]
+/// ses paramètres : l'écran l'affiche dans la langue choisie.
 class AuthException implements Exception {
-  const AuthException(this.message);
+  const AuthException(this.key, [this.args = const {}]);
 
-  final String message;
+  final String key;
+  final Map<String, Object> args;
 
   @override
-  String toString() => message;
+  String toString() => '$key $args';
 }
 
 class SignUpData {
@@ -47,25 +51,25 @@ class AuthService {
   final Clock clock;
   final Random random;
 
-  static const genericLoginError = 'البريد الإلكتروني ولا كلمة العبور غالطين.';
+  static const genericLoginError = 'err.login';
   static final _emailPattern = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]{2,}$');
 
   static String? validateEmail(String email) {
-    if (email.trim().isEmpty) return 'اكتب البريد الإلكتروني متاعك.';
-    if (!_emailPattern.hasMatch(email.trim())) return 'البريد الإلكتروني موش صحيح (مثال : name@example.com).';
+    if (email.trim().isEmpty) return 'err.emailEmpty';
+    if (!_emailPattern.hasMatch(email.trim())) return 'err.emailInvalid';
     return null;
   }
 
   static String? validatePassword(String password) {
-    if (password.length < 8) return 'كلمة العبور لازم تكون 8 حروف على الأقل.';
+    if (password.length < 8) return 'err.passwordShort';
     if (!RegExp(r'[0-9]').hasMatch(password) || !RegExp(r'[A-Za-z]').hasMatch(password)) {
-      return 'حط في كلمة العبور حروف وأرقام.';
+      return 'err.passwordMix';
     }
     return null;
   }
 
   static String? validateName(String name) {
-    if (name.trim().length < 3) return 'اكتب الإسم واللقب (3 حروف على الأقل).';
+    if (name.trim().length < 3) return 'err.name';
     return null;
   }
 
@@ -78,7 +82,7 @@ class AuthService {
 
     final email = normalizeEmail(data.email);
     if (await db.studentByEmail(email) != null) {
-      throw const AuthException('عندك حساب بالإيميل هذا. ادخل من «تسجيل الدخول».');
+      throw const AuthException('err.emailTaken');
     }
     final salt = randomToken(random);
     await db.savePending(PendingRegistration(
@@ -106,17 +110,16 @@ class AuthService {
   /// puis ouvre une session. Sinon lève une [AuthException] explicite.
   Future<Session> verifyCode(String email, String code, CodePurpose purpose) async {
     if (!RegExp('^[0-9]{${AppConfig.codeLength}}\$').hasMatch(code.trim())) {
-      throw const AuthException('الكود فيه ${AppConfig.codeLength} أرقام.');
+      throw const AuthException('err.codeFormat', {'n': AppConfig.codeLength});
     }
     final result = await verification.verify(email, code, purpose);
     switch (result.status) {
       case VerifyStatus.wrong:
-        throw AuthException('الكود غالط. باقيلك ${result.remainingAttempts} '
-            '${result.remainingAttempts == 1 ? "محاولة" : "محاولات"}.');
+        throw AuthException('err.codeWrong', {'n': result.remainingAttempts});
       case VerifyStatus.expired:
-        throw const AuthException('الكود هذا ما عادش صالح. اطلب كود جديد.');
+        throw const AuthException('err.codeExpired');
       case VerifyStatus.tooManyAttempts:
-        throw const AuthException('كمّلت المحاولات الكل. اطلب كود جديد.');
+        throw const AuthException('err.codeTooMany');
       case VerifyStatus.valid:
         break;
     }
@@ -125,7 +128,7 @@ class AuthService {
     if (purpose == CodePurpose.signup) {
       final p = await db.pending(email);
       if (p == null || !clock().isBefore(p.expiresAt)) {
-        throw const AuthException('التسجيل هذا وفى وقتو. عاود من الأول.');
+        throw const AuthException('err.signupExpired');
       }
       student = Student(
         id: await db.nextStudentId(),
@@ -149,9 +152,9 @@ class AuthService {
   /// Renvoi du code, seulement après le délai d'attente.
   Future<void> resendCode(String email, CodePurpose purpose) async {
     final wait = await verification.secondsBeforeResend(email, purpose);
-    if (wait > 0) throw AuthException('استنّى $wait ثانية قبل ما تطلب كود جديد.');
+    if (wait > 0) throw AuthException('err.resendWait', {'s': wait});
     if (purpose == CodePurpose.signup && await db.pending(email) == null) {
-      throw const AuthException('التسجيل هذا وفى وقتو. عاود من الأول.');
+      throw const AuthException('err.signupExpired');
     }
     await verification.sendCode(email, purpose);
   }

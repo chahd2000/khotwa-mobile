@@ -4,10 +4,10 @@ Règle suivie : le site web fait foi pour ce qui est implémenté, l'UML est la 
 
 | # | Sujet | Site web | UML / brief | Choix dans l'app mobile | Statut |
 |---|---|---|---|---|---|
-| 1 | Technologie | HTML/CSS/JS + json-server | Flutter + Firebase (rapport, manuel S1) | **Flutter**. Firebase en étape 2, derrière les mêmes interfaces | Suivi des documents |
+| 1 | Technologie | HTML/CSS/JS + json-server | Flutter + Firebase (rapport, manuel S1) | **Flutter + Supabase**. Supabase remplace Firebase : gratuit sans carte bancaire, il envoie nativement un code à 6 chiffres par e-mail et fournit une base PostgreSQL avec sécurité par ligne (RLS). Avec Firebase, il fallait le plan payant Blaze et des Cloud Functions. Le mode local reste pour les tests. | Validé par l'équipe (09/12) |
 | 2 | Inscription | pseudo, nom, prénom, âge, mot de passe en clair | nom, e-mail, mot de passe, code | **UML** : nom complet, e-mail, mot de passe haché, PendingRegistration, code | UML |
 | 3 | Connexion | pseudo + mot de passe | + nouveau code à chaque connexion | **UML** | UML |
-| 4 | Envoi de l'e-mail | — | SmtpEmailService | **Mode simulé** (code affiché à l'écran) ; `SmtpEmailService` prêt, transport à brancher | À valider |
+| 4 | Envoi de l'e-mail | — | SmtpEmailService | **Réel** avec Supabase Auth + SMTP de l'équipe (Gmail ou Brevo), voir docs/SUPABASE.md. Mode simulé gardé hors connexion | Fait |
 | 5 | Top du test | top 3 partout | top 5 Bac, top 3 Prépa | **UML** | UML |
 | 6 | Calcul du test | codes de domaines comptés | OptionWeight | Codes convertis en OptionWeight de poids 1, **mêmes résultats** que le site | UML |
 | 7 | Filtres spécialités | aucun | région, ville, probabilité | **UML**. La « ville » est le gouvernorat de l'établissement (Bac) ou la ville indiquée (Prépa), faute de mieux dans les données | À valider |
@@ -24,3 +24,5 @@ Règle suivie : le site web fait foi pour ce qui est implémenté, l'UML est la 
 | 18 | Calendrier mensuel des dates limites | présent | absent | Remplacé par la liste « الآجال المحفوظة » | À valider |
 | 19 | Données | README : 108 formations | — | `db.json` n'en contient que **26** : ce sont celles-là qui sont reprises | Données à compléter |
 | 20 | Choix du niveau sur l'accueil | prototype : cartes Bac/Prépa/Licence | ne se refait plus | **Retiré** de l'accueil, le statut vient de l'inscription | UML |
+| 21 | Langues | arabe tunisien seulement | arabe tunisien, RTL | **3 langues** (arabe tunisien, français, anglais) demandées par l'équipe ; les contenus longs restent en arabe tant que les sources ne sont pas fournies | Fait (interface) |
+| 22 | Design | style 2010 (maquette) | charte (palette, Tajawal) | même palette et police, style modernisé : rayons plus grands, ombres douces, dégradé de marque du logo, barre d'onglets flottante | Fait |

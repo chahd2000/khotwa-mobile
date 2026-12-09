@@ -1,15 +1,20 @@
 /// Énumérations du diagramme de classes UML.
+///
+/// Les libellés affichés ne sont pas ici : ils sont traduits dans
+/// lib/l10n/strings.dart (clés « status.bac », « chance.sure »…).
 library;
 
 enum StudyStatus {
-  bac('BAC', 'الباك'),
-  prepa('PREPA', 'التحضيرية'),
-  licence('LICENCE', 'الإجازة');
+  bac('BAC'),
+  prepa('PREPA'),
+  licence('LICENCE');
 
-  const StudyStatus(this.code, this.label);
+  const StudyStatus(this.code);
 
   final String code;
-  final String label;
+
+  /// Clé de traduction du libellé.
+  String get labelKey => 'status.$name';
 
   static StudyStatus fromCode(String code) =>
       StudyStatus.values.firstWhere((s) => s.code == code.toUpperCase());
@@ -50,17 +55,28 @@ enum BacSection {
 }
 
 enum PrepaTrack {
-  mp('MP', 'رياضيات-فيزياء (MP)'),
-  pc('PC', 'فيزياء-كيمياء (PC)'),
-  pt('PT', 'فيزياء-تكنولوجيا (PT)');
+  mp('MP'),
+  pc('PC'),
+  pt('PT');
 
-  const PrepaTrack(this.code, this.label);
+  const PrepaTrack(this.code);
 
   final String code;
-  final String label;
+
+  String get labelKey => 'track.$name';
 
   static PrepaTrack fromCode(String code) =>
       PrepaTrack.values.firstWhere((t) => t.code == code);
+}
+
+/// Probabilité d'affectation.
+enum AdmissionChance {
+  sure,
+  probable,
+  uncertain,
+  unlikely;
+
+  String get labelKey => 'chance.$name';
 }
 
 enum NotificationType { urgentNews, deadline, tip }

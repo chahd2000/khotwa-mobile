@@ -13,9 +13,11 @@ class Student {
     this.points = 0,
   });
 
-  final int id;
+  /// Identifiant : uuid Supabase en mode en ligne, numéro en mode local.
+  final String id;
   String fullName;
   final String email;
+  /// Vides en mode en ligne : c'est Supabase Auth qui gère le mot de passe.
   final String passwordHash;
   final String passwordSalt;
   AcademicProfile profile;
@@ -36,11 +38,11 @@ class Student {
       };
 
   factory Student.fromJson(Map<String, dynamic> j) => Student(
-        id: j['id'] as int,
+        id: '${j['id']}',
         fullName: j['fullName'] as String,
         email: j['email'] as String,
-        passwordHash: j['passwordHash'] as String,
-        passwordSalt: j['passwordSalt'] as String,
+        passwordHash: j['passwordHash'] as String? ?? '',
+        passwordSalt: j['passwordSalt'] as String? ?? '',
         profile: AcademicProfile.fromJson(Map<String, dynamic>.from(j['profile'] as Map)),
         points: j['points'] as int? ?? 0,
         createdAt: DateTime.parse(j['createdAt'] as String),
@@ -153,7 +155,7 @@ class Session {
   });
 
   final String token;
-  final int studentId;
+  final String studentId;
   final DateTime createdAt;
   final DateTime expiresAt;
   bool revoked;
@@ -170,7 +172,7 @@ class Session {
 
   factory Session.fromJson(Map<String, dynamic> j) => Session(
         token: j['token'] as String,
-        studentId: j['studentId'] as int,
+        studentId: '${j['studentId']}',
         createdAt: DateTime.parse(j['createdAt'] as String),
         expiresAt: DateTime.parse(j['expiresAt'] as String),
         revoked: j['revoked'] as bool? ?? false,

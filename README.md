@@ -1,4 +1,6 @@
-# خطوة · Khotwa — application mobile
+<p align="center"><img src="assets/images/logo_full.png" height="140" alt="Khotwa"></p>
+
+# Khotwa · خطوة — application mobile
 
 > Application compagnon des étudiants tunisiens : conseils de vie universitaire, actualités, test d'orientation avec estimation des chances, coffre de documents administratifs.
 > **Mobile Dev Project · SUP'COM · Dr. Maroua Nouioua · 2026/2027**
@@ -6,7 +8,8 @@
 ![Flutter](https://img.shields.io/badge/Flutter-3.24%2B-02569B?logo=flutter)
 ![Dart](https://img.shields.io/badge/Dart-3.5%2B-0175C2?logo=dart)
 ![Plateformes](https://img.shields.io/badge/plateformes-Android%20%7C%20iOS-10B981)
-![Langue](https://img.shields.io/badge/UI-الدارجة%20التونسية%20·%20RTL-1D3557)
+![Langues](https://img.shields.io/badge/langues-AR--TN%20·%20FR%20·%20EN-1D3557)
+![Back-end](https://img.shields.io/badge/back--end-Supabase-3ECF8E?logo=supabase)
 
 Version mobile du site [khotwa-web1](https://github.com/takwaessalemselmi-glitch/khotwa-web1). Elle reprend son design, ses écrans et sa logique. Les classes suivent le diagramme UML du projet.
 
@@ -17,20 +20,19 @@ Version mobile du site [khotwa-web1](https://github.com/takwaessalemselmi-glitch
 | Coordinatrice | Takwa Essalem Selmi |
 | Membres | Sarah Rabaoui · Rayhana Ahmadi · Chahd Berrached · Yassine Hajji |
 
-## Avancement (environ 50 %)
+## Fonctionnalités
 
-| Module | État | Ce que fait l'app |
-|---|---|---|
-| **Socle technique** | ✅ Fait | Thème, RTL, police Tajawal, widgets communs, navigation à 5 onglets, stockage local |
-| **Inscription** | ✅ Fait | Nom, e-mail, mot de passe → statut (BAC / PREPA / LICENCE) → profil académique (FG calculé) → **code à 6 chiffres par e-mail**. Le compte n'est créé qu'après le code. |
-| **Connexion / déconnexion** | ✅ Fait | E-mail + mot de passe, puis **nouveau code à chaque connexion**. Déconnexion avec feuille de confirmation. |
-| **Accueil** | ✅ Fait | Dernière actualité, conseil de la semaine, pastille rouge seulement s'il y a du non lu. |
-| **Actualités** | ✅ Fait | Urgentes d'abord, recherche, filtres, détail avec source officielle. |
-| **Conseils** | ✅ Fait | Articles avec catégorie, durée de lecture, statut lu / non lu, points. |
-| **Profil** | 🟡 Partiel | Résumé et modification des données. Restent : paramètres, aide, MBTI. |
-| **Test d'orientation et spécialités** | 🔜 À venir | Top 5 (Bac) / top 3 (Prépa), estimation des chances, choix ordonnés. |
-| **Coffre de documents** | 🔜 À venir | CIN, Passeport, CTI, Bourse : pièces à cocher et progression. |
-| **Firebase** | 🔜 À venir | Envoi réel des e-mails, base en ligne. |
+| Module | Ce que fait l'app |
+|---|---|
+| **Langues** | Arabe tunisien (de droite à gauche), français, anglais. Choix au premier lancement, puis bouton 🌐 en haut de chaque écran. |
+| **Inscription** | Nom, e-mail, mot de passe → statut (BAC / PREPA / LICENCE) → profil académique → **code à 6 chiffres par e-mail**. Le compte n'est créé qu'après validation du code. |
+| **Connexion** | E-mail + mot de passe, puis **nouveau code à chaque connexion**. Message d'erreur générique. |
+| **Accueil** | Bouton du test d'orientation, dernière actualité, conseil de la semaine, pastille rouge seulement s'il y a du non lu. |
+| **Actualités** | Urgentes d'abord, filtres (catégorie, niveau, ouvertes), détail avec source officielle, sauvegarde des dates limites. |
+| **Conseils** | Articles avec catégorie, durée de lecture, statut lu / non lu, points gagnés à la lecture. |
+| **Orientation** | Test Bac (top 5 domaines) ou Prépa (top 3), spécialités filtrées par région / ville / probabilité, estimation **sûr · probable · incertain · peu probable**, choix ordonnés (« mes vœux »). |
+| **Documents** | CIN, Passeport, CTI, Bourse, OOUS, Carnet blanc : pièces à cocher, progression par dossier et globale, infos administratives. |
+| **Profil** | Résumé, données académiques modifiables, test MBTI, paramètres, aide, déconnexion avec feuille de confirmation, suppression du compte. |
 
 ## Démarrer
 
@@ -47,9 +49,11 @@ flutter pub get
 flutter run
 ```
 
-### Tester la connexion
+### Back-end : Supabase (réel) ou local (démo)
 
-L'app démarre en **mode simulé** : aucun e-mail n'est envoyé. Sur l'écran du code, un encadré jaune « وضع تجريبي » affiche le code qui aurait été reçu. Pour envoyer de vrais e-mails, voir [docs/FIREBASE.md](docs/FIREBASE.md).
+- **Avec Supabase** (vrais comptes, vrais e-mails, base en ligne) : suivre [docs/SUPABASE.md](docs/SUPABASE.md), puis
+  `flutter run --dart-define-from-file=env.json` (ou « Khotwa (Supabase) » dans VS Code).
+- **Sans clés** : l'app démarre en **mode local**. Rien ne quitte le téléphone et le code s'affiche dans un encadré jaune. Ce mode sert aux tests et à une démo sans Internet.
 
 Mot de passe : 8 caractères au moins, avec des lettres et des chiffres.
 
@@ -60,7 +64,7 @@ flutter analyze      # analyse statique
 flutter test         # tests unitaires
 ```
 
-Les tests vérifient que le FG donne **exactement le même résultat que le site web** (valeur calculée avec `frontend/js/orient.js`), le cycle complet du code e-mail (expiration à 5 min, 3 essais, renvoi après 60 s, code haché, usage unique), la lecture des conseils et les notifications.
+Les tests vérifient notamment que le FG, le score T avec bonus de 7 % et les probabilités donnent **exactement les mêmes résultats que le site web**. Les valeurs attendues ont été calculées avec `frontend/js/orient.js`. Les tests couvrent aussi le cycle complet du code e-mail : expiration à 5 min, 3 essais, renvoi après 60 s, code haché, usage unique.
 
 La CI GitHub (`.github/workflows/flutter.yml`) lance l'analyse et les tests à chaque push.
 
@@ -70,17 +74,20 @@ La CI GitHub (`.github/workflows/flutter.yml`) lance l'analyse et les tests à c
 lib/
 ├── main.dart, app.dart          # démarrage, thème, RTL, choix connexion / onglets
 ├── core/                        # config métier, thème, widgets communs, sécurité
-├── models/                      # classes de l'UML (Student, BacProfile, NewsItem…)
-├── data/                        # catalogue (assets/data) + base locale
+├── models/                      # classes de l'UML (Student, BacProfile, Specialty…)
+├── data/                        # catalogue (assets/data) + base de données
+├── l10n/                        # 3 langues : textes, choix de langue, contenu multilingue
 ├── services/                    # AuthService, VerificationService, FGCalculator,
-│                                # ContentService, NotificationService, ProfileService
+│                                # estimateurs, OrientationService, ContentService…
+│                                # SupabaseAuthBackend (vrai back-end)
 ├── state/app_state.dart         # état global (Provider)
 └── features/                    # écrans par module
-    ├── auth/  home/  news/  tips/  profile/  shell/
+    ├── auth/  home/  news/  tips/  orientation/  documents/  profile/  shell/
 assets/data/                     # données converties depuis le site web
+supabase/schema.sql              # tables, sécurité RLS, suppression de compte
 tool/convert_web_data.py         # conversion db.json → assets/data
 test/                            # tests unitaires
-docs/                            # architecture, écarts, Firebase, guide GitHub
+docs/                            # architecture, écarts, Supabase, guide GitHub
 ```
 
 Détails et correspondance avec l'UML : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -88,7 +95,7 @@ Décisions prises quand le site et l'UML divergent : [docs/ECARTS.md](docs/ECART
 
 ## Données
 
-Toutes les données viennent de `backend/db.json` du site web. Elles sont converties par `tool/convert_web_data.py`, qui prépare aussi les fichiers de la deuxième moitié (spécialités, tests, documents). **Aucune donnée officielle n'est inventée.** Scores minimums, rangs, frais, délais et listes de pièces sont des **valeurs d'exemple**, signalées comme telles dans l'app. Il faut les vérifier dans les sources officielles avant toute utilisation réelle.
+Toutes les données viennent de `backend/db.json` du site web. Elles sont converties par `tool/convert_web_data.py`. **Aucune donnée officielle n'est inventée.** Scores minimums, rangs, frais, délais et listes de pièces sont des **valeurs d'exemple**, signalées comme telles dans l'app. Il faut les vérifier dans les sources officielles avant toute utilisation réelle.
 
 Pour mettre les données à jour après une modification du site :
 
@@ -98,4 +105,4 @@ python3 tool/convert_web_data.py ../khotwa-web1/backend/db.json
 
 ## Identité visuelle
 
-Police Tajawal (fournie dans `assets/fonts`, licence OFL). Couleurs : navy `#1D3557` (texte), bleu `#457B9D` (actions), menthe `#EAF3EF` (fond), vert `#10B981` (fait), rouge `#E63946` (urgent / déconnexion), ambre `#F59E0B` (accents). Chaque couleur garde un seul sens. Les critères de Bastien et Scapin appliqués sont listés dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#ergonomie).
+Logo de l'équipe (`assets/images`), aussi utilisé comme icône de l'app. Police Tajawal (fournie dans `assets/fonts`, licence OFL). Couleurs : navy `#1D3557` (texte), bleu `#457B9D` (actions), menthe `#EAF3EF` (fond), vert `#10B981` (fait), rouge `#E63946` (urgent / déconnexion), ambre `#F59E0B` (accents). Chaque couleur garde un seul sens. Les critères de Bastien et Scapin appliqués sont listés dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#ergonomie).

@@ -1,0 +1,7 @@
+# Configuration utilisée par la CI (Android seulement, pas de dossier ios/ sur le serveur).
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/images/app_icon.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/icon_foreground.png"

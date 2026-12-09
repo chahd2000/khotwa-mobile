@@ -1,0 +1,371 @@
+{
+ "title": {
+  "ar": "اختبار الشخصية",
+  "fr": "Test de personnalité",
+  "en": "Personality test"
+ },
+ "questions": [
+  {
+   "id": 1,
+   "order": 1,
+   "text": "في السهرية…",
+   "options": [
+    {
+     "id": 0,
+     "text": "نحكي مع برشا ناس",
+     "weights": [
+      {
+       "domain": "E",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "text": "نبقى مع شوية ناس قريبين مني",
+     "weights": [
+      {
+       "domain": "I",
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "order": 2,
+   "text": "باش نشحن طاقتي…",
+   "options": [
+    {
+     "id": 0,
+     "text": "نخرج ونشوف ناس",
+     "weights": [
+      {
+       "domain": "E",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "text": "نقعد وحدي",
+     "weights": [
+      {
+       "domain": "I",
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "order": 3,
+   "text": "نفضّل…",
+   "options": [
+    {
+     "id": 0,
+     "text": "الحقايق الملموسة",
+     "weights": [
+      {
+       "domain": "S",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "text": "الأفكار والإمكانيات",
+     "weights": [
+      {
+       "domain": "N",
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "order": 4,
+   "text": "نفضّل التعليمات…",
+   "options": [
+    {
+     "id": 0,
+     "text": "واضحة ومضبوطة",
+     "weights": [
+      {
+       "domain": "S",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "text": "مفتوحة للتأويل",
+     "weights": [
+      {
+       "domain": "N",
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "order": 5,
+   "text": "نقرّر خاصة…",
+   "options": [
+    {
+     "id": 0,
+     "text": "بالمنطق والموضوعية",
+     "weights": [
+      {
+       "domain": "T",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "text": "على حسب قيمي وتأثير قراري على الناس",
+     "weights": [
+      {
+       "domain": "F",
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "order": 6,
+   "text": "كي يصير خلاف…",
+   "options": [
+    {
+     "id": 0,
+     "text": "نلوّج على اللي هو الصحيح",
+     "weights": [
+      {
+       "domain": "T",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "text": "نلوّج على الوفاق",
+     "weights": [
+      {
+       "domain": "F",
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "order": 7,
+   "text": "التنظيم متاعي…",
+   "options": [
+    {
+     "id": 0,
+     "text": "برنامج مضبوط",
+     "weights": [
+      {
+       "domain": "J",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "text": "نتأقلم على حسب الظروف",
+     "weights": [
+      {
+       "domain": "P",
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "order": 8,
+   "text": "كي يقرب الأجل…",
+   "options": [
+    {
+     "id": 0,
+     "text": "نكمّل بكري",
+     "weights": [
+      {
+       "domain": "J",
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": 1,
+     "text": "نخدم أحسن في آخر لحظة",
+     "weights": [
+      {
+       "domain": "P",
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "types": [
+  {
+   "code": "INTJ",
+   "name": {
+    "ar": "الإستراتيجي",
+    "fr": "Le stratège",
+    "en": "The strategist"
+   },
+   "careers": "مهندس برمجيات، باحث، مصمم أنظمة"
+  },
+  {
+   "code": "INTP",
+   "name": {
+    "ar": "المفكّر",
+    "fr": "Le penseur",
+    "en": "The thinker"
+   },
+   "careers": "عالم بيانات، باحث، مطوّر"
+  },
+  {
+   "code": "ENTJ",
+   "name": {
+    "ar": "القائد",
+    "fr": "Le meneur",
+    "en": "The commander"
+   },
+   "careers": "مدير، محامي أعمال، صاحب مشروع"
+  },
+  {
+   "code": "ENTP",
+   "name": {
+    "ar": "المبتكر",
+    "fr": "L'innovateur",
+    "en": "The innovator"
+   },
+   "careers": "صاحب مشروع، مستشار، مهندس منتوج"
+  },
+  {
+   "code": "INFJ",
+   "name": {
+    "ar": "المرشد",
+    "fr": "Le guide",
+    "en": "The counselor"
+   },
+   "careers": "أخصائي نفساني، أستاذ، مرشد اجتماعي"
+  },
+  {
+   "code": "INFP",
+   "name": {
+    "ar": "المثالي",
+    "fr": "L'idéaliste",
+    "en": "The idealist"
+   },
+   "careers": "كاتب، مصمم، أخصائي نفساني"
+  },
+  {
+   "code": "ENFJ",
+   "name": {
+    "ar": "المربّي",
+    "fr": "Le mentor",
+    "en": "The mentor"
+   },
+   "careers": "أستاذ، موارد بشرية، مدرّب (coach)"
+  },
+  {
+   "code": "ENFP",
+   "name": {
+    "ar": "الملهِم",
+    "fr": "L'inspirateur",
+    "en": "The inspirer"
+   },
+   "careers": "اتصال، تسويق، صحافة"
+  },
+  {
+   "code": "ISTJ",
+   "name": {
+    "ar": "المنظّم",
+    "fr": "L'organisé",
+    "en": "The organizer"
+   },
+   "careers": "محاسب، مهندس مدني، رجل قانون"
+  },
+  {
+   "code": "ISFJ",
+   "name": {
+    "ar": "الحامي",
+    "fr": "Le protecteur",
+    "en": "The protector"
+   },
+   "careers": "ممرض، صيدلي، أستاذ"
+  },
+  {
+   "code": "ESTJ",
+   "name": {
+    "ar": "المسيّر",
+    "fr": "Le gestionnaire",
+    "en": "The manager"
+   },
+   "careers": "مسيّر، إداري، ضابط"
+  },
+  {
+   "code": "ESFJ",
+   "name": {
+    "ar": "الداعم",
+    "fr": "Le soutien",
+    "en": "The supporter"
+   },
+   "careers": "طبيب، ممرض، موارد بشرية"
+  },
+  {
+   "code": "ISTP",
+   "name": {
+    "ar": "الحرفي",
+    "fr": "L'artisan",
+    "en": "The craftsman"
+   },
+   "careers": "مهندس ميكانيك، تقني، طيار"
+  },
+  {
+   "code": "ISFP",
+   "name": {
+    "ar": "الفنان",
+    "fr": "L'artiste",
+    "en": "The artist"
+   },
+   "careers": "مصمم، مهندس ديكور، طبيب بيطري"
+  },
+  {
+   "code": "ESTP",
+   "name": {
+    "ar": "الحيوي",
+    "fr": "L'entrepreneur",
+    "en": "The doer"
+   },
+   "careers": "تاجر، صاحب مشروع، قوات الأمن"
+  },
+  {
+   "code": "ESFP",
+   "name": {
+    "ar": "المنشّط",
+    "fr": "L'animateur",
+    "en": "The entertainer"
+   },
+   "careers": "تنشيط، تنظيم تظاهرات، سياحة"
+  }
+ ]
+}

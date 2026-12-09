@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/widgets/common.dart';
 import '../../models/enums.dart';
 import '../../services/auth_service.dart';
+import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../auth/academic_form.dart';
 
@@ -33,7 +34,8 @@ class _EditAcademicScreenState extends State<EditAcademicScreen> {
   Future<void> _save() async {
     final state = context.read<AppState>();
     final student = state.student!;
-    setState(() => _nameError = AuthService.validateName(_name.text));
+    final nameKey = AuthService.validateName(_name.text);
+    setState(() => _nameError = nameKey == null ? null : context.tr(nameKey));
     if (_nameError != null) return;
     final profile = _formKey.currentState?.buildProfile();
     if (profile == null) return;
@@ -41,7 +43,7 @@ class _EditAcademicScreenState extends State<EditAcademicScreen> {
     await state.profiles.updateAcademicProfile(student, profile);
     if (!mounted) return;
     state.refresh();
-    showToast(context, 'تسجّلت التبديلات ✓');
+    showToast(context, context.tr('edit.saved'));
     Navigator.pop(context);
   }
 
@@ -49,7 +51,7 @@ class _EditAcademicScreenState extends State<EditAcademicScreen> {
   Widget build(BuildContext context) {
     final student = context.read<AppState>().student!;
     return Scaffold(
-      appBar: AppBar(title: const Text('معطياتي')),
+      appBar: AppBar(title: Text(context.tr('profile.academic'))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(18),
@@ -62,17 +64,17 @@ class _EditAcademicScreenState extends State<EditAcademicScreen> {
                   TextField(
                     controller: _name,
                     decoration: InputDecoration(
-                      labelText: 'الإسم واللقب',
+                      labelText: context.tr('auth.fullName'),
                       errorText: _nameError,
                       prefixIcon: const Icon(Icons.person_outline),
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text('المستوى : ${widget.status.label} (تختارو مرة وحدة كي تعمل الحساب)',
+                  Text(context.tr('edit.statusNote', {'status': context.tr(widget.status.labelKey)}),
                       style: Theme.of(context).textTheme.bodySmall),
                   AcademicForm(key: _formKey, status: widget.status, initial: student.profile),
                   const SizedBox(height: 16),
-                  FilledButton(onPressed: _save, child: const Text('سجّل التبديلات')),
+                  FilledButton(onPressed: _save, child: Text(context.tr('edit.save'))),
                 ],
               ),
             ),

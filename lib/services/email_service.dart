@@ -17,7 +17,7 @@ class DevMail {
 /// Mode simulé : aucun e-mail n'est réellement envoyé.
 ///
 /// Le dernier code est publié dans [lastMail] pour que l'écran de
-/// vérification l'affiche dans un encadré « وضع تجريبي ». À remplacer par
+/// vérification l'affiche dans un encadré « mode démo ». Le vrai envoi passe par
 /// [SmtpEmailService] (ou Firebase) pour la version réelle.
 class DevInboxEmailService implements EmailService {
   final ValueNotifier<DevMail?> lastMail = ValueNotifier<DevMail?>(null);
@@ -39,7 +39,7 @@ typedef MailTransport = Future<void> Function({
 
 /// Envoi réel (UML : SmtpEmailService). Il ne contient que le message ;
 /// le transport est injecté, ce qui garde les identifiants SMTP hors de
-/// l'application. Voir docs/FIREBASE.md.
+/// l'application. Voir docs/SUPABASE.md.
 class SmtpEmailService implements EmailService {
   SmtpEmailService(this.transport);
 
@@ -48,9 +48,8 @@ class SmtpEmailService implements EmailService {
   @override
   Future<void> sendVerificationCode(String email, String code) => transport(
         to: email,
-        subject: 'خطوة · كود التأكيد $code',
-        text: 'مرحبا،\n\nالكود متاعك هو : $code\n'
-            'صالح 5 دقايق، واستعملو مرة وحدة برك.\n'
-            'كان موش إنت اللي طلبتو، تجاهل الرسالة هاذي.\n\nفريق خطوة',
+        subject: 'Khotwa · $code',
+        text: 'Khotwa : $code\n'
+            '(5 min · 1 utilisation / 1 use)\n',
       );
 }

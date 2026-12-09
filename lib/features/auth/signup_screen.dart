@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../l10n/strings.dart';
 import '../../models/enums.dart';
 import '../../services/auth_service.dart';
 import '../../state/app_state.dart';
@@ -27,10 +28,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _confirm = TextEditingController();
   final _formKey = GlobalKey<AcademicFormState>();
   StudyStatus? _status;
-  String? _nameError, _emailError, _passwordError, _confirmError, _error;
+  String? _nameError, _emailError, _passwordError, _confirmError;
+  AuthException? _error;
   bool _busy = false;
 
-  static const _titles = ['معلوماتك', 'مستواك الدراسي', 'معطياتك الدراسية'];
+  static const _titles = ['signup.step1', 'signup.step2', 'signup.step3'];
 
   @override
   void dispose() {
@@ -41,20 +43,22 @@ class _SignUpScreenState extends State<SignUpScreen> {
     super.dispose();
   }
 
+  String? _t(String? key) => key == null ? null : context.tr(key);
+
   void _next() {
     setState(() => _error = null);
     if (_step == 0) {
       setState(() {
-        _nameError = AuthService.validateName(_name.text);
-        _emailError = AuthService.validateEmail(_email.text);
-        _passwordError = AuthService.validatePassword(_password.text);
-        _confirmError = _confirm.text != _password.text ? 'كلمتين العبور موش كيف كيف.' : null;
+        _nameError = _t(AuthService.validateName(_name.text));
+        _emailError = _t(AuthService.validateEmail(_email.text));
+        _passwordError = _t(AuthService.validatePassword(_password.text));
+        _confirmError = _confirm.text != _password.text ? context.tr('err.passwordMatch') : null;
       });
       if ([_nameError, _emailError, _passwordError, _confirmError].any((e) => e != null)) return;
       setState(() => _step = 1);
     } else if (_step == 1) {
       if (_status == null) {
-        setState(() => _error = 'اختار مستواك باش تكمّل.');
+        setState(() => _error = const AuthException('err.chooseStatus'));
         return;
       }
       setState(() => _step = 2);
@@ -79,7 +83,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     if (profile == null) return;
     setState(() => _busy = true);
     try {
-      await context.read<AppState>().auth.requestSignUp(SignUpData(
+      await context.read<AppState>().backend.requestSignUp(SignUpData(
             fullName: _name.text,
             email: _email.text,
             password: _password.text,
@@ -88,12 +92,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
       if (!mounted) return;
       await Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (_) => VerifyCodeScreen(email: _email.text.trim(), purpose: CodePurpose.signup),
-        ),
+        MaterialPageRoute(builder: (_) => VerifyCodeScreen(email: _email.text.trim(), purpose: CodePurpose.signup)),
       );
     } on AuthException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) setState(() => _error = e);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -101,63 +103,74 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
     return PopScope(
       canPop: _step == 0,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _back();
       },
-      child: Scaffold(
-        appBar: AppBar(
-          leading: IconButton(
-            tooltip: 'رجوع',
-            icon: const Icon(Icons.arrow_back),
-            onPressed: _back,
-          ),
-          title: const Text('حساب جديد'),
-        ),
-        body: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _StepIndicator(step: _step, titles: _titles),
-                const SizedBox(height: 14),
-                KCard(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: AuthScaffold(
+        showBack: true,
+        title: context.tr('signup.title'),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _StepIndicator(step: _step, count: _titles.length),
+            const SizedBox(height: 16),
+            AuthCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(context.tr(_titles[_step]), style: t.headlineSmall),
+                  const SizedBox(height: 16),
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 220),
+                    child: KeyedSubtree(
+                      key: ValueKey(_step),
+                      child: switch (_step) {
+                        0 => _identity(),
+                        1 => _statusChoice(),
+                        _ => AcademicForm(key: _formKey, status: _status!),
+                      },
+                    ),
+                  ),
+                  FormError(_error == null ? null : context.trError(_error!)),
+                  const SizedBox(height: 20),
+                  Row(
                     children: [
-                      Text(_titles[_step], style: Theme.of(context).textTheme.titleLarge),
-                      const SizedBox(height: 12),
-                      if (_step == 0) _identity(),
-                      if (_step == 1) _statusChoice(),
-                      if (_step == 2) AcademicForm(key: _formKey, status: _status!),
-                      FormError(_error),
-                      const SizedBox(height: 18),
-                      FilledButton(
-                        onPressed: _busy ? null : _next,
-                        child: _busy
-                            ? const SizedBox(
-                                width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4))
-                            : Text(_step < 2 ? 'كمّل' : 'ابعثلي كود التأكيد'),
+                      if (_step > 0) ...[
+                        Expanded(
+                          flex: 2,
+                          child: OutlinedButton(onPressed: _back, child: Text(context.tr('common.back'))),
+                        ),
+                        const SizedBox(width: 10),
+                      ],
+                      Expanded(
+                        flex: 3,
+                        child: BusyButton(
+                          label: context.tr(_step < 2 ? 'common.continue' : 'signup.sendCode'),
+                          busy: _busy,
+                          onPressed: _next,
+                        ),
                       ),
                     ],
                   ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text('عندك حساب؟'),
-                    TextButton(
-                      onPressed: () => Navigator.popUntil(context, (r) => r.isFirst),
-                      child: const Text('سجّل دخولك'),
-                    ),
-                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(context.tr('signup.haveAccount'), style: t.bodyMedium),
+                TextButton(
+                  onPressed: () => Navigator.popUntil(context, (r) => r.isFirst),
+                  child: Text(context.tr('signup.login')),
                 ),
               ],
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -172,9 +185,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
               textCapitalization: TextCapitalization.words,
               autofillHints: const [AutofillHints.name],
               decoration: InputDecoration(
-                labelText: 'الإسم واللقب',
+                labelText: context.tr('auth.fullName'),
                 errorText: _nameError,
-                prefixIcon: const Icon(Icons.person_outline),
+                prefixIcon: const Icon(Icons.person_outline_rounded),
               ),
             ),
             const SizedBox(height: 14),
@@ -184,42 +197,42 @@ class _SignUpScreenState extends State<SignUpScreen> {
               textDirection: TextDirection.ltr,
               autofillHints: const [AutofillHints.email],
               decoration: InputDecoration(
-                labelText: 'البريد الإلكتروني',
+                labelText: context.tr('auth.email'),
                 hintText: 'name@example.com',
                 errorText: _emailError,
-                prefixIcon: const Icon(Icons.mail_outline),
+                prefixIcon: const Icon(Icons.alternate_email_rounded),
               ),
             ),
             const SizedBox(height: 14),
             PasswordField(
               controller: _password,
-              label: 'كلمة العبور (8 حروف وأرقام على الأقل)',
+              label: context.tr('auth.passwordNew'),
               errorText: _passwordError,
               autofillHints: const [AutofillHints.newPassword],
             ),
             const SizedBox(height: 14),
-            PasswordField(controller: _confirm, label: 'عاود كلمة العبور', errorText: _confirmError),
+            PasswordField(controller: _confirm, label: context.tr('auth.passwordConfirm'), errorText: _confirmError),
           ],
         ),
       );
 
   Widget _statusChoice() {
-    const details = {
-      StudyStatus.bac: ('🎓', 'باكالوريا', 'احسب السكور FG واعمل اختبار الشعب.'),
-      StudyStatus.prepa: ('📖', 'مرحلة تحضيرية', 'MP / PC / PT : قارن ترتيبك بمدارس المهندسين.'),
-      StudyStatus.licence: ('💼', 'إجازة', 'مناظرات، ماسترات وقراية في الخارج.'),
+    const icons = {
+      StudyStatus.bac: Icons.school_rounded,
+      StudyStatus.prepa: Icons.menu_book_rounded,
+      StudyStatus.licence: Icons.work_outline_rounded,
     };
     return Column(
       children: [
-        Text('الاختيار هذا يتسجّل مع حسابك.', style: Theme.of(context).textTheme.bodySmall),
-        const SizedBox(height: 10),
+        Text(context.tr('signup.statusNote'), style: Theme.of(context).textTheme.bodySmall),
+        const SizedBox(height: 12),
         for (final s in StudyStatus.values)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: _StatusCard(
-              emoji: details[s]!.$1,
-              title: details[s]!.$2,
-              text: details[s]!.$3,
+              icon: icons[s]!,
+              title: context.tr(s.labelKey),
+              text: context.tr('signup.status.${s.name}'),
               selected: _status == s,
               onTap: () => setState(() {
                 _status = s;
@@ -234,14 +247,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
 class _StatusCard extends StatelessWidget {
   const _StatusCard({
-    required this.emoji,
+    required this.icon,
     required this.title,
     required this.text,
     required this.selected,
     required this.onTap,
   });
 
-  final String emoji;
+  final IconData icon;
   final String title;
   final String text;
   final bool selected;
@@ -251,35 +264,38 @@ class _StatusCard extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
         selected: selected,
         button: true,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: selected ? AppColors.blueSoft : AppColors.surface,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: selected ? AppColors.blue : AppColors.line, width: selected ? 2 : 1),
-            ),
-            child: Row(
-              children: [
-                Text(emoji, style: const TextStyle(fontSize: 26)),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-                      Text(text, style: Theme.of(context).textTheme.bodySmall),
-                    ],
+        child: Material(
+          color: selected ? AppColors.blueSoft : AppColors.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+            side: BorderSide(color: selected ? AppColors.blue : AppColors.line, width: selected ? 2 : 1),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                children: [
+                  IconTile(
+                    background: selected ? AppColors.blue : AppColors.surfaceAlt,
+                    size: 46,
+                    child: Icon(icon, color: selected ? Colors.white : AppColors.blue),
                   ),
-                ),
-                Icon(
-                  selected ? Icons.radio_button_checked : Icons.radio_button_off,
-                  color: selected ? AppColors.blue : AppColors.faint,
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
+                        Text(text, style: Theme.of(context).textTheme.bodySmall),
+                      ],
+                    ),
+                  ),
+                  Icon(selected ? Icons.check_circle_rounded : Icons.circle_outlined,
+                      color: selected ? AppColors.blue : AppColors.line),
+                ],
+              ),
             ),
           ),
         ),
@@ -287,18 +303,35 @@ class _StatusCard extends StatelessWidget {
 }
 
 class _StepIndicator extends StatelessWidget {
-  const _StepIndicator({required this.step, required this.titles});
+  const _StepIndicator({required this.step, required this.count});
 
   final int step;
-  final List<String> titles;
+  final int count;
 
   @override
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('الخطوة ${step + 1} من ${titles.length}', style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(height: 6),
-          KProgressBar((step + 1) / titles.length, color: AppColors.blue),
+          Text(context.tr('signup.stepOf', {'n': step + 1, 'total': count}),
+              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              for (var i = 0; i < count; i++) ...[
+                Expanded(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: i <= step ? Colors.white : const Color(0x55FFFFFF),
+                      borderRadius: BorderRadius.circular(9),
+                    ),
+                  ),
+                ),
+                if (i < count - 1) const SizedBox(width: 6),
+              ],
+            ],
+          ),
         ],
       );
 }

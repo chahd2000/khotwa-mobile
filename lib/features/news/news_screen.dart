@@ -3,8 +3,11 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../l10n/l10n_text.dart';
+import '../../l10n/strings.dart';
 import '../../models/content.dart';
 import '../../state/app_state.dart';
+import '../shell/main_shell.dart';
 import '../shell/page_header.dart';
 import 'news_detail_screen.dart';
 
@@ -36,7 +39,7 @@ class _NewsScreenState extends State<NewsScreen> {
     final state = context.watch<AppState>();
     final student = state.student!;
     final now = DateTime.now();
-    final categories = <String, String>{for (final n in state.catalog.news) n.category: n.categoryName};
+    final categories = <String, L10nText>{for (final n in state.catalog.news) n.category: n.categoryName};
     final q = _query.text.trim().toLowerCase();
 
     final list = state.content.getNews().where((n) {
@@ -44,66 +47,71 @@ class _NewsScreenState extends State<NewsScreen> {
       if (_filter != 'all' && _filter != 'urgent' && n.category != _filter) return false;
       if (_mine && !n.levels.contains(student.status)) return false;
       if (_openOnly && !n.isOpen(now)) return false;
-      if (q.isNotEmpty && !'${n.title} ${n.source} ${n.summary}'.toLowerCase().contains(q)) return false;
+      if (q.isNotEmpty && !'${n.title.all} ${n.source.all} ${n.summary.all}'.toLowerCase().contains(q)) return false;
       return true;
     }).toList();
 
     return SafeArea(
-      child: Builder(
-        builder: (context) {
+      bottom: false,
+      child: FutureBuilder<Set<int>>(
+        key: ValueKey(state.version),
+        future: state.content.favorites(student),
+        builder: (context, snap) {
+          final favs = snap.data ?? const <int>{};
           return ListView(
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, kTabBarSpace),
             children: [
-              const PageHeader(title: 'أخبار وفرص 📰', subtitle: 'منح، مناظرات وآجال، في بلاصة وحدة.'),
+              PageHeader(title: context.tr('news.title'), subtitle: context.tr('news.subtitle')),
               TextField(
                 controller: _query,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
-                  hintText: 'لوّج على عرض ولا منحة…',
-                  prefixIcon: const Icon(Icons.search),
+                  hintText: context.tr('news.search'),
+                  prefixIcon: const Icon(Icons.search_rounded),
                   suffixIcon: _query.text.isEmpty
                       ? null
                       : IconButton(
-                          tooltip: 'امسح',
-                          icon: const Icon(Icons.close),
+                          tooltip: context.tr('common.clear'),
+                          icon: const Icon(Icons.close_rounded),
                           onPressed: () => setState(_query.clear),
                         ),
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    _chip('all', 'الكل'),
-                    _chip('urgent', 'عاجل'),
-                    for (final e in categories.entries) _chip(e.key, e.value),
+                    _chip('all', context.tr('common.all')),
+                    _chip('urgent', context.tr('news.urgent')),
+                    for (final e in categories.entries) _chip(e.key, e.value.on(context)),
                   ],
                 ),
               ),
-              Row(
+              const SizedBox(height: 6),
+              Wrap(
+                spacing: 8,
                 children: [
                   FilterChip(
-                    label: const Text('على قد مستواي'),
+                    label: Text(context.tr('news.myLevel')),
                     selected: _mine,
+                    selectedColor: AppColors.blueSoft,
+                    labelStyle: TextStyle(color: _mine ? AppColors.blue : AppColors.navy, fontWeight: FontWeight.w700),
                     onSelected: (v) => setState(() => _mine = v),
                   ),
-                  const SizedBox(width: 6),
                   FilterChip(
-                    label: const Text('المفتوحة برك'),
+                    label: Text(context.tr('news.openOnly')),
                     selected: _openOnly,
+                    selectedColor: AppColors.blueSoft,
+                    labelStyle: TextStyle(color: _openOnly ? AppColors.blue : AppColors.navy, fontWeight: FontWeight.w700),
                     onSelected: (v) => setState(() => _openOnly = v),
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
-              if (list.isEmpty)
-                const EmptyState(
-                  icon: Icons.search_off,
-                  text: 'ما فماش عروض بالفلاتر هاذم. شيل «على قد مستواي» ولا بدّل البحث.',
-                ),
-              for (final n in list) NewsCard(item: n),
-              const ExampleNote('الأخبار أمثلة من النسخة التجريبية. تثبّت ديما من المصدر الرسمي وتاريخ النشر.'),
+              const SizedBox(height: 12),
+              if (list.isEmpty) EmptyState(icon: Icons.search_off_rounded, text: context.tr('news.empty')),
+              for (final n in list) NewsCard(item: n, favorite: favs.contains(n.id)),
+              ExampleNote(context.tr('news.note')),
             ],
           );
         },
@@ -111,28 +119,34 @@ class _NewsScreenState extends State<NewsScreen> {
     );
   }
 
-  Widget _chip(String id, String label) => Padding(
-        padding: const EdgeInsetsDirectional.only(end: 6),
-        child: ChoiceChip(
-          label: Text(label),
-          selected: _filter == id,
-          selectedColor: id == 'urgent' ? AppColors.redSoft : AppColors.blueSoft,
-          onSelected: (_) => setState(() => _filter = id),
-        ),
-      );
+  Widget _chip(String id, String label) {
+    final selected = _filter == id;
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: 8),
+      child: ChoiceChip(
+        label: Text(label),
+        selected: selected,
+        selectedColor: id == 'urgent' ? AppColors.red : AppColors.navy,
+        labelStyle: TextStyle(color: selected ? Colors.white : AppColors.navy, fontWeight: FontWeight.w700),
+        onSelected: (_) => setState(() => _filter = id),
+      ),
+    );
+  }
 }
 
 /// Carte d'actualité : badge urgent, source et date.
 class NewsCard extends StatelessWidget {
-  const NewsCard({super.key, required this.item});
+  const NewsCard({super.key, required this.item, this.favorite = false});
 
   final NewsItem item;
+  final bool favorite;
 
   @override
   Widget build(BuildContext context) {
     final state = context.read<AppState>();
     final urgent = state.content.isUrgent(item);
     final d = item.daysLeft(DateTime.now());
+    final t = Theme.of(context).textTheme;
     return KCard(
       accent: urgent ? AppColors.red : null,
       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => NewsDetailScreen(item: item))),
@@ -141,29 +155,44 @@ class NewsCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              if (urgent) const Padding(padding: EdgeInsetsDirectional.only(end: 6), child: Pill.red('عاجل')),
-              Pill.blue(item.categoryName),
+              if (urgent) ...[Pill.red(context.tr('news.urgent')), const SizedBox(width: 6)],
+              Flexible(child: Pill.blue(item.categoryName.on(context))),
+              const Spacer(),
+              if (favorite) const Icon(Icons.bookmark_rounded, color: AppColors.blue, size: 20),
             ],
           ),
+          const SizedBox(height: 10),
+          Text(item.title.on(context), style: t.titleMedium),
+          const SizedBox(height: 2),
+          Text(item.source.on(context), style: t.bodySmall),
           const SizedBox(height: 8),
-          Text(item.title, style: Theme.of(context).textTheme.titleMedium),
-          Text(item.source, style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(height: 6),
-          Text(item.summary, style: Theme.of(context).textTheme.bodyMedium),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Icon(Icons.schedule, size: 16, color: urgent ? AppColors.red : AppColors.faint),
-              const SizedBox(width: 4),
-              Text(
-                d < 0 ? 'تسكّرت' : 'آخر أجل : ${formatDate(item.deadline)} (${daysLeftLabel(d)})',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: urgent ? AppColors.red : AppColors.muted,
+          Text(item.summary.on(context), style: t.bodyMedium, maxLines: 3, overflow: TextOverflow.ellipsis),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+            decoration: BoxDecoration(
+              color: urgent ? AppColors.redSoft : AppColors.surfaceAlt,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.event_rounded, size: 16, color: urgent ? AppColors.red : AppColors.muted),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    d < 0
+                        ? context.tr('days.closed')
+                        : '${context.tr('news.deadline')} ${formatDate(item.deadline)} · ${daysLeftLabel(context, d)}',
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: urgent ? AppColors.red : AppColors.muted,
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

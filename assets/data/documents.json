@@ -1,0 +1,300 @@
+[
+ {
+  "id": 1,
+  "name": {
+   "ar": "تبديل بطاقة التعريف من تلميذ إلى طالب",
+   "fr": "CIN : passer d'élève à étudiant",
+   "en": "ID card: from pupil to student"
+  },
+  "icon": "🪪",
+  "description": "تحديث الوضعية المهنية لدخول الجامعة.",
+  "heading": "تبديل بطاقة التعريف من تلميذ إلى طالب 🪪",
+  "intro": "كي تدخل للجامعة، يلزمك تحيّن وضعيتك المهنية في بطاقة التعريف الوطنية.",
+  "papers": [
+   {
+    "id": 100,
+    "label": "مضمون ولادة حديث، ما فاتوش 3 أشهر.",
+    "order": 1
+   },
+   {
+    "id": 101,
+    "label": "نسخة من بطاقة التعريف الوطنية القديمة مع الأصل.",
+    "order": 2
+   },
+   {
+    "id": 102,
+    "label": "3 تصاور شمسية بخلفية بيضاء أو فاتحة.",
+    "order": 3
+   },
+   {
+    "id": 103,
+    "label": "شهادة ترسيم جامعي تثبت إنك طالب.",
+    "order": 4
+   },
+   {
+    "id": 104,
+    "label": "مطلب تغيير المعطيات المهنية.",
+    "order": 5
+   },
+   {
+    "id": 105,
+    "label": "وصل خلاص معلوم الطابع الجبائي.",
+    "order": 6
+   }
+  ],
+  "adminInfo": {
+   "items": [
+    {
+     "label": "وين تمشي؟",
+     "text": "مركز الأمن أو الحرس الوطني المختص ترابيا."
+    },
+    {
+     "label": "قداش تكلف؟",
+     "text": "3 دنانير إذا البطاقة في حالة جيدة، 25 دينار إذا متضررة."
+    }
+   ],
+   "officialSourceUrl": null,
+   "sourceLabel": "إدارتي - تجديد بطاقة التعريف",
+   "updatedAt": null
+  },
+  "isExample": true
+ },
+ {
+  "id": 2,
+  "name": {
+   "ar": "كيفاش تعمل Passeport وإنت طالب؟",
+   "fr": "Faire son passeport quand on est étudiant",
+   "en": "Getting a passport as a student"
+  },
+  "icon": "✈️",
+  "description": "تحضير ملف جواز السفر للسفر أو التربص.",
+  "heading": "كيفاش تعمل Passeport وإنت طالب؟ ✈️",
+  "intro": "تحب تسافر، تعمل Stage، ولا تخطط تقضي عطلة خارج تونس؟",
+  "papers": [
+   {
+    "id": 200,
+    "label": "استمارة مطلب جواز سفر معمرة وممضاة.",
+    "order": 1
+   },
+   {
+    "id": 201,
+    "label": "نسخة من بطاقة التعريف الوطنية مع تقديم الأصل.",
+    "order": 2
+   },
+   {
+    "id": 202,
+    "label": "4 تصاور شمسية بخلفية بيضاء.",
+    "order": 3
+   },
+   {
+    "id": 203,
+    "label": "شهادة ترسيم جامعي أو شهادة حضور.",
+    "order": 4
+   },
+   {
+    "id": 204,
+    "label": "وصل خلاص معلوم الطابع الجبائي.",
+    "order": 5
+   }
+  ],
+  "adminInfo": {
+   "items": [
+    {
+     "label": "وين تمشي؟",
+     "text": "مركز الأمن أو الحرس الوطني المختص ترابيا."
+    },
+    {
+     "label": "قداش تكلف؟",
+     "text": "20 دينار (معلوم الطابع الجبائي للطلبة)."
+    }
+   ],
+   "officialSourceUrl": null,
+   "sourceLabel": "وزارة الداخلية - إجراءات جواز السفر",
+   "updatedAt": null
+  },
+  "isExample": true
+ },
+ {
+  "id": 3,
+  "name": {
+   "ar": "Carte Technologique Internationale (CTI)",
+   "fr": "Carte technologique internationale (CTI)",
+   "en": "International tech card (CTI)"
+  },
+  "icon": "💳",
+  "description": "كيفاش تعملها كطالب؟ (1000 DT/سنة)",
+  "heading": "Carte Technologique Internationale 💳",
+  "intro": "تحب تخلّص abonnement متاع logiciels ولا خدمات أجنبية عبر الإنترنت؟",
+  "papers": [
+   {
+    "id": 300,
+    "label": "نسخة مطابقة للأصل من شهادة الباكالوريا.",
+    "order": 1
+   },
+   {
+    "id": 301,
+    "label": "نسخة من بطاقة التعريف الوطنية.",
+    "order": 2
+   },
+   {
+    "id": 302,
+    "label": "حساب بريدي جاري CCP فعّال.",
+    "order": 3
+   },
+   {
+    "id": 303,
+    "label": "مطلب الحصول على البطاقة تعمّرو في مكتب البريد.",
+    "order": 4
+   }
+  ],
+  "adminInfo": {
+   "items": [
+    {
+     "label": "وين تمشي؟",
+     "text": "في مكتب بريد يوفر خدمة CTI."
+    },
+    {
+     "label": "الحد الأقصى",
+     "text": "1000 DT / سنة."
+    }
+   ],
+   "officialSourceUrl": null,
+   "sourceLabel": "إدارتي - الحصول على CTI عبر البريد التونسي",
+   "updatedAt": null
+  },
+  "isExample": true
+ },
+ {
+  "id": 4,
+  "name": {
+   "ar": "أول عام Fac؟ أوراق المنحة الجامعية",
+   "fr": "Première année ? Le dossier de la bourse",
+   "en": "First year? University grant papers"
+  },
+  "icon": "🎓",
+  "description": "تقديم مطلب للحصول على المنحة الجامعية.",
+  "heading": "أول عام Fac؟ أوراق المنحة الجامعية 🎓",
+  "intro": "تنجم تقدّم مطلب للحصول على المنحة الجامعية حسب شروط الاستحقاق.",
+  "papers": [
+   {
+    "id": 400,
+    "label": "نسخة من مطلب الترشح الإلكتروني.",
+    "order": 1
+   },
+   {
+    "id": 401,
+    "label": "نسخة من بطاقة التعريف الوطنية.",
+    "order": 2
+   },
+   {
+    "id": 402,
+    "label": "نسخة مطابقة للأصل من شهادة الترسيم النهائي.",
+    "order": 3
+   },
+   {
+    "id": 403,
+    "label": "مضمون ولادة.",
+    "order": 4
+   },
+   {
+    "id": 404,
+    "label": "التصاريح السنوية بالدخل للأب والأم.",
+    "order": 5
+   },
+   {
+    "id": 405,
+    "label": "شهادة عدم الانخراط بالصناديق الاجتماعية.",
+    "order": 6
+   },
+   {
+    "id": 406,
+    "label": "التزام الولي ممضى.",
+    "order": 7
+   }
+  ],
+  "adminInfo": {
+   "items": [
+    {
+     "label": "وين تمشي؟",
+     "text": "ديوان الخدمات الجامعية للشمال (OOUN)."
+    }
+   ],
+   "officialSourceUrl": null,
+   "sourceLabel": "قائمة وثائق المنحة للطلبة الجدد",
+   "updatedAt": null
+  },
+  "isExample": true
+ },
+ {
+  "id": 5,
+  "name": {
+   "ar": "المبيت الجامعي (OOUS)",
+   "fr": "Foyer universitaire (OOUS)",
+   "en": "University housing (OOUS)"
+  },
+  "icon": "🏠",
+  "description": "التسجيل في المبيت الجامعي.",
+  "heading": "المبيت الجامعي (OOUS)",
+  "intro": "حضّر ملف المبيت خطوة خطوة.",
+  "papers": [
+   {
+    "id": 500,
+    "label": "اعمل حساب في oous.tn",
+    "order": 1
+   },
+   {
+    "id": 501,
+    "label": "شهادة إقامة",
+    "order": 2
+   },
+   {
+    "id": 502,
+    "label": "اختار الرغبات متاعك للمبيت",
+    "order": 3
+   }
+  ],
+  "adminInfo": {
+   "items": [],
+   "officialSourceUrl": null,
+   "sourceLabel": "المصدر الرسمي",
+   "updatedAt": "2026-11-10"
+  },
+  "isExample": true
+ },
+ {
+  "id": 6,
+  "name": {
+   "ar": "الدفتر الأبيض (Carnet blanc)",
+   "fr": "Carnet blanc",
+   "en": "Carnet blanc (health booklet)"
+  },
+  "icon": "📒",
+  "description": "مساعدة اجتماعية للطلبة المستحقين.",
+  "heading": "الدفتر الأبيض (Carnet blanc)",
+  "intro": "ثبّت كان تستحقها وحضّر الطلب متاعك.",
+  "papers": [
+   {
+    "id": 600,
+    "label": "ثبّت كان تستحق المساعدة",
+    "order": 1
+   },
+   {
+    "id": 601,
+    "label": "حضّر الوثائق المثبتة",
+    "order": 2
+   },
+   {
+    "id": 602,
+    "label": "قدّم الطلب",
+    "order": 3
+   }
+  ],
+  "adminInfo": {
+   "items": [],
+   "officialSourceUrl": null,
+   "sourceLabel": "المصدر الرسمي",
+   "updatedAt": "2026-11-10"
+  },
+  "isExample": true
+ }
+]

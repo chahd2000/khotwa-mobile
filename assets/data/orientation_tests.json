@@ -1,0 +1,1360 @@
+[
+ {
+  "id": "bac",
+  "targetStatus": "BAC",
+  "topN": 5,
+  "title": {
+   "ar": "أي الشعب تلائمك؟ (20 سؤال)",
+   "fr": "Quelles filières te correspondent ? (20 questions)",
+   "en": "Which fields suit you? (20 questions)"
+  },
+  "questions": [
+   {
+    "id": 1,
+    "order": 1,
+    "text": "في الويكاند الفارغ، تحب…",
+    "options": [
+     {
+      "id": 0,
+      "text": "تبني ولا تبرمج مشروع",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "ing",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "تعاون واحد",
+      "weights": [
+       {
+        "domain": "san",
+        "weight": 1.0
+       },
+       {
+        "domain": "ens",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "ترسم ولا تكتب",
+      "weights": [
+       {
+        "domain": "art",
+        "weight": 1.0
+       },
+       {
+        "domain": "let",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "order": 2,
+    "text": "المادة المفضلة عندك…",
+    "options": [
+     {
+      "id": 0,
+      "text": "الرياضيات والفيزياء",
+      "weights": [
+       {
+        "domain": "sci",
+        "weight": 1.0
+       },
+       {
+        "domain": "ing",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "علوم الحياة والأرض",
+      "weights": [
+       {
+        "domain": "san",
+        "weight": 1.0
+       },
+       {
+        "domain": "sci",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "الاقتصاد ولا التاريخ",
+      "weights": [
+       {
+        "domain": "ges",
+        "weight": 1.0
+       },
+       {
+        "domain": "dro",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "order": 3,
+    "text": "في المجموعة، إنت اللي…",
+    "options": [
+     {
+      "id": 0,
+      "text": "ينظّم ويسيّر",
+      "weights": [
+       {
+        "domain": "ges",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "يشرح للآخرين",
+      "weights": [
+       {
+        "domain": "ens",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "يلقى الحل التقني",
+      "weights": [
+       {
+        "domain": "ing",
+        "weight": 1.0
+       },
+       {
+        "domain": "inf",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "order": 4,
+    "text": "تتخيّل روحك تخدم…",
+    "options": [
+     {
+      "id": 0,
+      "text": "في مخبر",
+      "weights": [
+       {
+        "domain": "sci",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "في سبيطار",
+      "weights": [
+       {
+        "domain": "san",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "في ورشة ولا مكتب دراسات",
+      "weights": [
+       {
+        "domain": "ing",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "order": 5,
+    "text": "اللي يحمّسك…",
+    "options": [
+     {
+      "id": 0,
+      "text": "تفهم كيفاش تخدم الأشياء",
+      "weights": [
+       {
+        "domain": "sci",
+        "weight": 1.0
+       },
+       {
+        "domain": "inf",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "تدافع على الحق",
+      "weights": [
+       {
+        "domain": "dro",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "تخلق حاجة زينة",
+      "weights": [
+       {
+        "domain": "art",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "order": 6,
+    "text": "قدّام مشكل، إنت…",
+    "options": [
+     {
+      "id": 0,
+      "text": "ترسم شيما ولا خوارزمية",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "ing",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "تلوّج على القوانين",
+      "weights": [
+       {
+        "domain": "dro",
+        "weight": 1.0
+       },
+       {
+        "domain": "ges",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "تسمع للناس المعنيين",
+      "weights": [
+       {
+        "domain": "san",
+        "weight": 1.0
+       },
+       {
+        "domain": "ens",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "order": 7,
+    "text": "من بين المهن هاذي، الأحلى…",
+    "options": [
+     {
+      "id": 0,
+      "text": "مهندس",
+      "weights": [
+       {
+        "domain": "ing",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "أستاذ",
+      "weights": [
+       {
+        "domain": "ens",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "باحث",
+      "weights": [
+       {
+        "domain": "sci",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "order": 8,
+    "text": "الأرقام بالنسبة ليك…",
+    "options": [
+     {
+      "id": 0,
+      "text": "متعة",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "ges",
+        "weight": 1.0
+       },
+       {
+        "domain": "sci",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "أداة",
+      "weights": [
+       {
+        "domain": "ing",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "نفضّل الكلمات عليها",
+      "weights": [
+       {
+        "domain": "let",
+        "weight": 1.0
+       },
+       {
+        "domain": "dro",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "order": 9,
+    "text": "تكون مرتاح أكثر كي…",
+    "options": [
+     {
+      "id": 0,
+      "text": "تحكي قدّام الناس",
+      "weights": [
+       {
+        "domain": "dro",
+        "weight": 1.0
+       },
+       {
+        "domain": "ens",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "تخدم وحدك على مشروع",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "sci",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "تخدم بيديك",
+      "weights": [
+       {
+        "domain": "ing",
+        "weight": 1.0
+       },
+       {
+        "domain": "art",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "order": 10,
+    "text": "ريبورتاج يشدّك كان يحكي على…",
+    "options": [
+     {
+      "id": 0,
+      "text": "التكنولوجيا الجديدة",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "ing",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "الصحة وجسم الإنسان",
+      "weights": [
+       {
+        "domain": "san",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "الاقتصاد والمؤسسات",
+      "weights": [
+       {
+        "domain": "ges",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 11,
+    "order": 11,
+    "text": "اللغات والثقافة بالنسبة ليك…",
+    "options": [
+     {
+      "id": 0,
+      "text": "شغف",
+      "weights": [
+       {
+        "domain": "let",
+        "weight": 1.0
+       },
+       {
+        "domain": "art",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "أداة خدمة",
+      "weights": [
+       {
+        "domain": "ges",
+        "weight": 1.0
+       },
+       {
+        "domain": "dro",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "موش أولويتي",
+      "weights": [
+       {
+        "domain": "sci",
+        "weight": 1.0
+       },
+       {
+        "domain": "ing",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 12,
+    "order": 12,
+    "text": "في القسم، تحب…",
+    "options": [
+     {
+      "id": 0,
+      "text": "التجارب والـTP",
+      "weights": [
+       {
+        "domain": "sci",
+        "weight": 1.0
+       },
+       {
+        "domain": "san",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "المناقشات والعروض",
+      "weights": [
+       {
+        "domain": "dro",
+        "weight": 1.0
+       },
+       {
+        "domain": "let",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "تمارين المنطق",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "ing",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 13,
+    "order": 13,
+    "text": "حلمك…",
+    "options": [
+     {
+      "id": 0,
+      "text": "تعمل مشروعك الخاص",
+      "weights": [
+       {
+        "domain": "ges",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "تخترع حاجة جديدة",
+      "weights": [
+       {
+        "domain": "ing",
+        "weight": 1.0
+       },
+       {
+        "domain": "sci",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "تبدّل المجتمع",
+      "weights": [
+       {
+        "domain": "dro",
+        "weight": 1.0
+       },
+       {
+        "domain": "ens",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 14,
+    "order": 14,
+    "text": "تحس روحك جاهز باش…",
+    "options": [
+     {
+      "id": 0,
+      "text": "تاخذ قرارات مصيرية",
+      "weights": [
+       {
+        "domain": "san",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "تسيّر ميزانيات",
+      "weights": [
+       {
+        "domain": "ges",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "تصلّح أعطاب معقدة",
+      "weights": [
+       {
+        "domain": "ing",
+        "weight": 1.0
+       },
+       {
+        "domain": "inf",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "order": 15,
+    "text": "تشدّك…",
+    "options": [
+     {
+      "id": 0,
+      "text": "البناءات والمدن",
+      "weights": [
+       {
+        "domain": "ing",
+        "weight": 1.0
+       },
+       {
+        "domain": "art",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "الكمبيوتر والذكاء الاصطناعي",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "الناس وتصرفاتهم",
+      "weights": [
+       {
+        "domain": "ens",
+        "weight": 1.0
+       },
+       {
+        "domain": "san",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 16,
+    "order": 16,
+    "text": "أسلوب الخدمة متاعك…",
+    "options": [
+     {
+      "id": 0,
+      "text": "روتين واضح",
+      "weights": [
+       {
+        "domain": "ges",
+        "weight": 1.0
+       },
+       {
+        "domain": "dro",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "تحديات جديدة",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "sci",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "إبداع حر",
+      "weights": [
+       {
+        "domain": "art",
+        "weight": 1.0
+       },
+       {
+        "domain": "let",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 17,
+    "order": 17,
+    "text": "في المستقبل، تحب…",
+    "options": [
+     {
+      "id": 0,
+      "text": "الاستقرار في الوظيفة العمومية",
+      "weights": [
+       {
+        "domain": "dro",
+        "weight": 1.0
+       },
+       {
+        "domain": "ens",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "مرتب كبير في التكنولوجيا ولا المالية",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "ges",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "فايدة للمجتمع",
+      "weights": [
+       {
+        "domain": "san",
+        "weight": 1.0
+       },
+       {
+        "domain": "ens",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "order": 18,
+    "text": "نهارك المثالي…",
+    "options": [
+     {
+      "id": 0,
+      "text": "في الميدان",
+      "weights": [
+       {
+        "domain": "ing",
+        "weight": 1.0
+       },
+       {
+        "domain": "san",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "في المكتب",
+      "weights": [
+       {
+        "domain": "ges",
+        "weight": 1.0
+       },
+       {
+        "domain": "inf",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "في قسم ولا ورشة",
+      "weights": [
+       {
+        "domain": "ens",
+        "weight": 1.0
+       },
+       {
+        "domain": "art",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 19,
+    "order": 19,
+    "text": "تحب تفهم…",
+    "options": [
+     {
+      "id": 0,
+      "text": "الكائنات الحية",
+      "weights": [
+       {
+        "domain": "san",
+        "weight": 1.0
+       },
+       {
+        "domain": "sci",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "القوانين",
+      "weights": [
+       {
+        "domain": "dro",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "الأسواق",
+      "weights": [
+       {
+        "domain": "ges",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 20,
+    "order": 20,
+    "text": "النجاح بالنسبة ليك…",
+    "options": [
+     {
+      "id": 0,
+      "text": "تولّي خبير تقني معروف",
+      "weights": [
+       {
+        "domain": "ing",
+        "weight": 1.0
+       },
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "sci",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "تساعد الناس",
+      "weights": [
+       {
+        "domain": "san",
+        "weight": 1.0
+       },
+       {
+        "domain": "ens",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "تسيّر وتقنع",
+      "weights": [
+       {
+        "domain": "ges",
+        "weight": 1.0
+       },
+       {
+        "domain": "dro",
+        "weight": 1.0
+       },
+       {
+        "domain": "let",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prepa",
+  "targetStatus": "PREPA",
+  "topN": 3,
+  "title": {
+   "ar": "شنوة نوع المهندس اللي يلائمك؟ (10 أسئلة)",
+   "fr": "Quel ingénieur es-tu ? (10 questions)",
+   "en": "Which kind of engineer are you? (10 questions)"
+  },
+  "questions": [
+   {
+    "id": 1,
+    "order": 1,
+    "text": "المشروع المفضل عندك…",
+    "options": [
+     {
+      "id": 0,
+      "text": "تطبيق ولا ذكاء اصطناعي",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "جسر ولا سدّ",
+      "weights": [
+       {
+        "domain": "civ",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "موتور ولا روبو",
+      "weights": [
+       {
+        "domain": "mec",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "order": 2,
+    "text": "تفضّل…",
+    "options": [
+     {
+      "id": 0,
+      "text": "دارة كهربائية ولا شبكة اتصالات",
+      "weights": [
+       {
+        "domain": "ele",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "تنظّم مصنع",
+      "weights": [
+       {
+        "domain": "ind",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "عملية كيميائية ولا دواء",
+      "weights": [
+       {
+        "domain": "bio",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "order": 3,
+    "text": "في الـTP، تفضّل…",
+    "options": [
+     {
+      "id": 0,
+      "text": "البرمجة",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "الإلكترونيك",
+      "weights": [
+       {
+        "domain": "ele",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "المواد والميكانيك",
+      "weights": [
+       {
+        "domain": "mec",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "order": 4,
+    "text": "تتخيّل روحك أكثر…",
+    "options": [
+     {
+      "id": 0,
+      "text": "في ورشة بناء",
+      "weights": [
+       {
+        "domain": "civ",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "في سلسلة إنتاج",
+      "weights": [
+       {
+        "domain": "ind",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "في مخبر",
+      "weights": [
+       {
+        "domain": "bio",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "order": 5,
+    "text": "الرياضيات اللي تعجبك…",
+    "options": [
+     {
+      "id": 0,
+      "text": "الخوارزميات والاحتمالات",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "ind",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "الإشارات والأمواج",
+      "weights": [
+       {
+        "domain": "ele",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "ميكانيك الهياكل",
+      "weights": [
+       {
+        "domain": "civ",
+        "weight": 1.0
+       },
+       {
+        "domain": "mec",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "order": 6,
+    "text": "بعد الدبلوم…",
+    "options": [
+     {
+      "id": 0,
+      "text": "ستارت أب تكنولوجية",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "ele",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "شركة صناعية كبيرة",
+      "weights": [
+       {
+        "domain": "ind",
+        "weight": 1.0
+       },
+       {
+        "domain": "mec",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "مكتب دراسات",
+      "weights": [
+       {
+        "domain": "civ",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "order": 7,
+    "text": "تشدّك…",
+    "options": [
+     {
+      "id": 0,
+      "text": "البيانات والذكاء الاصطناعي",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "ind",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "الطاقات المتجددة",
+      "weights": [
+       {
+        "domain": "ele",
+        "weight": 1.0
+       },
+       {
+        "domain": "mec",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "البيئة والماء",
+      "weights": [
+       {
+        "domain": "bio",
+        "weight": 1.0
+       },
+       {
+        "domain": "civ",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "order": 8,
+    "text": "تحب تحسّن…",
+    "options": [
+     {
+      "id": 0,
+      "text": "عملية إنتاج",
+      "weights": [
+       {
+        "domain": "ind",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "كود",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "مادة ولا منتوج",
+      "weights": [
+       {
+        "domain": "bio",
+        "weight": 1.0
+       },
+       {
+        "domain": "mec",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "order": 9,
+    "text": "بيئة الخدمة المثالية…",
+    "options": [
+     {
+      "id": 0,
+      "text": "قدّام الكمبيوتر",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "ele",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "في الميدان",
+      "weights": [
+       {
+        "domain": "civ",
+        "weight": 1.0
+       },
+       {
+        "domain": "mec",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "في ورشة ولا مخبر",
+      "weights": [
+       {
+        "domain": "bio",
+        "weight": 1.0
+       },
+       {
+        "domain": "ind",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "order": 10,
+    "text": "أولويتك في الكاريار…",
+    "options": [
+     {
+      "id": 0,
+      "text": "تولّي مسؤول وتسيّر",
+      "weights": [
+       {
+        "domain": "ind",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 1,
+      "text": "خبرة تقنية دقيقة",
+      "weights": [
+       {
+        "domain": "inf",
+        "weight": 1.0
+       },
+       {
+        "domain": "ele",
+        "weight": 1.0
+       }
+      ]
+     },
+     {
+      "id": 2,
+      "text": "تبني بنية تحتية",
+      "weights": [
+       {
+        "domain": "civ",
+        "weight": 1.0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

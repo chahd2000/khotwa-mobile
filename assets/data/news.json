@@ -14,7 +14,11 @@
   "verifiedAt": "2026-11-10",
   "deadline": "2026-12-15",
   "category": "etranger",
-  "categoryName": "القراية في الخارج",
+  "categoryName": {
+   "ar": "القراية في الخارج",
+   "fr": "Études à l'étranger",
+   "en": "Study abroad"
+  },
   "levels": [
    "BAC",
    "PREPA",
@@ -37,7 +41,11 @@
   "verifiedAt": "2026-11-10",
   "deadline": "2027-02-28",
   "category": "etranger",
-  "categoryName": "القراية في الخارج",
+  "categoryName": {
+   "ar": "القراية في الخارج",
+   "fr": "Études à l'étranger",
+   "en": "Study abroad"
+  },
   "levels": [
    "PREPA",
    "LICENCE"
@@ -60,7 +68,11 @@
   "verifiedAt": "2026-11-10",
   "deadline": "2026-12-20",
   "category": "ingenieur",
-  "categoryName": "من الإجازة للهندسة",
+  "categoryName": {
+   "ar": "من الإجازة للهندسة",
+   "fr": "De la licence à l'ingénierie",
+   "en": "From bachelor to engineering"
+  },
   "levels": [
    "LICENCE"
   ],
@@ -81,7 +93,11 @@
   "verifiedAt": "2026-11-10",
   "deadline": "2027-01-31",
   "category": "ingenieur",
-  "categoryName": "من الإجازة للهندسة",
+  "categoryName": {
+   "ar": "من الإجازة للهندسة",
+   "fr": "De la licence à l'ingénierie",
+   "en": "From bachelor to engineering"
+  },
   "levels": [
    "LICENCE"
   ],
@@ -103,7 +119,11 @@
   "verifiedAt": "2026-11-10",
   "deadline": "2027-01-10",
   "category": "securite",
-  "categoryName": "مناظرات الأمن",
+  "categoryName": {
+   "ar": "مناظرات الأمن",
+   "fr": "Concours de la sécurité",
+   "en": "Security forces exams"
+  },
   "levels": [
    "BAC",
    "LICENCE"
@@ -126,7 +146,11 @@
   "verifiedAt": "2026-11-10",
   "deadline": "2026-12-28",
   "category": "securite",
-  "categoryName": "مناظرات الأمن",
+  "categoryName": {
+   "ar": "مناظرات الأمن",
+   "fr": "Concours de la sécurité",
+   "en": "Security forces exams"
+  },
   "levels": [
    "BAC",
    "LICENCE"
@@ -148,7 +172,11 @@
   "verifiedAt": "2026-11-10",
   "deadline": "2026-10-30",
   "category": "securite",
-  "categoryName": "مناظرات الأمن",
+  "categoryName": {
+   "ar": "مناظرات الأمن",
+   "fr": "Concours de la sécurité",
+   "en": "Security forces exams"
+  },
   "levels": [
    "BAC",
    "LICENCE"

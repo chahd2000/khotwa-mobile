@@ -1,122 +1,218 @@
 [
  {
   "id": "tunis",
-  "name": "تونس",
+  "name": {
+   "ar": "تونس",
+   "fr": "Tunis",
+   "en": "Tunis"
+  },
   "group": "grand-tunis"
  },
  {
   "id": "ariana",
-  "name": "أريانة",
+  "name": {
+   "ar": "أريانة",
+   "fr": "Ariana",
+   "en": "Ariana"
+  },
   "group": "grand-tunis"
  },
  {
   "id": "ben-arous",
-  "name": "بن عروس",
+  "name": {
+   "ar": "بن عروس",
+   "fr": "Ben Arous",
+   "en": "Ben Arous"
+  },
   "group": "grand-tunis"
  },
  {
   "id": "manouba",
-  "name": "منوبة",
+  "name": {
+   "ar": "منوبة",
+   "fr": "Manouba",
+   "en": "Manouba"
+  },
   "group": "grand-tunis"
  },
  {
   "id": "nabeul",
-  "name": "نابل",
+  "name": {
+   "ar": "نابل",
+   "fr": "Nabeul",
+   "en": "Nabeul"
+  },
   "group": "nabeul"
  },
  {
   "id": "zaghouan",
-  "name": "زغوان",
+  "name": {
+   "ar": "زغوان",
+   "fr": "Zaghouan",
+   "en": "Zaghouan"
+  },
   "group": "zaghouan"
  },
  {
   "id": "bizerte",
-  "name": "بنزرت",
+  "name": {
+   "ar": "بنزرت",
+   "fr": "Bizerte",
+   "en": "Bizerte"
+  },
   "group": "bizerte"
  },
  {
   "id": "beja",
-  "name": "باجة",
+  "name": {
+   "ar": "باجة",
+   "fr": "Béja",
+   "en": "Beja"
+  },
   "group": "beja"
  },
  {
   "id": "jendouba",
-  "name": "جندوبة",
+  "name": {
+   "ar": "جندوبة",
+   "fr": "Jendouba",
+   "en": "Jendouba"
+  },
   "group": "jendouba"
  },
  {
   "id": "kef",
-  "name": "الكاف",
+  "name": {
+   "ar": "الكاف",
+   "fr": "Le Kef",
+   "en": "Kef"
+  },
   "group": "kef"
  },
  {
   "id": "siliana",
-  "name": "سليانة",
+  "name": {
+   "ar": "سليانة",
+   "fr": "Siliana",
+   "en": "Siliana"
+  },
   "group": "siliana"
  },
  {
   "id": "sousse",
-  "name": "سوسة",
+  "name": {
+   "ar": "سوسة",
+   "fr": "Sousse",
+   "en": "Sousse"
+  },
   "group": "sousse"
  },
  {
   "id": "monastir",
-  "name": "المنستير",
+  "name": {
+   "ar": "المنستير",
+   "fr": "Monastir",
+   "en": "Monastir"
+  },
   "group": "monastir"
  },
  {
   "id": "mahdia",
-  "name": "المهدية",
+  "name": {
+   "ar": "المهدية",
+   "fr": "Mahdia",
+   "en": "Mahdia"
+  },
   "group": "mahdia"
  },
  {
   "id": "sfax",
-  "name": "صفاقس",
+  "name": {
+   "ar": "صفاقس",
+   "fr": "Sfax",
+   "en": "Sfax"
+  },
   "group": "sfax"
  },
  {
   "id": "kairouan",
-  "name": "القيروان",
+  "name": {
+   "ar": "القيروان",
+   "fr": "Kairouan",
+   "en": "Kairouan"
+  },
   "group": "kairouan"
  },
  {
   "id": "kasserine",
-  "name": "القصرين",
+  "name": {
+   "ar": "القصرين",
+   "fr": "Kasserine",
+   "en": "Kasserine"
+  },
   "group": "kasserine"
  },
  {
   "id": "sidi-bouzid",
-  "name": "سيدي بوزيد",
+  "name": {
+   "ar": "سيدي بوزيد",
+   "fr": "Sidi Bouzid",
+   "en": "Sidi Bouzid"
+  },
   "group": "sidi-bouzid"
  },
  {
   "id": "gabes",
-  "name": "قابس",
+  "name": {
+   "ar": "قابس",
+   "fr": "Gabès",
+   "en": "Gabes"
+  },
   "group": "gabes"
  },
  {
   "id": "medenine",
-  "name": "مدنين",
+  "name": {
+   "ar": "مدنين",
+   "fr": "Médenine",
+   "en": "Medenine"
+  },
   "group": "medenine"
  },
  {
   "id": "tataouine",
-  "name": "تطاوين",
+  "name": {
+   "ar": "تطاوين",
+   "fr": "Tataouine",
+   "en": "Tataouine"
+  },
   "group": "tataouine"
  },
  {
   "id": "kebili",
-  "name": "قبلي",
+  "name": {
+   "ar": "قبلي",
+   "fr": "Kébili",
+   "en": "Kebili"
+  },
   "group": "kebili"
  },
  {
   "id": "tozeur",
-  "name": "توزر",
+  "name": {
+   "ar": "توزر",
+   "fr": "Tozeur",
+   "en": "Tozeur"
+  },
   "group": "tozeur"
  },
  {
   "id": "gafsa",
-  "name": "قفصة",
+  "name": {
+   "ar": "قفصة",
+   "fr": "Gafsa",
+   "en": "Gafsa"
+  },
   "group": "gafsa"
  }
 ]

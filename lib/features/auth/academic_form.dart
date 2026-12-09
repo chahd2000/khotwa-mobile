@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../l10n/strings.dart';
 import '../../models/academic_profile.dart';
 import '../../models/enums.dart';
 import '../../models/reference.dart';
@@ -87,13 +88,13 @@ class AcademicFormState extends State<AcademicForm> {
     });
     switch (widget.status) {
       case StudyStatus.bac:
-        if (_region == null) return _fail('اختار الولاية متاعك.');
+        if (_region == null) return _fail(context.tr('err.region'));
         final info = state.catalog.section(_section);
         final grades = {for (final s in info.subjects) s: _gradeValue(s)};
         final bad = state.fg.firstInvalid(info, grades);
         if (bad != null) {
           setState(() => _invalidSubject = bad);
-          return _fail('أدخل عدد بين 0 و20 في ${state.catalog.subjectLabel(bad)}.');
+          return _fail(context.tr('err.grade', {'subject': state.catalog.subjectLabel(bad).on(context)}));
         }
         final clean = grades.map((k, v) => MapEntry(k, v!));
         return BacProfile(
@@ -106,10 +107,10 @@ class AcademicFormState extends State<AcademicForm> {
       case StudyStatus.prepa:
         final rank = int.tryParse(_rank.text.trim());
         if (rank == null || rank < 1 || rank > 5000) {
-          return _fail('اكتب ترتيبك (رقم صحيح من 1 لـ5000).');
+          return _fail(context.tr('err.rank'));
         }
         final year = int.tryParse(_year.text.trim());
-        if (year == null || year < 2000 || year > 2100) return _fail('اكتب عام المناظرة (مثال : 2026).');
+        if (year == null || year < 2000 || year > 2100) return _fail(context.tr('err.year'));
         return PrepaProfile(track: _track, rank: rank, concoursYear: year, updatedAt: now);
       case StudyStatus.licence:
         return LicenceProfile(field: _field.text.trim(), year: _licenceYear, updatedAt: now);
@@ -138,7 +139,7 @@ class AcademicFormState extends State<AcademicForm> {
             padding: const EdgeInsets.only(top: 10),
             child: Row(
               children: [
-                const Icon(Icons.error_outline, color: AppColors.red, size: 18),
+                const Icon(Icons.error_outline_rounded, color: AppColors.red, size: 18),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(_error!,
@@ -152,8 +153,8 @@ class AcademicFormState extends State<AcademicForm> {
   }
 
   Widget _label(String t) => Padding(
-        padding: const EdgeInsets.only(top: 12, bottom: 6),
-        child: Text(t, style: const TextStyle(fontWeight: FontWeight.w700)),
+        padding: const EdgeInsets.only(top: 14, bottom: 8),
+        child: Text(t, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
       );
 
   Widget _bac(AppState state) {
@@ -166,30 +167,32 @@ class AcademicFormState extends State<AcademicForm> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _label('نوع الباك (الشعبة)'),
+        _label(context.tr('form.section')),
         DropdownButtonFormField<BacSection>(
           value: _section,
           isExpanded: true,
           items: [
             for (final s in state.catalog.sections)
-              DropdownMenuItem(value: s.section, child: Text(s.name)),
+              DropdownMenuItem(value: s.section, child: Text(s.name.on(context))),
           ],
           onChanged: (v) => setState(() => _section = v ?? _section),
         ),
-        _label('الولاية (ولاية المعهد اللي نجحت منو)'),
+        _label(context.tr('form.region')),
         DropdownButtonFormField<String>(
           value: _region,
           isExpanded: true,
-          hint: const Text('اختار الولاية'),
+          hint: Text(context.tr('form.regionHint')),
           items: [
-            for (final r in state.catalog.regions) DropdownMenuItem(value: r.id, child: Text(r.name)),
+            for (final r in state.catalog.regions) DropdownMenuItem(value: r.id, child: Text(r.name.on(context))),
           ],
           onChanged: (v) => setState(() => _region = v),
         ),
-        _label('الأعداد متاعك (من 20)'),
+        _label(context.tr('form.grades')),
         _GradesGrid(
           info: info,
-          labelOf: state.catalog.subjectLabel,
+          labelOf: (code) => state.catalog.subjectLabel(code).on(context),
+          coefLabel: (c) => context.tr('form.coef', {'n': c == c.roundToDouble() ? c.toInt() : c}),
+          errorLabel: context.tr('form.gradeRange'),
           controllerOf: _controller,
           invalid: _invalidSubject,
           onChanged: () => setState(() {}),
@@ -200,7 +203,7 @@ class AcademicFormState extends State<AcademicForm> {
           decoration: BoxDecoration(color: AppColors.blueSoft, borderRadius: BorderRadius.circular(14)),
           child: Row(
             children: [
-              const Expanded(child: Text('السكور FG متاعك', style: TextStyle(fontWeight: FontWeight.w700))),
+              Expanded(child: Text(context.tr('form.yourFg'), style: const TextStyle(fontWeight: FontWeight.w700))),
               Text(
                 ready ? '${state.fg.calculate(info, grades)}' : '—',
                 textDirection: TextDirection.ltr,
@@ -209,7 +212,7 @@ class AcademicFormState extends State<AcademicForm> {
             ],
           ),
         ),
-        const ExampleNote('المعاملات أمثلة مأخوذة من دليل التوجيه. النتيجة تقريبية، تثبّت منها في الدليل الرسمي.'),
+        ExampleNote(context.tr('form.fgNote')),
       ],
     );
   }
@@ -217,7 +220,7 @@ class AcademicFormState extends State<AcademicForm> {
   Widget _prepa() => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _label('الشعبة التحضيرية'),
+          _label(context.tr('form.track')),
           SegmentedButton<PrepaTrack>(
             segments: [
               for (final t in PrepaTrack.values) ButtonSegment(value: t, label: Text(t.code)),
@@ -226,15 +229,15 @@ class AcademicFormState extends State<AcademicForm> {
             onSelectionChanged: (s) => setState(() => _track = s.first),
           ),
           const SizedBox(height: 4),
-          Text(_track.label, style: Theme.of(context).textTheme.bodySmall),
-          _label('الترتيب متاعك في المناظرة الوطنية (Rang)'),
+          Text(context.tr(_track.labelKey), style: Theme.of(context).textTheme.bodySmall),
+          _label(context.tr('form.rank')),
           TextField(
             controller: _rank,
             keyboardType: TextInputType.number,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            decoration: const InputDecoration(hintText: 'مثال : 120', prefixIcon: Icon(Icons.tag)),
+            decoration: InputDecoration(hintText: context.tr('form.rankHint'), prefixIcon: const Icon(Icons.tag_rounded)),
           ),
-          _label('عام المناظرة'),
+          _label(context.tr('form.year')),
           TextField(
             controller: _year,
             keyboardType: TextInputType.number,
@@ -247,13 +250,13 @@ class AcademicFormState extends State<AcademicForm> {
   Widget _licence() => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const ExampleNote('لطلبة الإجازة، ما فماش اختبار ولا اختصاصات توّا. تنجم تتبّع المناظرات والفرص في «الأخبار».'),
-          _label('الاختصاص (اختياري)'),
+          ExampleNote(context.tr('form.licenceNote')),
+          _label(context.tr('form.field')),
           TextField(
             controller: _field,
-            decoration: const InputDecoration(hintText: 'مثال : إعلامية التصرف', prefixIcon: Icon(Icons.school_outlined)),
+            decoration: InputDecoration(hintText: context.tr('form.fieldHint'), prefixIcon: const Icon(Icons.school_outlined)),
           ),
-          _label('العام'),
+          _label(context.tr('form.licenceYear')),
           SegmentedButton<int>(
             segments: const [
               ButtonSegment(value: 1, label: Text('1')),
@@ -271,6 +274,8 @@ class _GradesGrid extends StatelessWidget {
   const _GradesGrid({
     required this.info,
     required this.labelOf,
+    required this.coefLabel,
+    required this.errorLabel,
     required this.controllerOf,
     required this.invalid,
     required this.onChanged,
@@ -278,6 +283,8 @@ class _GradesGrid extends StatelessWidget {
 
   final BacSectionInfo info;
   final String Function(String) labelOf;
+  final String Function(double) coefLabel;
+  final String errorLabel;
   final TextEditingController Function(String) controllerOf;
   final String? invalid;
   final VoidCallback onChanged;
@@ -300,8 +307,8 @@ class _GradesGrid extends StatelessWidget {
                 onChanged: (_) => onChanged(),
                 decoration: InputDecoration(
                   labelText: labelOf(s),
-                  helperText: info.coefficients[s] != null ? 'معامل ${info.coefficients[s]}' : ' ',
-                  errorText: invalid == s ? 'بين 0 و20' : null,
+                  helperText: info.coefficients[s] != null ? coefLabel(info.coefficients[s]!) : ' ',
+                  errorText: invalid == s ? errorLabel : null,
                   isDense: true,
                 ),
               ),

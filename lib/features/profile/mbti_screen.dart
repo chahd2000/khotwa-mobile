@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../orientation/question_runner.dart';
 
@@ -30,7 +31,7 @@ class _MbtiScreenState extends State<MbtiScreen> {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     return Scaffold(
-      appBar: AppBar(title: const Text('اختبار الشخصية')),
+      appBar: AppBar(title: Text(context.tr('profile.mbti'))),
       body: SafeArea(
         child: FutureBuilder<String?>(
           key: ValueKey(state.version),
@@ -55,20 +56,20 @@ class _MbtiScreenState extends State<MbtiScreen> {
                             Text(type.code,
                                 textDirection: TextDirection.ltr,
                                 style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w800, color: AppColors.blue)),
-                            Text(type.name, style: Theme.of(context).textTheme.titleLarge),
+                            Text(type.name.on(context), style: Theme.of(context).textTheme.titleLarge),
                             const SizedBox(height: 8),
-                            Text('الناس اللي كيفك ينجحو برشا في المهن هاذوما : ${type.careers}.'),
+                            Text(context.tr('mbti.careers', {'list': type.careers.on(context)})),
                             const SizedBox(height: 14),
                             OutlinedButton.icon(
                               onPressed: () => setState(() => _retake = true),
                               icon: const Icon(Icons.refresh),
-                              label: const Text('عاود الاختبار'),
+                              label: Text(context.tr('results.retake')),
                             ),
                           ],
                         )
                       : QuestionRunner(questions: state.catalog.mbtiQuestions, onDone: _done),
                 ),
-                const ExampleNote('الاختبار هذا يعطيك فكرة على شخصيتك، موش حكم نهائي.'),
+                ExampleNote(context.tr('mbti.note')),
               ],
             );
           },

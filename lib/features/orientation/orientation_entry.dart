@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/widgets/common.dart';
+import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import 'results_screen.dart';
 import 'test_screen.dart';
@@ -12,7 +13,7 @@ Future<void> openOrientation(BuildContext context) async {
   final student = state.student!;
   final test = state.catalog.testFor(student.status);
   if (test == null) {
-    showToast(context, 'ما فماش اختبار لمستواك توّا.');
+    showToast(context, context.tr('test.none'), icon: Icons.info_outline_rounded);
     return;
   }
   final last = await state.profiles.lastAttempt(student, test.id);

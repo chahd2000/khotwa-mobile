@@ -1,3 +1,4 @@
+import '../l10n/l10n_text.dart';
 import 'enums.dart';
 
 class Institution {
@@ -9,8 +10,8 @@ class Institution {
     required this.type,
   });
 
-  final String name;
-  final String city;
+  final L10nText name;
+  final L10nText city;
 
   /// Identifiant du gouvernorat.
   final String region;
@@ -20,8 +21,8 @@ class Institution {
   final String type;
 
   factory Institution.fromJson(Map<String, dynamic> j) => Institution(
-        name: j['name'] as String,
-        city: j['city'] as String,
+        name: L10nText.from(j['name']),
+        city: L10nText.from(j['city']),
         region: j['region'] as String,
         regionGroup: j['regionGroup'] as String,
         type: j['type'] as String,
@@ -109,7 +110,7 @@ class Specialty {
   });
 
   final String id;
-  final String name;
+  final L10nText name;
   final StudyStatus target;
 
   /// Domaines auxquels la spécialité appartient (un seul pour le Bac).
@@ -122,7 +123,7 @@ class Specialty {
 
   factory Specialty.fromJson(Map<String, dynamic> j, StudyStatus target) => Specialty(
         id: j['id'] as String,
-        name: j['name'] as String,
+        name: L10nText.from(j['name']),
         target: target,
         domainCodes: j['domainCodes'] != null
             ? List<String>.from(j['domainCodes'] as List)
@@ -134,7 +135,12 @@ class Specialty {
             .toList(),
       );
 
-  String get fullTitle => target == StudyStatus.bac ? '${institution.name} — $name' : name;
+  /// Titre complet dans la langue [lang].
+  String title(String lang) =>
+      target == StudyStatus.bac ? '${institution.name.of(lang)} — ${name.of(lang)}' : name.of(lang);
+
+  /// Identifiant stable de la ville (texte arabe), pour les filtres.
+  String get cityKey => institution.city.of('ar');
 }
 
 class SpecialtyFilter {
@@ -144,6 +150,8 @@ class SpecialtyFilter {
 
   /// Identifiant du gouvernorat, ou null pour tous.
   final String? region;
+
+  /// Ville : valeur de [Specialty.cityKey].
   final String? city;
   final AdmissionChance? chance;
 

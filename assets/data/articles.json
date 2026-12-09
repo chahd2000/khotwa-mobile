@@ -2,31 +2,59 @@
  "categories": [
   {
    "id": 1,
-   "name": "Bons Plans"
+   "name": {
+    "ar": "Bons Plans",
+    "fr": "Bons plans",
+    "en": "Good deals"
+   }
   },
   {
    "id": 2,
-   "name": "Budget"
+   "name": {
+    "ar": "Budget",
+    "fr": "Budget",
+    "en": "Budget"
+   }
   },
   {
    "id": 3,
-   "name": "Survie"
+   "name": {
+    "ar": "Survie",
+    "fr": "Survie",
+    "en": "Survival"
+   }
   },
   {
    "id": 4,
-   "name": "الإجازة"
+   "name": {
+    "ar": "الإجازة",
+    "fr": "Licence",
+    "en": "Bachelor"
+   }
   },
   {
    "id": 5,
-   "name": "الباك"
+   "name": {
+    "ar": "الباك",
+    "fr": "Bac",
+    "en": "Baccalaureate"
+   }
   },
   {
    "id": 6,
-   "name": "التحضيرية"
+   "name": {
+    "ar": "التحضيرية",
+    "fr": "Prépa",
+    "en": "Prep school"
+   }
   },
   {
    "id": 7,
-   "name": "الراحة"
+   "name": {
+    "ar": "الراحة",
+    "fr": "Bien-être",
+    "en": "Well-being"
+   }
   }
  ],
  "articles": [

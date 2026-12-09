@@ -7,7 +7,11 @@
    "domainCode": "ges",
    "institution": {
     "name": "IHEC Carthage",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -76,7 +80,11 @@
    "domainCode": "ges",
    "institution": {
     "name": "FSEG Tunis",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -136,7 +144,11 @@
    "domainCode": "ges",
    "institution": {
     "name": "IHEC Carthage",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -196,7 +208,11 @@
    "domainCode": "ges",
    "institution": {
     "name": "IHEC Carthage",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -256,7 +272,11 @@
    "domainCode": "san",
    "institution": {
     "name": "Fac. Médecine Tunis",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -301,7 +321,11 @@
    "domainCode": "san",
    "institution": {
     "name": "Fac. Médecine Monastir",
-    "city": "المنستير",
+    "city": {
+     "ar": "المنستير",
+     "fr": "Monastir",
+     "en": "Monastir"
+    },
     "region": "monastir",
     "regionGroup": "monastir",
     "type": "university"
@@ -346,7 +370,11 @@
    "domainCode": "dro",
    "institution": {
     "name": "FDSPT El Manar",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -445,7 +473,11 @@
    "domainCode": "dro",
    "institution": {
     "name": "FDSPT El Manar",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -544,7 +576,11 @@
    "domainCode": "ing",
    "institution": {
     "name": "IPEIT Montfleury",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -595,7 +631,11 @@
    "domainCode": "ing",
    "institution": {
     "name": "IPEIEM El Manar",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -646,7 +686,11 @@
    "domainCode": "ing",
    "institution": {
     "name": "IPEIT Montfleury",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -685,7 +729,11 @@
    "domainCode": "ing",
    "institution": {
     "name": "IPEIEM El Manar",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -724,7 +772,11 @@
    "domainCode": "ing",
    "institution": {
     "name": "IPEIT Montfleury",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -752,7 +804,11 @@
    "domainCode": "ing",
    "institution": {
     "name": "IPEIEM El Manar",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -780,7 +836,11 @@
    "domainCode": "sci",
    "institution": {
     "name": "FST Tunis",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -839,7 +899,11 @@
    "domainCode": "sci",
    "institution": {
     "name": "FST Tunis",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -887,7 +951,11 @@
    "domainCode": "inf",
    "institution": {
     "name": "FST Tunis",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -950,7 +1018,11 @@
    "domainCode": "inf",
    "institution": {
     "name": "FST Tunis",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -1013,7 +1085,11 @@
    "domainCode": "inf",
    "institution": {
     "name": "ISET Radès",
-    "city": "بن عروس",
+    "city": {
+     "ar": "بن عروس",
+     "fr": "Ben Arous",
+     "en": "Ben Arous"
+    },
     "region": "ben-arous",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -1083,7 +1159,11 @@
    "domainCode": "inf",
    "institution": {
     "name": "ISET Charguia",
-    "city": "أريانة",
+    "city": {
+     "ar": "أريانة",
+     "fr": "Ariana",
+     "en": "Ariana"
+    },
     "region": "ariana",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -1153,7 +1233,11 @@
    "domainCode": "ing",
    "institution": {
     "name": "ISET Radès",
-    "city": "بن عروس",
+    "city": {
+     "ar": "بن عروس",
+     "fr": "Ben Arous",
+     "en": "Ben Arous"
+    },
     "region": "ben-arous",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -1212,7 +1296,11 @@
    "domainCode": "ing",
    "institution": {
     "name": "ISET Radès",
-    "city": "بن عروس",
+    "city": {
+     "ar": "بن عروس",
+     "fr": "Ben Arous",
+     "en": "Ben Arous"
+    },
     "region": "ben-arous",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -1260,7 +1348,11 @@
    "domainCode": "let",
    "institution": {
     "name": "FSHST (Faculté du 9 Avril)",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -1319,7 +1411,11 @@
    "domainCode": "let",
    "institution": {
     "name": "FSHST (Faculté du 9 Avril)",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -1411,7 +1507,11 @@
    "domainCode": "ens",
    "institution": {
     "name": "FSHST (Faculté du 9 Avril)",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -1503,7 +1603,11 @@
    "domainCode": "ens",
    "institution": {
     "name": "FSHST (Faculté du 9 Avril)",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "university"
@@ -1646,7 +1750,11 @@
    ],
    "institution": {
     "name": "المدرسة العليا للاتصالات بتونس (أريانة)",
-    "city": "أريانة",
+    "city": {
+     "ar": "أريانة",
+     "fr": "Ariana",
+     "en": "Ariana"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "engineering-school"
@@ -1690,7 +1798,11 @@
    ],
    "institution": {
     "name": "المدرسة الوطنية لعلوم الإعلامية (منوبة)",
-    "city": "منوبة",
+    "city": {
+     "ar": "منوبة",
+     "fr": "Manouba",
+     "en": "Manouba"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "engineering-school"
@@ -1734,7 +1846,11 @@
    ],
    "institution": {
     "name": "المدرسة الوطنية للمهندسين بتونس",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "engineering-school"
@@ -1770,7 +1886,11 @@
    ],
    "institution": {
     "name": "المدرسة الوطنية للمهندسين بتونس",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "engineering-school"
@@ -1814,7 +1934,11 @@
    ],
    "institution": {
     "name": "المدرسة الوطنية للمهندسين بتونس",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "engineering-school"
@@ -1858,7 +1982,11 @@
    ],
    "institution": {
     "name": "المدرسة الوطنية للمهندسين بتونس",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "engineering-school"
@@ -1902,7 +2030,11 @@
    ],
    "institution": {
     "name": "المدرسة الوطنية للمهندسين بتونس",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "engineering-school"
@@ -1946,7 +2078,11 @@
    ],
    "institution": {
     "name": "المدرسة الوطنية للمهندسين بتونس",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "engineering-school"
@@ -1990,7 +2126,11 @@
    ],
    "institution": {
     "name": "المدرسة الوطنية للمهندسين بتونس",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "engineering-school"
@@ -2034,7 +2174,11 @@
    ],
    "institution": {
     "name": "المدرسة الوطنية للمهندسين بتونس",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "engineering-school"
@@ -2078,7 +2222,11 @@
    ],
    "institution": {
     "name": "المدرسة الوطنية للمهندسين بتونس",
-    "city": "تونس",
+    "city": {
+     "ar": "تونس",
+     "fr": "Tunis",
+     "en": "Tunis"
+    },
     "region": "tunis",
     "regionGroup": "grand-tunis",
     "type": "engineering-school"

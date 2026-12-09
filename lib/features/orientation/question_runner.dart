@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../l10n/strings.dart';
 import '../../models/orientation.dart';
 
 /// Affiche les questions une par une, avec progression et retour arrière.
@@ -42,13 +43,13 @@ class _QuestionRunnerState extends State<QuestionRunner> {
       children: [
         Row(
           children: [
-            Pill.blue('سؤال ${_i + 1} من $total'),
+            Pill.blue(context.tr('test.questionOf', {'n': _i + 1, 'total': total})),
             const Spacer(),
             if (_i > 0)
               TextButton.icon(
                 onPressed: () => setState(() => _i--),
-                icon: const Icon(Icons.arrow_back, size: 16),
-                label: const Text('السؤال اللي قبل'),
+                icon: const Icon(Icons.arrow_back_rounded, size: 16),
+                label: Text(context.tr('test.previous')),
               ),
           ],
         ),
@@ -61,13 +62,13 @@ class _QuestionRunnerState extends State<QuestionRunner> {
             key: ValueKey(q.id),
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(q.text, style: Theme.of(context).textTheme.titleLarge),
+              Text(q.text.on(context), style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 14),
               for (final o in q.options)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: _OptionTile(
-                    text: o.text,
+                    text: o.text.on(context),
                     selected: _answers[q.id] == o.id,
                     onTap: () => _choose(o),
                   ),
@@ -93,13 +94,13 @@ class _OptionTile extends StatelessWidget {
         selected: selected,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(18),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 150),
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             decoration: BoxDecoration(
               color: selected ? AppColors.blueSoft : Colors.white,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(18),
               border: Border.all(color: selected ? AppColors.blue : AppColors.line, width: selected ? 2 : 1),
             ),
             child: Row(

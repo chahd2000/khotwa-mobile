@@ -7,6 +7,7 @@ import '../../core/widgets/common.dart';
 import '../../models/enums.dart';
 import '../../models/reference.dart';
 import '../../models/specialty.dart';
+import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 
 /// Spécialités d'un domaine, avec filtres région / ville / probabilité
@@ -28,7 +29,8 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
     final error = await state.profiles.addChoice(state.student!, s.id);
     if (!mounted) return;
     state.refresh();
-    showToast(context, error ?? 'تزادت لرغباتك ✓');
+    showToast(context, context.tr(error ?? 'choices.added', {'n': state.profiles.maxChoices(state.student!.status)}),
+        icon: error == null ? Icons.playlist_add_check_rounded : Icons.info_outline_rounded);
   }
 
   @override
@@ -39,9 +41,10 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
     final regions = {for (final s in all) s.institution.region}.toList()..sort();
     final cities = {
       for (final s in all)
-        if (_filter.region == null || s.institution.region == _filter.region) s.institution.city
+        if (_filter.region == null || s.institution.region == _filter.region) s.cityKey
     }.toList()
       ..sort();
+    final cityNames = {for (final s in all) s.cityKey: s.institution.city};
     final matches = state.search.search(_filter, student.profile);
     final counts = <AdmissionChance, int>{};
     for (final m in state.search.search(SpecialtyFilter(domainCode: widget.domain.code), student.profile)) {
@@ -50,7 +53,7 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
     final isBac = student.status == StudyStatus.bac;
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.domain.name)),
+      appBar: AppBar(title: Text(widget.domain.name.on(context))),
       body: SafeArea(
         child: FutureBuilder<List<String>>(
           key: ValueKey(state.version),
@@ -65,9 +68,10 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(widget.domain.description, style: Theme.of(context).textTheme.bodyMedium),
+                      Text(widget.domain.description.on(context), style: Theme.of(context).textTheme.bodyMedium),
                       const SizedBox(height: 6),
-                      Text('المهن : ${widget.domain.careers}', style: Theme.of(context).textTheme.bodySmall),
+                      Text(context.tr('domain.careers', {'list': widget.domain.careers.on(context)}),
+                          style: Theme.of(context).textTheme.bodySmall),
                       if (counts.isNotEmpty) ...[
                         const SizedBox(height: 10),
                         Wrap(
@@ -87,9 +91,9 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
                   children: [
                     Expanded(
                       child: _Dropdown(
-                        label: 'الولاية',
+                        label: context.tr('filter.region'),
                         value: _filter.region,
-                        items: {for (final r in regions) r: state.catalog.region(r)?.name ?? r},
+                        items: {for (final r in regions) r: state.catalog.region(r)?.name.on(context) ?? r},
                         onChanged: (v) => setState(() => _filter =
                             _filter.copyWith(region: v, clearRegion: v == null, clearCity: true)),
                       ),
@@ -97,9 +101,9 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: _Dropdown(
-                        label: 'المدينة',
+                        label: context.tr('filter.city'),
                         value: _filter.city,
-                        items: {for (final c in cities) c: c},
+                        items: {for (final c in cities) c: cityNames[c]?.on(context) ?? c},
                         onChanged: (v) => setState(() => _filter = _filter.copyWith(city: v, clearCity: v == null)),
                       ),
                     ),
@@ -111,7 +115,7 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
                   child: Row(
                     children: [
                       ChoiceChip(
-                        label: const Text('الكل'),
+                        label: Text(context.tr('common.all')),
                         selected: _filter.chance == null,
                         onSelected: (_) => setState(() => _filter = _filter.copyWith(clearChance: true)),
                       ),
@@ -119,7 +123,7 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
                         Padding(
                           padding: const EdgeInsetsDirectional.only(start: 6),
                           child: ChoiceChip(
-                            label: Text(c.label),
+                            label: Text(context.tr(c.labelKey)),
                             selected: _filter.chance == c,
                             selectedColor: AppColors.chanceSoft(c),
                             onSelected: (_) => setState(() => _filter = _filter.copyWith(chance: c)),
@@ -130,10 +134,7 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
                 ),
                 const SizedBox(height: 12),
                 if (matches.isEmpty)
-                  const EmptyState(
-                    icon: Icons.filter_alt_off_outlined,
-                    text: 'ما فماش اختصاصات بالفلاتر هاذم. بدّل الولاية ولا الحظ.',
-                  ),
+                  EmptyState(icon: Icons.filter_alt_off_outlined, text: context.tr('spec.empty')),
                 for (final m in matches)
                   _MatchCard(
                     match: m,
@@ -146,17 +147,16 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
                 KCard(
                   child: Text(
                     isBac
-                        ? 'كيفاش نحسبو حظوظك؟ نحسبو السكور T متاعك (FG + مواد الشعبة) ونقارنوه بسكور آخر موجّه : '
-                            'مضمون (+${AppConfig.bacThresholds.sure.toStringAsFixed(0)} وأكثر)، '
-                            'ممكن برشا (من +${AppConfig.bacThresholds.probable.toStringAsFixed(0)})، '
-                            'مش مضمون (من ${AppConfig.bacThresholds.uncertain.toStringAsFixed(0)})، صعيب (أقل). '
-                            'الزيادة 7% تتحسب كان الشعبة في نفس المنطقة متاع ولايتك.'
-                        : 'كيفاش نحسبو حظوظك؟ نقارنو ترتيبك بترتيب آخر مقبول : مضمون (أقل من 80% منو)، '
-                            'ممكن برشا (لين 100%)، مش مضمون (لين 115%)، صعيب (أكثر).',
+                        ? context.tr('spec.howBac', {
+                            'sure': AppConfig.bacThresholds.sure.toStringAsFixed(0),
+                            'probable': AppConfig.bacThresholds.probable.toStringAsFixed(0),
+                            'uncertain': AppConfig.bacThresholds.uncertain.toStringAsFixed(0),
+                          })
+                        : context.tr('spec.howPrepa'),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ),
-                const ExampleNote('السكورات والترتيبات أمثلة من دليل 2025، لازم تتثبّت منها. النتيجة تقديرية موش وعد.'),
+                ExampleNote(context.tr('spec.note')),
               ],
             );
           },
@@ -180,7 +180,7 @@ class _Dropdown extends StatelessWidget {
         isExpanded: true,
         decoration: InputDecoration(labelText: label, isDense: true),
         items: [
-          const DropdownMenuItem<String?>(value: null, child: Text('الكل')),
+          DropdownMenuItem<String?>(value: null, child: Text(context.tr('common.all'))),
           for (final e in items.entries) DropdownMenuItem<String?>(value: e.key, child: Text(e.value)),
         ],
         onChanged: onChanged,
@@ -195,7 +195,7 @@ class _ChanceChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Pill(
-        '${chance.label}$suffix',
+        '${context.tr(chance.labelKey)}$suffix',
         background: AppColors.chanceSoft(chance),
         foreground: chance == AdmissionChance.unlikely ? AppColors.muted : AppColors.chance(chance),
       );
@@ -225,11 +225,15 @@ class _MatchCard extends StatelessWidget {
     Widget? action;
     if (match.isEstimated) {
       if (choiceIndex >= 0) {
-        action = Pill.green('✓ في رغباتك (#${choiceIndex + 1})');
+        action = Pill.green(context.tr('spec.inChoices', {'n': choiceIndex + 1}), icon: Icons.check_rounded);
       } else if (choicesFull) {
-        action = Text('رغباتك كاملة ($max/$max)', style: small);
+        action = Text(context.tr('spec.choicesFull', {'n': max}), style: small);
       } else {
-        action = OutlinedButton(onPressed: onAdd, child: const Text('زيدها لرغباتي'));
+        action = OutlinedButton.icon(
+          onPressed: onAdd,
+          icon: const Icon(Icons.playlist_add_rounded, size: 18),
+          label: Text(context.tr('spec.addChoice')),
+        );
       }
     }
     return KCard(
@@ -238,15 +242,19 @@ class _MatchCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text(s.institution.name, style: small, maxLines: 1, overflow: TextOverflow.ellipsis)),
+              Expanded(child: Text(s.institution.name.on(context), style: small, maxLines: 1, overflow: TextOverflow.ellipsis)),
               if (match.chance != null) _ChanceChip(chance: match.chance!),
-              if (match.issue == MatchIssue.notEligible) const Pill('شعبتك ما تقبلهاش'),
-              if (match.issue == MatchIssue.missingData) const Pill('ناقصة معطيات'),
+              if (match.issue == MatchIssue.notEligible) Pill(context.tr('spec.notEligible')),
+              if (match.issue == MatchIssue.missingData) Pill(context.tr('spec.missingData')),
             ],
           ),
           const SizedBox(height: 6),
-          Text(s.name, style: Theme.of(context).textTheme.titleMedium),
-          Text('📍 ${s.institution.city}', style: small),
+          Text(s.name.on(context), style: Theme.of(context).textTheme.titleMedium),
+          Row(children: [
+            const Icon(Icons.place_outlined, size: 15, color: AppColors.faint),
+            const SizedBox(width: 4),
+            Text(s.institution.city.on(context), style: small),
+          ]),
           if (match.isEstimated) ...[
             const SizedBox(height: 10),
             Container(
@@ -258,7 +266,7 @@ class _MatchCard extends StatelessWidget {
           const SizedBox(height: 8),
           Row(
             children: [
-              Expanded(child: Text(_footnote(), style: small)),
+              Expanded(child: Text(_footnote(context), style: small)),
               if (action != null) action,
             ],
           ),
@@ -267,12 +275,12 @@ class _MatchCard extends StatelessWidget {
     );
   }
 
-  String _footnote() {
+  String _footnote(BuildContext context) {
     final c = match.criterion;
     if (c is BacCriterion) {
-      return '${match.specialty.geoBonus ? "فيها زيادة 7%" : "ما فيهاش زيادة 7%"} · المعادلة : ${c.formula}';
+      return '${context.tr(match.specialty.geoBonus ? 'spec.bonusYes' : 'spec.bonusNo')} · ${context.tr('spec.formula')} ${c.formula}';
     }
-    if (c is PrepaCriterion) return '${c.track.code}${c.estimated ? " · تقديري" : ""}';
+    if (c is PrepaCriterion) return '${c.track.code}${c.estimated ? ' · ${context.tr('spec.estimated')}' : ''}';
     return '';
   }
 
@@ -292,9 +300,9 @@ class _MatchCard extends StatelessWidget {
     final diff = match.margin!;
     return Row(
       children: [
-        _num(context, match.bonusApplied ? 'سكورك (+7%)' : 'سكورك', '${match.studentScore}'),
-        _num(context, 'آخر موجّه ${c.year}', '${c.minScore}'),
-        _num(context, 'الفارق', '${diff > 0 ? "+" : ""}$diff'),
+        _num(context, context.tr(match.bonusApplied ? 'spec.yourScoreBonus' : 'spec.yourScore'), '${match.studentScore}'),
+        _num(context, context.tr('spec.lastAdmitted', {'year': c.year}), '${c.minScore}'),
+        _num(context, context.tr('spec.gap'), '${diff > 0 ? "+" : ""}$diff'),
       ],
     );
   }
@@ -303,9 +311,9 @@ class _MatchCard extends StatelessWidget {
     final c = match.criterion as PrepaCriterion;
     return Row(
       children: [
-        _num(context, 'ترتيبك', '#${match.studentRank}'),
-        _num(context, 'آخر مقبول ${c.year}', '#${c.maxRank}'),
-        _num(context, 'المقاعد', '${c.seats ?? "—"}'),
+        _num(context, context.tr('spec.yourRank'), '#${match.studentRank}'),
+        _num(context, context.tr('spec.lastRank', {'year': c.year}), '#${c.maxRank}'),
+        _num(context, context.tr('spec.seats'), '${c.seats ?? "—"}'),
       ],
     );
   }

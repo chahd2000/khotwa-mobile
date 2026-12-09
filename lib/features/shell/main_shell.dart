@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/app_colors.dart';
+import '../../l10n/strings.dart';
 import '../documents/vault_screen.dart';
 import '../home/home_screen.dart';
 import '../news/news_screen.dart';
 import '../profile/profile_screen.dart';
 import '../tips/tips_screen.dart';
 
-/// Barre d'onglets à 5 entrées : Accueil, Actualités, Conseils, Documents, Profil.
+/// Barre d'onglets flottante à 5 entrées : Accueil, Actualités, Conseils,
+/// Documents, Profil.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 
-  /// Permet à un écran de changer d'onglet (ex. « كل الأخبار » sur l'accueil).
+  /// Permet à un écran de changer d'onglet (ex. « tout voir » sur l'accueil).
   static MainShellState of(BuildContext context) => context.findAncestorStateOfType<MainShellState>()!;
 
   @override
@@ -34,7 +37,15 @@ class MainShellState extends State<MainShell> {
 
   @override
   Widget build(BuildContext context) {
+    final items = [
+      (Icons.home_outlined, Icons.home_rounded, 'tab.home'),
+      (Icons.newspaper_outlined, Icons.newspaper_rounded, 'tab.news'),
+      (Icons.lightbulb_outline_rounded, Icons.lightbulb_rounded, 'tab.tips'),
+      (Icons.folder_open_rounded, Icons.folder_rounded, 'tab.documents'),
+      (Icons.person_outline_rounded, Icons.person_rounded, 'tab.profile'),
+    ];
     return Scaffold(
+      extendBody: true,
       body: IndexedStack(
         index: _index,
         children: [
@@ -45,21 +56,30 @@ class MainShellState extends State<MainShell> {
           const ProfileScreen(),
         ],
       ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home_rounded), label: 'الرئيسية'),
-          NavigationDestination(
-              icon: Icon(Icons.newspaper_outlined), selectedIcon: Icon(Icons.newspaper_rounded), label: 'أخبار'),
-          NavigationDestination(
-              icon: Icon(Icons.lightbulb_outline), selectedIcon: Icon(Icons.lightbulb_rounded), label: 'نصائح'),
-          NavigationDestination(
-              icon: Icon(Icons.folder_open_outlined), selectedIcon: Icon(Icons.folder_rounded), label: 'الوثائق'),
-          NavigationDestination(
-              icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person_rounded), label: 'حسابي'),
-        ],
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+        child: Container(
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(28),
+            border: Border.all(color: AppColors.line),
+            boxShadow: const [BoxShadow(color: Color(0x1F1D3557), blurRadius: 30, offset: Offset(0, 12))],
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: NavigationBar(
+            selectedIndex: _index,
+            labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+            onDestinationSelected: (i) => setState(() => _index = i),
+            destinations: [
+              for (final it in items)
+                NavigationDestination(icon: Icon(it.$1), selectedIcon: Icon(it.$2), label: context.tr(it.$3)),
+            ],
+          ),
+        ),
       ),
     );
   }
 }
+
+/// Marge basse des pages, pour ne pas passer sous la barre flottante.
+const double kTabBarSpace = 110;

@@ -32,7 +32,7 @@ class SpecialtySearchService {
     final estimator = _estimatorFor(profile.status);
     final matches = inDomain(profile.status, filter.domainCode)
         .where((s) => filter.region == null || s.institution.region == filter.region)
-        .where((s) => filter.city == null || s.institution.city == filter.city)
+        .where((s) => filter.city == null || s.cityKey == filter.city)
         .map((s) => estimator.estimate(profile, s))
         .where((m) => filter.chance == null || m.chance == filter.chance)
         .toList();
@@ -54,6 +54,6 @@ class SpecialtySearchService {
     final mb = b.margin ?? double.negativeInfinity;
     final m = mb.compareTo(ma);
     if (m != 0) return m;
-    return a.specialty.fullTitle.compareTo(b.specialty.fullTitle);
+    return a.specialty.id.compareTo(b.specialty.id);
   }
 }

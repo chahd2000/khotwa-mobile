@@ -1,28 +1,96 @@
 {
  "subjects": {
-  "MG": "المعدل العام",
-  "AR": "عربية",
-  "PH": "فلسفة",
-  "HG": "تاريخ وجغرافيا",
-  "F": "فرنسية",
-  "Ang": "إنجليزية",
-  "M": "رياضيات",
-  "SP": "علوم فيزيائية",
-  "SVT": "علوم الحياة والأرض",
-  "Ec": "اقتصاد",
-  "Ge": "تصرف",
-  "TE": "تكنولوجيا",
-  "ALGO": "خوارزميات",
+  "MG": {
+   "ar": "المعدل العام",
+   "fr": "Moyenne générale",
+   "en": "Overall average"
+  },
+  "AR": {
+   "ar": "عربية",
+   "fr": "Arabe",
+   "en": "Arabic"
+  },
+  "PH": {
+   "ar": "فلسفة",
+   "fr": "Philosophie",
+   "en": "Philosophy"
+  },
+  "HG": {
+   "ar": "تاريخ وجغرافيا",
+   "fr": "Histoire-géographie",
+   "en": "History and geography"
+  },
+  "F": {
+   "ar": "فرنسية",
+   "fr": "Français",
+   "en": "French"
+  },
+  "Ang": {
+   "ar": "إنجليزية",
+   "fr": "Anglais",
+   "en": "English"
+  },
+  "M": {
+   "ar": "رياضيات",
+   "fr": "Mathématiques",
+   "en": "Mathematics"
+  },
+  "SP": {
+   "ar": "علوم فيزيائية",
+   "fr": "Sciences physiques",
+   "en": "Physics"
+  },
+  "SVT": {
+   "ar": "علوم الحياة والأرض",
+   "fr": "SVT",
+   "en": "Life and earth sciences"
+  },
+  "Ec": {
+   "ar": "اقتصاد",
+   "fr": "Économie",
+   "en": "Economics"
+  },
+  "Ge": {
+   "ar": "تصرف",
+   "fr": "Gestion",
+   "en": "Management"
+  },
+  "TE": {
+   "ar": "تكنولوجيا",
+   "fr": "Technologie",
+   "en": "Technology"
+  },
+  "ALGO": {
+   "ar": "خوارزميات",
+   "fr": "Algorithmique",
+   "en": "Algorithms"
+  },
   "STI": "STI",
-  "SB": "علوم بيولوجية",
-  "SPS": "الاختصاص الرياضي",
-  "EP": "تربية بدنية"
+  "SB": {
+   "ar": "علوم بيولوجية",
+   "fr": "Sciences biologiques",
+   "en": "Biological sciences"
+  },
+  "SPS": {
+   "ar": "الاختصاص الرياضي",
+   "fr": "Spécialité sportive",
+   "en": "Sports specialty"
+  },
+  "EP": {
+   "ar": "تربية بدنية",
+   "fr": "Éducation physique",
+   "en": "Physical education"
+  }
  },
  "sections": [
   {
    "id": "lettres",
    "enum": "LETTRES",
-   "name": "الآداب",
+   "name": {
+    "ar": "الآداب",
+    "fr": "Lettres",
+    "en": "Arts / Humanities"
+   },
    "coefficients": {
     "MG": 4,
     "AR": 1.5,
@@ -43,7 +111,11 @@
   {
    "id": "mathematiques",
    "enum": "MATHS",
-   "name": "الرياضيات",
+   "name": {
+    "ar": "الرياضيات",
+    "fr": "Mathématiques",
+    "en": "Mathematics"
+   },
    "coefficients": {
     "MG": 4,
     "M": 2,
@@ -66,7 +138,11 @@
   {
    "id": "sciences-experimentales",
    "enum": "SCIENCES",
-   "name": "العلوم التجريبية",
+   "name": {
+    "ar": "العلوم التجريبية",
+    "fr": "Sciences expérimentales",
+    "en": "Experimental sciences"
+   },
    "coefficients": {
     "MG": 4,
     "M": 1,
@@ -89,7 +165,11 @@
   {
    "id": "economie-gestion",
    "enum": "ECO",
-   "name": "اقتصاد وتصرف",
+   "name": {
+    "ar": "اقتصاد وتصرف",
+    "fr": "Économie et gestion",
+    "en": "Economics and management"
+   },
    "coefficients": {
     "MG": 4,
     "Ec": 1.5,
@@ -114,7 +194,11 @@
   {
    "id": "sciences-techniques",
    "enum": "TECH",
-   "name": "العلوم التقنية",
+   "name": {
+    "ar": "العلوم التقنية",
+    "fr": "Sciences techniques",
+    "en": "Technical sciences"
+   },
    "coefficients": {
     "MG": 4,
     "TE": 1.5,
@@ -137,7 +221,11 @@
   {
    "id": "sciences-informatique",
    "enum": "INFO",
-   "name": "علوم الإعلامية",
+   "name": {
+    "ar": "علوم الإعلامية",
+    "fr": "Sciences de l'informatique",
+    "en": "Computer science"
+   },
    "coefficients": {
     "MG": 4,
     "M": 1.5,
@@ -162,7 +250,11 @@
   {
    "id": "sport",
    "enum": "SPORT",
-   "name": "الرياضة",
+   "name": {
+    "ar": "الرياضة",
+    "fr": "Sport",
+    "en": "Sports"
+   },
    "coefficients": {
     "MG": 4,
     "SB": 1.5,

@@ -3,7 +3,10 @@
 ## Couches
 
 ```
-Écrans (features/*)  ──lisent──▶  AppState (Provider)
+Écrans (features/*)  ──lisent──▶  AppState (Provider)  ◀──  LocaleController (langue)
+                                     │
+                                     ▼
+                     AuthBackend : SupabaseAuthBackend (en ligne) | LocalAuthBackend (local)
                                      │
                                      ▼
                      Services (logique métier, sans Flutter)
@@ -30,6 +33,7 @@
 | | AuthService | `lib/services/auth_service.dart` |
 | | VerificationService | `lib/services/verification_service.dart` |
 | | EmailService, SmtpEmailService (+ DevInboxEmailService pour le mode simulé) | `lib/services/email_service.dart` |
+| | Back-end réel : Supabase Auth (comptes, code e-mail), tables `profiles` et `user_kv` | `lib/services/supabase_backend.dart`, `supabase/schema.sql` |
 | Profil académique | AcademicProfile, BacProfile, PrepaProfile, LicenceProfile, SubjectGrade | `lib/models/academic_profile.dart` |
 | | BacSection, PrepaTrack | `lib/models/enums.dart` |
 | | FGCalculator | `lib/services/fg_calculator.dart` |

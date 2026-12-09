@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../core/widgets/common.dart';
-import '../../models/enums.dart';
+import '../../core/theme/app_colors.dart';
+import '../../l10n/strings.dart';
 import '../../services/auth_service.dart';
 import '../../state/app_state.dart';
 import 'signup_screen.dart';
@@ -21,7 +21,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   String? _emailError;
-  String? _error;
+  AuthException? _error;
   bool _busy = false;
 
   @override
@@ -32,27 +32,26 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> _submit() async {
+    final emailKey = AuthService.validateEmail(_email.text);
     setState(() {
-      _emailError = AuthService.validateEmail(_email.text);
+      _emailError = emailKey == null ? null : context.tr(emailKey);
       _error = null;
     });
-    if (_emailError != null) return;
+    if (emailKey != null) return;
     if (_password.text.isEmpty) {
-      setState(() => _error = 'اكتب كلمة العبور.');
+      setState(() => _error = const AuthException('err.passwordEmpty'));
       return;
     }
     setState(() => _busy = true);
     try {
-      await context.read<AppState>().auth.requestLogin(_email.text, _password.text);
+      final purpose = await context.read<AppState>().backend.requestLogin(_email.text, _password.text);
       if (!mounted) return;
       await Navigator.push(
         context,
-        MaterialPageRoute(
-          builder: (_) => VerifyCodeScreen(email: _email.text.trim(), purpose: CodePurpose.login),
-        ),
+        MaterialPageRoute(builder: (_) => VerifyCodeScreen(email: _email.text.trim(), purpose: purpose)),
       );
     } on AuthException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) setState(() => _error = e);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -60,82 +59,68 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(20),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
+    final t = Theme.of(context).textTheme;
+    return AuthScaffold(
+      child: Column(
+        children: [
+          const AuthHeader(),
+          AuthCard(
+            child: AutofillGroup(
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const AuthHeader(),
-                  KCard(
-                    padding: const EdgeInsets.all(22),
-                    child: AutofillGroup(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text('مرحبا بيك من جديد 👋', style: Theme.of(context).textTheme.titleLarge),
-                          const SizedBox(height: 4),
-                          Text('سجّل دخولك واكتشف مسارك', style: Theme.of(context).textTheme.bodySmall),
-                          const SizedBox(height: 18),
-                          TextField(
-                            controller: _email,
-                            keyboardType: TextInputType.emailAddress,
-                            textDirection: TextDirection.ltr,
-                            autofillHints: const [AutofillHints.email],
-                            decoration: InputDecoration(
-                              labelText: 'البريد الإلكتروني',
-                              hintText: 'name@example.com',
-                              errorText: _emailError,
-                              prefixIcon: const Icon(Icons.mail_outline),
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          PasswordField(
-                            controller: _password,
-                            label: 'كلمة العبور',
-                            autofillHints: const [AutofillHints.password],
-                            onSubmitted: (_) => _submit(),
-                          ),
-                          FormError(_error),
-                          const SizedBox(height: 18),
-                          FilledButton(
-                            onPressed: _busy ? null : _submit,
-                            child: _busy
-                                ? const SizedBox(
-                                    width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4))
-                                : const Text('تسجيل الدخول'),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            'باش نبعثولك كود تأكيد في الإيميل في كل دخول.',
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                        ],
-                      ),
+                  Text(context.tr('login.title'), style: t.headlineSmall),
+                  const SizedBox(height: 4),
+                  Text(context.tr('login.subtitle'), style: t.bodySmall),
+                  const SizedBox(height: 22),
+                  TextField(
+                    controller: _email,
+                    keyboardType: TextInputType.emailAddress,
+                    textDirection: TextDirection.ltr,
+                    autofillHints: const [AutofillHints.email],
+                    decoration: InputDecoration(
+                      labelText: context.tr('auth.email'),
+                      hintText: 'name@example.com',
+                      errorText: _emailError,
+                      prefixIcon: const Icon(Icons.alternate_email_rounded),
                     ),
                   ),
+                  const SizedBox(height: 14),
+                  PasswordField(
+                    controller: _password,
+                    label: context.tr('auth.password'),
+                    autofillHints: const [AutofillHints.password],
+                    onSubmitted: (_) => _submit(),
+                  ),
+                  FormError(_error == null ? null : context.trError(_error!)),
+                  const SizedBox(height: 20),
+                  BusyButton(label: context.tr('login.submit'), busy: _busy, onPressed: _submit),
+                  const SizedBox(height: 12),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text('ما عندكش حساب؟'),
-                      TextButton(
-                        onPressed: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => const SignUpScreen()),
-                        ),
-                        child: const Text('اعمل حساب'),
-                      ),
+                      const Icon(Icons.shield_outlined, size: 15, color: AppColors.faint),
+                      const SizedBox(width: 6),
+                      Flexible(child: Text(context.tr('login.codeNote'), style: t.bodySmall, textAlign: TextAlign.center)),
                     ],
                   ),
                 ],
               ),
             ),
           ),
-        ),
+          const SizedBox(height: 16),
+          Wrap(
+            alignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(context.tr('login.noAccount'), style: t.bodyMedium),
+              TextButton(
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SignUpScreen())),
+                child: Text(context.tr('login.createAccount')),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

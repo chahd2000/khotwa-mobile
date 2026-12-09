@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/source_card.dart';
+import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 
-/// Liste des pièces d'une catégorie, à cocher, avec les infos administratives.
+/// Liste des pièces d'un dossier, à cocher, avec les infos administratives.
 class ChecklistScreen extends StatelessWidget {
   const ChecklistScreen({super.key, required this.categoryId});
 
@@ -17,8 +18,9 @@ class ChecklistScreen extends StatelessWidget {
     final state = context.watch<AppState>();
     final c = state.vault.getCategory(categoryId);
     final info = c.adminInfo;
+    final t = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(c.name, maxLines: 1, overflow: TextOverflow.ellipsis)),
+      appBar: AppBar(title: Text(c.name.on(context), maxLines: 1, overflow: TextOverflow.ellipsis)),
       body: SafeArea(
         child: FutureBuilder<Set<int>>(
           key: ValueKey(state.version),
@@ -27,42 +29,47 @@ class ChecklistScreen extends StatelessWidget {
             final checked = snap.data ?? const <int>{};
             final p = state.vault.categoryProgress(c, checked);
             return ListView(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
               children: [
+                Row(
+                  children: [
+                    IconTile(
+                      background: p.complete ? AppColors.greenSoft : AppColors.blueSoft,
+                      size: 60,
+                      child: Text(c.icon, style: const TextStyle(fontSize: 28)),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(c.name.on(context), style: t.titleLarge),
+                          Text(context.tr('docs.done', {'done': p.done, 'total': p.total}), style: t.bodySmall),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                KProgressBar(p.percent(), height: 10),
+                const SizedBox(height: 16),
+                Text(c.intro.on(context), style: t.bodyMedium?.copyWith(color: AppColors.muted)),
+                const SizedBox(height: 16),
                 KCard(
-                  padding: const EdgeInsets.all(18),
+                  padding: const EdgeInsets.fromLTRB(8, 14, 8, 8),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          IconTile(
-                            background: p.complete ? AppColors.greenSoft : AppColors.blueSoft,
-                            child: Text(c.icon, style: const TextStyle(fontSize: 22)),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(c.name, style: Theme.of(context).textTheme.titleLarge),
-                                Text('${p.done} / ${p.total} مكتملة', style: Theme.of(context).textTheme.bodySmall),
-                              ],
-                            ),
-                          ),
-                        ],
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: Text(context.tr('docs.toPrepare'), style: t.titleMedium),
                       ),
-                      const SizedBox(height: 12),
-                      KProgressBar(p.percent()),
-                      const SizedBox(height: 12),
-                      Text(c.intro, style: Theme.of(context).textTheme.bodyMedium),
-                      const SizedBox(height: 14),
-                      Text('الوثائق اللي لازمك تحضّرها (علّم اللي حضّرتها) :',
-                          style: Theme.of(context).textTheme.titleMedium),
+                      const SizedBox(height: 6),
                       for (final paper in c.papers)
                         CheckboxListTile(
-                          contentPadding: EdgeInsets.zero,
                           controlAffinity: ListTileControlAffinity.leading,
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                           value: checked.contains(paper.id),
                           onChanged: (v) async {
                             await state.vault.toggleItem(state.student!, paper, v ?? false);
@@ -71,65 +78,50 @@ class ChecklistScreen extends StatelessWidget {
                               c,
                               v == true ? ({...checked, paper.id}) : (checked.difference({paper.id})),
                             );
-                            if (after.complete && context.mounted) showToast(context, 'الملف جاهز بالكامل ✅');
+                            if (after.complete && context.mounted) {
+                              showToast(context, context.tr('docs.ready'), icon: Icons.celebration_rounded);
+                            }
                           },
                           title: Text(
-                            paper.label,
+                            paper.label.on(context),
                             style: checked.contains(paper.id)
-                                ? const TextStyle(
-                                    decoration: TextDecoration.lineThrough, color: AppColors.faint)
-                                : null,
+                                ? const TextStyle(decoration: TextDecoration.lineThrough, color: AppColors.faint)
+                                : const TextStyle(fontWeight: FontWeight.w600),
                           ),
                         ),
                     ],
                   ),
                 ),
-                if (info.items.isNotEmpty || info.officialSourceUrl != null || info.sourceLabel != null)
+                if (info.items.isNotEmpty)
                   KCard(
-                    padding: const EdgeInsets.all(18),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('معلومات إضافية', style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: 6),
+                        Text(context.tr('docs.info'), style: t.titleMedium),
+                        const SizedBox(height: 10),
                         for (final x in info.items)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 6),
-                            child: Row(
+                          Container(
+                            margin: const EdgeInsets.only(bottom: 8),
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(color: AppColors.surfaceAlt, borderRadius: BorderRadius.circular(14)),
+                            child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                SizedBox(
-                                  width: 110,
-                                  child: Text(x.label, style: Theme.of(context).textTheme.bodySmall),
-                                ),
-                                Expanded(child: Text(x.text, style: const TextStyle(fontWeight: FontWeight.w700))),
+                                Text(x.label.on(context), style: t.bodySmall),
+                                const SizedBox(height: 2),
+                                Text(x.text.on(context), style: const TextStyle(fontWeight: FontWeight.w700)),
                               ],
                             ),
                           ),
-                        const Divider(height: 20),
-                        Text(
-                          info.updatedAt != null
-                              ? 'المصدر الرسمي · تم التثبّت منو بتاريخ ${formatDate(info.updatedAt!)}'
-                              : 'المصدر الرسمي · مازال ما تثبّتناش من التاريخ',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                        const SizedBox(height: 6),
-                        OutlinedButton.icon(
-                          onPressed: () async {
-                            final url = info.officialSourceUrl;
-                            if (url == null) {
-                              showToast(context, 'الرابط الرسمي مازال ما تزادش.');
-                              return;
-                            }
-                            await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-                          },
-                          icon: const Icon(Icons.open_in_new),
-                          label: Text(info.sourceLabel ?? 'المصدر الرسمي'),
-                        ),
                       ],
                     ),
                   ),
-                const ExampleNote('المعلومات الإدارية تتبدّل. راجع الجهة الرسمية المختصّة قبل ما تحضّر الملف.'),
+                SourceCard(
+                  label: info.sourceLabel?.on(context) ?? context.tr('source.official'),
+                  url: info.officialSourceUrl,
+                  checkedAt: info.updatedAt,
+                ),
+                ExampleNote(context.tr('docs.detailNote')),
               ],
             );
           },

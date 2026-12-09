@@ -3,7 +3,11 @@
   "id": "bac",
   "targetStatus": "BAC",
   "topN": 5,
-  "title": "أي الشعب تلائمك؟ (20 سؤال)",
+  "title": {
+   "ar": "أي الشعب تلائمك؟ (20 سؤال)",
+   "fr": "Quelles filières te correspondent ? (20 questions)",
+   "en": "Which fields suit you? (20 questions)"
+  },
   "questions": [
    {
     "id": 1,
@@ -927,7 +931,11 @@
   "id": "prepa",
   "targetStatus": "PREPA",
   "topN": 3,
-  "title": "شنوة نوع المهندس اللي يلائمك؟ (10 أسئلة)",
+  "title": {
+   "ar": "شنوة نوع المهندس اللي يلائمك؟ (10 أسئلة)",
+   "fr": "Quel ingénieur es-tu ? (10 questions)",
+   "en": "Which kind of engineer are you? (10 questions)"
+  },
   "questions": [
    {
     "id": 1,

@@ -52,7 +52,7 @@ jobs:
       - name: Nom, icône et accès Internet
         run: |
           flutter pub get
-          dart run flutter_launcher_icons
+          dart run flutter_launcher_icons -f flutter_launcher_icons-android.yaml
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's/android:label="[^"]*"/android:label="Khotwa"/' "$M"
           grep -q 'android.permission.INTERNET' "$M" || \

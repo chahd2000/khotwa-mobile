@@ -23,7 +23,7 @@ void main() {
     clock = FakeClock(DateTime(2026, 12, 3));
     content = ContentService(db: db, news: catalog.news, articles: catalog.articles, clock: clock.call);
     student = Student(
-      id: 1,
+      id: '1',
       fullName: 'Youssef Ben Salah',
       email: 'youssef@example.tn',
       passwordHash: 'x',

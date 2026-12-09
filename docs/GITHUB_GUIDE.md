@@ -71,7 +71,7 @@ Au premier `push`, Git ouvre une fenêtre de connexion GitHub. Connectez-vous da
 git checkout -b feat/firebase-auth     # une branche par tâche
 # ... modifications ...
 git add .
-git commit -m "feat(auth): envoi réel du code par Firebase"
+git commit -m "feat(auth): envoi réel du code par Supabase"
 git push -u origin feat/firebase-auth
 ```
 
@@ -81,7 +81,7 @@ Préfixes de commit : `feat:` (fonction), `fix:` (correction), `docs:`, `test:`,
 
 ## 9. Suivi du projet
 
-- **Issues** : une issue par tâche (ex. « Brancher Firebase », « Vérifier les frais CIN avec la source officielle »).
+- **Issues** : une issue par tâche (ex. « Brancher Supabase », « Vérifier les frais CIN avec la source officielle »).
 - **Projects → New project → Board** : colonnes *À faire / En cours / En revue / Fait*.
 - **Milestones** : une par semaine de rendu (S3, S4…).
 

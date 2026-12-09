@@ -1,3 +1,4 @@
+import '../l10n/l10n_text.dart';
 import 'enums.dart';
 
 class UserSettings {
@@ -46,15 +47,15 @@ class HelpEntry {
   });
 
   final int id;
-  final String question;
-  final String answer;
-  final String category;
+  final L10nText question;
+  final L10nText answer;
+  final L10nText category;
 
   factory HelpEntry.fromJson(Map<String, dynamic> j) => HelpEntry(
         id: j['id'] as int,
-        question: j['question'] as String,
-        answer: j['answer'] as String,
-        category: j['category'] as String,
+        question: L10nText.from(j['question']),
+        answer: L10nText.from(j['answer']),
+        category: L10nText.from(j['category']),
       );
 }
 
@@ -64,7 +65,6 @@ class ProfileSummary {
     required this.email,
     required this.status,
     required this.points,
-    required this.academicLine,
     required this.articlesRead,
     required this.articlesTotal,
     required this.documentsPercent,
@@ -75,8 +75,6 @@ class ProfileSummary {
   final StudyStatus status;
   final int points;
 
-  /// Ex. « FG : 140.5 » ou « ترتيبي : #120 ».
-  final String academicLine;
   final int articlesRead;
   final int articlesTotal;
   final int documentsPercent;

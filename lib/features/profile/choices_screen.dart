@@ -4,9 +4,10 @@ import 'package:provider/provider.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
 import '../../models/specialty.dart';
+import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 
-/// Choix ordonnés (رغباتي) : 10 pour le Bac, 5 pour la Prépa.
+/// Choix ordonnés (« mes vœux ») : 10 pour le Bac, 5 pour la Prépa.
 class ChoicesScreen extends StatelessWidget {
   const ChoicesScreen({super.key});
 
@@ -16,7 +17,7 @@ class ChoicesScreen extends StatelessWidget {
     final student = state.student!;
     final max = state.profiles.maxChoices(student.status);
     return Scaffold(
-      appBar: AppBar(title: const Text('رغباتي')),
+      appBar: AppBar(title: Text(context.tr('profile.choices'))),
       body: SafeArea(
         child: FutureBuilder<List<String>>(
           key: ValueKey(state.version),
@@ -30,19 +31,16 @@ class ChoicesScreen extends StatelessWidget {
               }
             }
             return ListView(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
               children: [
                 Text('${ids.length} / $max', style: Theme.of(context).textTheme.headlineSmall),
                 Text(
-                  'رتّب رغباتك من الأحب للأضمن : الرغبة الأولى هي اللي تحبها أكثر، وختّم برغبات حظها أكبر.',
+                  context.tr('choices.intro'),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 12),
                 if (items.isEmpty)
-                  const EmptyState(
-                    icon: Icons.playlist_add,
-                    text: 'مازال ما زدت حتى رغبة. اعمل الاختبار وزيد الاختصاصات من صفحة كل شعبة.',
-                  ),
+                  EmptyState(icon: Icons.playlist_add_rounded, text: context.tr('choices.empty')),
                 for (var i = 0; i < items.length; i++)
                   KCard(
                     padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
@@ -59,9 +57,9 @@ class ChoicesScreen extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(items[i].specialty.fullTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
+                              Text(items[i].specialty.title(context.lang), style: const TextStyle(fontWeight: FontWeight.w700)),
                               if (items[i].chance != null)
-                                Text(items[i].chance!.label,
+                                Text(context.tr(items[i].chance!.labelKey),
                                     style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w700,
@@ -70,7 +68,7 @@ class ChoicesScreen extends StatelessWidget {
                           ),
                         ),
                         IconButton(
-                          tooltip: 'فوق',
+                          tooltip: context.tr('choices.up'),
                           onPressed: i == 0
                               ? null
                               : () async {
@@ -80,7 +78,7 @@ class ChoicesScreen extends StatelessWidget {
                           icon: const Icon(Icons.arrow_upward),
                         ),
                         IconButton(
-                          tooltip: 'تحت',
+                          tooltip: context.tr('choices.down'),
                           onPressed: i == items.length - 1
                               ? null
                               : () async {
@@ -90,7 +88,7 @@ class ChoicesScreen extends StatelessWidget {
                           icon: const Icon(Icons.arrow_downward),
                         ),
                         IconButton(
-                          tooltip: 'شيل',
+                          tooltip: context.tr('choices.remove'),
                           onPressed: () async {
                             await state.profiles.removeChoice(student, items[i].specialty.id);
                             state.refresh();
@@ -100,7 +98,7 @@ class ChoicesScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                const ExampleNote('الحظوظ هنا تقديرية، والتسجيل الرسمي للرغبات يصير في موقع التوجيه الجامعي.'),
+                ExampleNote(context.tr('choices.note')),
               ],
             );
           },

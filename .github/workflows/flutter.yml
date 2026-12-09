@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   analyze-and-test:
@@ -28,7 +29,7 @@ jobs:
   build-apk:
     needs: analyze-and-test
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request'
     steps:
       - uses: actions/checkout@v4
 
@@ -48,10 +49,27 @@ jobs:
             flutter create . --project-name khotwa_tn --org tn.supcom.khotwa --platforms android
           fi
 
-      - name: APK de démonstration
-        run: flutter build apk --debug
+      - name: Nom, icône et accès Internet
+        run: |
+          flutter pub get
+          dart run flutter_launcher_icons
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's/android:label="[^"]*"/android:label="Khotwa"/' "$M"
+          grep -q 'android.permission.INTERNET' "$M" || \
+            sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' "$M"
+
+      # Les clés Supabase viennent des « secrets » du dépôt (Settings → Secrets → Actions).
+      # Sans secrets, l'APK fonctionne en mode local (code affiché à l'écran).
+      - name: APK
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          flutter build apk --release \
+            --dart-define=SUPABASE_URL="$SUPABASE_URL" \
+            --dart-define=SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: khotwa-debug-apk
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: khotwa-apk
+          path: build/app/outputs/flutter-apk/app-release.apk

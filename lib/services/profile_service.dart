@@ -30,20 +30,10 @@ class ProfileService {
       email: s.email,
       status: s.status,
       points: s.points,
-      academicLine: academicLine(s.profile),
       articlesRead: reads.length,
       articlesTotal: content.articles.length,
       documentsPercent: (progress.percent() * 100).round(),
     );
-  }
-
-  static String academicLine(AcademicProfile p) {
-    if (p is BacProfile) return 'السكور FG : ${p.fg}';
-    if (p is PrepaProfile) return 'ترتيبي : #${p.rank} · ${p.track.code}';
-    if (p is LicenceProfile) {
-      return p.field.isEmpty ? 'الإجازة · العام ${p.year}' : '${p.field} · العام ${p.year}';
-    }
-    return '';
   }
 
   Future<UserSettings> getSettings(Student s) => db.settings(s.id);
@@ -74,7 +64,7 @@ class ProfileService {
 
   Future<void> saveMbti(Student s, String code) => db.saveMbtiType(s.id, code);
 
-  // ---- Choix ordonnés (رغباتي) ----
+  // ---- Choix ordonnés (« mes vœux ») ----
   int maxChoices(StudyStatus status) => status == StudyStatus.bac
       ? AppConfig.maxChoicesBac
       : status == StudyStatus.prepa
@@ -83,12 +73,12 @@ class ProfileService {
 
   Future<List<String>> choices(Student s) => db.choices(s.id);
 
-  /// Ajoute une spécialité. Renvoie un message d'erreur, ou null si c'est fait.
+  /// Ajoute une spécialité. Renvoie une clé d'erreur traduisible, ou null si c'est fait.
   Future<String?> addChoice(Student s, String specialtyId) async {
     final list = await db.choices(s.id);
-    if (list.contains(specialtyId)) return 'الاختصاص هذا موجود في رغباتك.';
+    if (list.contains(specialtyId)) return 'choices.already';
     final max = maxChoices(s.status);
-    if (list.length >= max) return 'رغباتك كاملة ($max). شيل وحدة باش تزيد أخرى.';
+    if (list.length >= max) return 'choices.full';
     list.add(specialtyId);
     await db.saveChoices(s.id, list);
     return null;

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/widgets/common.dart';
 import '../../models/orientation.dart';
+import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import 'question_runner.dart';
 import 'results_screen.dart';
@@ -37,7 +38,7 @@ class TestScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('اختبار التوجيه')),
+      appBar: AppBar(title: Text(context.tr('test.title'))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(18),
@@ -47,15 +48,15 @@ class TestScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Align(alignment: AlignmentDirectional.centerStart, child: Pill.blue('اختبار استكشافي')),
+                  Align(alignment: AlignmentDirectional.centerStart, child: Pill.amber(context.tr('test.badge'))),
                   const SizedBox(height: 8),
-                  Text(test.title, style: Theme.of(context).textTheme.titleMedium),
+                  Text(test.title.on(context), style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 14),
                   QuestionRunner(questions: test.questions, onDone: (a) => _finish(context, a)),
                 ],
               ),
             ),
-            const ExampleNote('الاختبار يعطيك فكرة على الاختصاصات اللي تلائمك، موش توجيه رسمي.'),
+            ExampleNote(context.tr('test.note')),
           ],
         ),
       ),

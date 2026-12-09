@@ -13,6 +13,7 @@ coverage/
 *.iml
 .vscode/*
 !.vscode/extensions.json
+!.vscode/launch.json
 
 # Android
 android/.gradle/
@@ -42,3 +43,6 @@ ios/Flutter/flutter_export_environment.sh
 .DS_Store
 Thumbs.db
 *.log
+
+# Clés Supabase locales (voir env.example.json)
+env.json

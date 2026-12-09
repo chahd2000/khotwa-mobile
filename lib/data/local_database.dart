@@ -7,13 +7,21 @@ import 'key_value_store.dart';
 
 /// Base locale de Khotwa : une collection JSON par clé.
 ///
-/// Tous les services passent par cette classe. Pour passer à Firebase,
-/// on remplace cette classe par une version Firestore qui garde les
-/// mêmes méthodes (voir docs/FIREBASE.md).
+/// Tous les services passent par cette classe. En mode en ligne, les
+/// données de l'étudiant vont dans Supabase (userStore + onSaveStudent),
+/// sans changer les services (voir docs/SUPABASE.md).
 class LocalDatabase {
-  LocalDatabase(this.store);
+  LocalDatabase(this.store, {KeyValueStore? userStore, this.onSaveStudent}) : _user = userStore ?? store;
 
+  /// Stockage des données générales (comptes en mode local).
   final KeyValueStore store;
+
+  /// Stockage des données propres à l'étudiant (lectures, cases cochées…).
+  /// En mode en ligne, c'est la table Supabase `user_kv`.
+  final KeyValueStore _user;
+
+  /// En mode en ligne, enregistre le profil dans la table Supabase `profiles`.
+  final Future<void> Function(Student student)? onSaveStudent;
 
   static const _students = 'kh_students';
   static const _pending = 'kh_pending';
@@ -36,20 +44,21 @@ class LocalDatabase {
     return null;
   }
 
-  Future<Student?> studentById(int id) async {
+  Future<Student?> studentById(String id) async {
     for (final s in await students()) {
       if (s.id == id) return s;
     }
     return null;
   }
 
-  Future<int> nextStudentId() async {
+  Future<String> nextStudentId() async {
     final n = int.tryParse(await store.read(_seq) ?? '0') ?? 0;
     await store.write(_seq, '${n + 1}');
-    return n + 1;
+    return '${n + 1}';
   }
 
   Future<void> saveStudent(Student student) async {
+    if (onSaveStudent != null) return onSaveStudent!(student);
     final all = await students();
     final i = all.indexWhere((s) => s.id == student.id);
     if (i >= 0) {
@@ -60,12 +69,12 @@ class LocalDatabase {
     await store.writeJson(_students, all.map((s) => s.toJson()).toList());
   }
 
-  Future<void> deleteStudent(int id) async {
+  Future<void> deleteStudent(String id) async {
     final all = await students()
       ..removeWhere((s) => s.id == id);
     await store.writeJson(_students, all.map((s) => s.toJson()).toList());
     for (final key in _perStudentKeys) {
-      await store.delete('$key$id');
+      await _user.delete('$key$id');
     }
     final sessions = (await _sessionsList())..removeWhere((s) => s.studentId == id);
     await _saveSessions(sessions);
@@ -172,71 +181,71 @@ class LocalDatabase {
   ];
 
   /// ArticleRead : identifiant de l'article → date de lecture.
-  Future<Map<int, DateTime>> articleReads(int studentId) async {
-    final raw = await store.readJson('$_articleReads$studentId') as Map? ?? const {};
+  Future<Map<int, DateTime>> articleReads(String studentId) async {
+    final raw = await _user.readJson('$_articleReads$studentId') as Map? ?? const {};
     return raw.map((k, v) => MapEntry(int.parse(k as String), DateTime.parse(v as String)));
   }
 
-  Future<void> saveArticleReads(int studentId, Map<int, DateTime> reads) => store.writeJson(
+  Future<void> saveArticleReads(String studentId, Map<int, DateTime> reads) => _user.writeJson(
       '$_articleReads$studentId', reads.map((k, v) => MapEntry('$k', v.toIso8601String())));
 
   /// ChecklistProgress : identifiant de la pièce → date où elle a été cochée.
-  Future<Map<int, DateTime>> checkedPapers(int studentId) async {
-    final raw = await store.readJson('$_checklist$studentId') as Map? ?? const {};
+  Future<Map<int, DateTime>> checkedPapers(String studentId) async {
+    final raw = await _user.readJson('$_checklist$studentId') as Map? ?? const {};
     return raw.map((k, v) => MapEntry(int.parse(k as String), DateTime.parse(v as String)));
   }
 
-  Future<void> saveCheckedPapers(int studentId, Map<int, DateTime> papers) => store.writeJson(
+  Future<void> saveCheckedPapers(String studentId, Map<int, DateTime> papers) => _user.writeJson(
       '$_checklist$studentId', papers.map((k, v) => MapEntry('$k', v.toIso8601String())));
 
-  Future<Set<String>> readNotificationIds(int studentId) async {
-    final raw = await store.readJson('$_notifRead$studentId') as List? ?? const [];
+  Future<Set<String>> readNotificationIds(String studentId) async {
+    final raw = await _user.readJson('$_notifRead$studentId') as List? ?? const [];
     return raw.cast<String>().toSet();
   }
 
-  Future<void> saveReadNotificationIds(int studentId, Set<String> ids) =>
-      store.writeJson('$_notifRead$studentId', ids.toList());
+  Future<void> saveReadNotificationIds(String studentId, Set<String> ids) =>
+      _user.writeJson('$_notifRead$studentId', ids.toList());
 
-  Future<UserSettings> settings(int studentId) async {
-    final raw = await store.readJson('$_settings$studentId');
+  Future<UserSettings> settings(String studentId) async {
+    final raw = await _user.readJson('$_settings$studentId');
     return raw == null
         ? const UserSettings()
         : UserSettings.fromJson(Map<String, dynamic>.from(raw as Map));
   }
 
-  Future<void> saveSettings(int studentId, UserSettings s) =>
-      store.writeJson('$_settings$studentId', s.toJson());
+  Future<void> saveSettings(String studentId, UserSettings s) =>
+      _user.writeJson('$_settings$studentId', s.toJson());
 
-  Future<List<TestAttempt>> attempts(int studentId) async {
-    final raw = await store.readJson('$_attempts$studentId') as List? ?? const [];
+  Future<List<TestAttempt>> attempts(String studentId) async {
+    final raw = await _user.readJson('$_attempts$studentId') as List? ?? const [];
     return raw.map((a) => TestAttempt.fromJson(Map<String, dynamic>.from(a as Map))).toList();
   }
 
-  Future<void> addAttempt(int studentId, TestAttempt attempt) async {
+  Future<void> addAttempt(String studentId, TestAttempt attempt) async {
     final all = await attempts(studentId)
       ..add(attempt);
-    await store.writeJson('$_attempts$studentId', all.map((a) => a.toJson()).toList());
+    await _user.writeJson('$_attempts$studentId', all.map((a) => a.toJson()).toList());
   }
 
-  Future<List<String>> choices(int studentId) async {
-    final raw = await store.readJson('$_choices$studentId') as List? ?? const [];
+  Future<List<String>> choices(String studentId) async {
+    final raw = await _user.readJson('$_choices$studentId') as List? ?? const [];
     return raw.cast<String>().toList();
   }
 
-  Future<void> saveChoices(int studentId, List<String> ids) =>
-      store.writeJson('$_choices$studentId', ids);
+  Future<void> saveChoices(String studentId, List<String> ids) =>
+      _user.writeJson('$_choices$studentId', ids);
 
-  Future<Set<int>> favorites(int studentId) async {
-    final raw = await store.readJson('$_favorites$studentId') as List? ?? const [];
+  Future<Set<int>> favorites(String studentId) async {
+    final raw = await _user.readJson('$_favorites$studentId') as List? ?? const [];
     return raw.cast<int>().toSet();
   }
 
-  Future<void> saveFavorites(int studentId, Set<int> ids) =>
-      store.writeJson('$_favorites$studentId', ids.toList());
+  Future<void> saveFavorites(String studentId, Set<int> ids) =>
+      _user.writeJson('$_favorites$studentId', ids.toList());
 
-  Future<String?> mbtiType(int studentId) => store.read('$_mbti$studentId');
+  Future<String?> mbtiType(String studentId) => _user.read('$_mbti$studentId');
 
-  Future<void> saveMbtiType(int studentId, String code) => store.write('$_mbti$studentId', code);
+  Future<void> saveMbtiType(String studentId, String code) => _user.write('$_mbti$studentId', code);
 }
 
 String normalizeEmail(String email) => email.trim().toLowerCase();

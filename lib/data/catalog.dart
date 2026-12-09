@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
+import '../l10n/l10n_text.dart';
 import '../models/content.dart';
 import '../models/documents.dart';
 import '../models/enums.dart';
@@ -30,7 +31,7 @@ class Catalog {
     required this.help,
   });
 
-  final Map<String, String> subjectLabels;
+  final Map<String, L10nText> subjectLabels;
   final List<BacSectionInfo> sections;
   final List<Region> regions;
   final List<Domain> domains;
@@ -67,7 +68,7 @@ class Catalog {
     return null;
   }
 
-  String subjectLabel(String code) => subjectLabels[code] ?? code;
+  L10nText subjectLabel(String code) => subjectLabels[code] ?? L10nText({'ar': code});
 
   static Future<Catalog> load([AssetBundle? bundle]) async {
     final b = bundle ?? rootBundle;
@@ -110,7 +111,7 @@ class Catalog {
     final catById = {for (final c in cats) c.id: c};
 
     return Catalog(
-      subjectLabels: Map<String, String>.from(sections['subjects'] as Map),
+      subjectLabels: (sections['subjects'] as Map).map((k, v) => MapEntry(k as String, L10nText.from(v))),
       sections: (sections['sections'] as List).map((s) => BacSectionInfo.fromJson(m(s))).toList(),
       regions: regions.map((r) => Region.fromJson(m(r))).toList(),
       domains: domains.map((d) => Domain.fromJson(m(d))).toList(),

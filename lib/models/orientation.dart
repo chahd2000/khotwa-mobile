@@ -1,3 +1,4 @@
+import '../l10n/l10n_text.dart';
 import 'enums.dart';
 import 'reference.dart';
 
@@ -17,12 +18,12 @@ class AnswerOption {
   const AnswerOption({required this.id, required this.text, required this.weights});
 
   final int id;
-  final String text;
+  final L10nText text;
   final List<OptionWeight> weights;
 
   factory AnswerOption.fromJson(Map<String, dynamic> j) => AnswerOption(
         id: j['id'] as int,
-        text: j['text'] as String,
+        text: L10nText.from(j['text']),
         weights: (j['weights'] as List)
             .map((w) => OptionWeight.fromJson(Map<String, dynamic>.from(w as Map)))
             .toList(),
@@ -39,13 +40,13 @@ class Question {
 
   final int id;
   final int order;
-  final String text;
+  final L10nText text;
   final List<AnswerOption> options;
 
   factory Question.fromJson(Map<String, dynamic> j) => Question(
         id: j['id'] as int,
         order: j['order'] as int,
-        text: j['text'] as String,
+        text: L10nText.from(j['text']),
         options: (j['options'] as List)
             .map((o) => AnswerOption.fromJson(Map<String, dynamic>.from(o as Map)))
             .toList(),
@@ -66,14 +67,14 @@ class OrientationTest {
 
   /// 5 pour le Bac, 3 pour la Prépa.
   final int topN;
-  final String title;
+  final L10nText title;
   final List<Question> questions;
 
   factory OrientationTest.fromJson(Map<String, dynamic> j) => OrientationTest(
         id: j['id'] as String,
         targetStatus: StudyStatus.fromCode(j['targetStatus'] as String),
         topN: j['topN'] as int,
-        title: j['title'] as String,
+        title: L10nText.from(j['title']),
         questions: (j['questions'] as List)
             .map((q) => Question.fromJson(Map<String, dynamic>.from(q as Map)))
             .toList(),
@@ -153,12 +154,12 @@ class MbtiType {
   const MbtiType({required this.code, required this.name, required this.careers});
 
   final String code;
-  final String name;
-  final String careers;
+  final L10nText name;
+  final L10nText careers;
 
   factory MbtiType.fromJson(Map<String, dynamic> j) => MbtiType(
         code: j['code'] as String,
-        name: j['name'] as String,
-        careers: j['careers'] as String,
+        name: L10nText.from(j['name']),
+        careers: L10nText.from(j['careers']),
       );
 }

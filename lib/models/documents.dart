@@ -1,13 +1,15 @@
+import '../l10n/l10n_text.dart';
+
 class RequiredPaper {
   const RequiredPaper({required this.id, required this.label, required this.order});
 
   final int id;
-  final String label;
+  final L10nText label;
   final int order;
 
   factory RequiredPaper.fromJson(Map<String, dynamic> j) => RequiredPaper(
         id: j['id'] as int,
-        label: j['label'] as String,
+        label: L10nText.from(j['label']),
         order: j['order'] as int,
       );
 }
@@ -15,8 +17,8 @@ class RequiredPaper {
 class AdminInfoItem {
   const AdminInfoItem({required this.label, required this.text});
 
-  final String label;
-  final String text;
+  final L10nText label;
+  final L10nText text;
 }
 
 /// Informations administratives : frais, lieu de dépôt, source officielle, date.
@@ -31,18 +33,18 @@ class AdminInfo {
   /// Lignes libres (« وين تمشي؟ », « قداش تكلف؟ »…) reprises du site.
   final List<AdminInfoItem> items;
   final String? officialSourceUrl;
-  final String? sourceLabel;
+  final L10nText? sourceLabel;
   final DateTime? updatedAt;
 
   factory AdminInfo.fromJson(Map<String, dynamic> j) => AdminInfo(
         items: (j['items'] as List)
             .map((x) => AdminInfoItem(
-                  label: (x as Map)['label'] as String,
-                  text: x['text'] as String,
+                  label: L10nText.from((x as Map)['label']),
+                  text: L10nText.from(x['text']),
                 ))
             .toList(),
         officialSourceUrl: j['officialSourceUrl'] as String?,
-        sourceLabel: j['sourceLabel'] as String?,
+        sourceLabel: L10nText.maybe(j['sourceLabel']),
         updatedAt: j['updatedAt'] == null ? null : DateTime.parse(j['updatedAt'] as String),
       );
 }
@@ -59,19 +61,19 @@ class DocumentCategory {
   });
 
   final int id;
-  final String name;
+  final L10nText name;
   final String icon;
-  final String description;
-  final String intro;
+  final L10nText description;
+  final L10nText intro;
   final List<RequiredPaper> papers;
   final AdminInfo adminInfo;
 
   factory DocumentCategory.fromJson(Map<String, dynamic> j) => DocumentCategory(
         id: j['id'] as int,
-        name: j['name'] as String,
+        name: L10nText.from(j['name']),
         icon: j['icon'] as String,
-        description: j['description'] as String,
-        intro: j['intro'] as String,
+        description: L10nText.from(j['description']),
+        intro: L10nText.from(j['intro']),
         papers: (j['papers'] as List)
             .map((p) => RequiredPaper.fromJson(Map<String, dynamic>.from(p as Map)))
             .toList(),

@@ -68,12 +68,14 @@ void main() {
     final wrong = good == '000000' ? '111111' : '000000';
     await expectLater(
       auth.verifyCode(email, wrong, CodePurpose.signup),
-      throwsA(isA<AuthException>().having((e) => e.message, 'message', contains('2'))),
+      throwsA(isA<AuthException>()
+          .having((e) => e.key, 'key', 'err.codeWrong')
+          .having((e) => e.args['n'], 'restants', 2)),
     );
     await expectLater(auth.verifyCode(email, wrong, CodePurpose.signup), throwsA(isA<AuthException>()));
     await expectLater(
       auth.verifyCode(email, wrong, CodePurpose.signup),
-      throwsA(isA<AuthException>().having((e) => e.message, 'message', contains('المحاولات'))),
+      throwsA(isA<AuthException>().having((e) => e.key, 'key', 'err.codeTooMany')),
     );
     // Même le bon code est refusé après 3 essais.
     await expectLater(auth.verifyCode(email, good, CodePurpose.signup), throwsA(isA<AuthException>()));
@@ -84,7 +86,7 @@ void main() {
     clock.advance(const Duration(minutes: 5, seconds: 1));
     await expectLater(
       auth.verifyCode(email, mail.last, CodePurpose.signup),
-      throwsA(isA<AuthException>().having((e) => e.message, 'message', contains('صالح'))),
+      throwsA(isA<AuthException>().having((e) => e.key, 'key', 'err.codeExpired')),
     );
   });
 
@@ -107,11 +109,11 @@ void main() {
 
     await expectLater(
       auth.requestLogin(email, 'mauvais123'),
-      throwsA(isA<AuthException>().having((e) => e.message, 'message', AuthService.genericLoginError)),
+      throwsA(isA<AuthException>().having((e) => e.key, 'key', AuthService.genericLoginError)),
     );
     await expectLater(
       auth.requestLogin('inconnu@example.tn', password),
-      throwsA(isA<AuthException>().having((e) => e.message, 'message', AuthService.genericLoginError)),
+      throwsA(isA<AuthException>().having((e) => e.key, 'key', AuthService.genericLoginError)),
     );
 
     final before = mail.codes.length;

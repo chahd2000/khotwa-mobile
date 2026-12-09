@@ -1,5 +1,9 @@
 {
- "title": "اختبار الشخصية",
+ "title": {
+  "ar": "اختبار الشخصية",
+  "fr": "Test de personnalité",
+  "en": "Personality test"
+ },
  "questions": [
   {
    "id": 1,
@@ -221,82 +225,146 @@
  "types": [
   {
    "code": "INTJ",
-   "name": "الإستراتيجي",
+   "name": {
+    "ar": "الإستراتيجي",
+    "fr": "Le stratège",
+    "en": "The strategist"
+   },
    "careers": "مهندس برمجيات، باحث، مصمم أنظمة"
   },
   {
    "code": "INTP",
-   "name": "المفكّر",
+   "name": {
+    "ar": "المفكّر",
+    "fr": "Le penseur",
+    "en": "The thinker"
+   },
    "careers": "عالم بيانات، باحث، مطوّر"
   },
   {
    "code": "ENTJ",
-   "name": "القائد",
+   "name": {
+    "ar": "القائد",
+    "fr": "Le meneur",
+    "en": "The commander"
+   },
    "careers": "مدير، محامي أعمال، صاحب مشروع"
   },
   {
    "code": "ENTP",
-   "name": "المبتكر",
+   "name": {
+    "ar": "المبتكر",
+    "fr": "L'innovateur",
+    "en": "The innovator"
+   },
    "careers": "صاحب مشروع، مستشار، مهندس منتوج"
   },
   {
    "code": "INFJ",
-   "name": "المرشد",
+   "name": {
+    "ar": "المرشد",
+    "fr": "Le guide",
+    "en": "The counselor"
+   },
    "careers": "أخصائي نفساني، أستاذ، مرشد اجتماعي"
   },
   {
    "code": "INFP",
-   "name": "المثالي",
+   "name": {
+    "ar": "المثالي",
+    "fr": "L'idéaliste",
+    "en": "The idealist"
+   },
    "careers": "كاتب، مصمم، أخصائي نفساني"
   },
   {
    "code": "ENFJ",
-   "name": "المربّي",
+   "name": {
+    "ar": "المربّي",
+    "fr": "Le mentor",
+    "en": "The mentor"
+   },
    "careers": "أستاذ، موارد بشرية، مدرّب (coach)"
   },
   {
    "code": "ENFP",
-   "name": "الملهِم",
+   "name": {
+    "ar": "الملهِم",
+    "fr": "L'inspirateur",
+    "en": "The inspirer"
+   },
    "careers": "اتصال، تسويق، صحافة"
   },
   {
    "code": "ISTJ",
-   "name": "المنظّم",
+   "name": {
+    "ar": "المنظّم",
+    "fr": "L'organisé",
+    "en": "The organizer"
+   },
    "careers": "محاسب، مهندس مدني، رجل قانون"
   },
   {
    "code": "ISFJ",
-   "name": "الحامي",
+   "name": {
+    "ar": "الحامي",
+    "fr": "Le protecteur",
+    "en": "The protector"
+   },
    "careers": "ممرض، صيدلي، أستاذ"
   },
   {
    "code": "ESTJ",
-   "name": "المسيّر",
+   "name": {
+    "ar": "المسيّر",
+    "fr": "Le gestionnaire",
+    "en": "The manager"
+   },
    "careers": "مسيّر، إداري، ضابط"
   },
   {
    "code": "ESFJ",
-   "name": "الداعم",
+   "name": {
+    "ar": "الداعم",
+    "fr": "Le soutien",
+    "en": "The supporter"
+   },
    "careers": "طبيب، ممرض، موارد بشرية"
   },
   {
    "code": "ISTP",
-   "name": "الحرفي",
+   "name": {
+    "ar": "الحرفي",
+    "fr": "L'artisan",
+    "en": "The craftsman"
+   },
    "careers": "مهندس ميكانيك، تقني، طيار"
   },
   {
    "code": "ISFP",
-   "name": "الفنان",
+   "name": {
+    "ar": "الفنان",
+    "fr": "L'artiste",
+    "en": "The artist"
+   },
    "careers": "مصمم، مهندس ديكور، طبيب بيطري"
   },
   {
    "code": "ESTP",
-   "name": "الحيوي",
+   "name": {
+    "ar": "الحيوي",
+    "fr": "L'entrepreneur",
+    "en": "The doer"
+   },
    "careers": "تاجر، صاحب مشروع، قوات الأمن"
   },
   {
    "code": "ESFP",
-   "name": "المنشّط",
+   "name": {
+    "ar": "المنشّط",
+    "fr": "L'animateur",
+    "en": "The entertainer"
+   },
    "careers": "تنشيط، تنظيم تظاهرات، سياحة"
   }
  ]

@@ -1,7 +1,11 @@
 [
  {
   "id": 1,
-  "name": "تبديل بطاقة التعريف من تلميذ إلى طالب",
+  "name": {
+   "ar": "تبديل بطاقة التعريف من تلميذ إلى طالب",
+   "fr": "CIN : passer d'élève à étudiant",
+   "en": "ID card: from pupil to student"
+  },
   "icon": "🪪",
   "description": "تحديث الوضعية المهنية لدخول الجامعة.",
   "heading": "تبديل بطاقة التعريف من تلميذ إلى طالب 🪪",
@@ -57,7 +61,11 @@
  },
  {
   "id": 2,
-  "name": "كيفاش تعمل Passeport وإنت طالب؟",
+  "name": {
+   "ar": "كيفاش تعمل Passeport وإنت طالب؟",
+   "fr": "Faire son passeport quand on est étudiant",
+   "en": "Getting a passport as a student"
+  },
   "icon": "✈️",
   "description": "تحضير ملف جواز السفر للسفر أو التربص.",
   "heading": "كيفاش تعمل Passeport وإنت طالب؟ ✈️",
@@ -108,7 +116,11 @@
  },
  {
   "id": 3,
-  "name": "Carte Technologique Internationale (CTI)",
+  "name": {
+   "ar": "Carte Technologique Internationale (CTI)",
+   "fr": "Carte technologique internationale (CTI)",
+   "en": "International tech card (CTI)"
+  },
   "icon": "💳",
   "description": "كيفاش تعملها كطالب؟ (1000 DT/سنة)",
   "heading": "Carte Technologique Internationale 💳",
@@ -154,7 +166,11 @@
  },
  {
   "id": 4,
-  "name": "أول عام Fac؟ أوراق المنحة الجامعية",
+  "name": {
+   "ar": "أول عام Fac؟ أوراق المنحة الجامعية",
+   "fr": "Première année ? Le dossier de la bourse",
+   "en": "First year? University grant papers"
+  },
   "icon": "🎓",
   "description": "تقديم مطلب للحصول على المنحة الجامعية.",
   "heading": "أول عام Fac؟ أوراق المنحة الجامعية 🎓",
@@ -211,7 +227,11 @@
  },
  {
   "id": 5,
-  "name": "المبيت الجامعي (OOUS)",
+  "name": {
+   "ar": "المبيت الجامعي (OOUS)",
+   "fr": "Foyer universitaire (OOUS)",
+   "en": "University housing (OOUS)"
+  },
   "icon": "🏠",
   "description": "التسجيل في المبيت الجامعي.",
   "heading": "المبيت الجامعي (OOUS)",
@@ -243,7 +263,11 @@
  },
  {
   "id": 6,
-  "name": "الدفتر الأبيض (Carnet blanc)",
+  "name": {
+   "ar": "الدفتر الأبيض (Carnet blanc)",
+   "fr": "Carnet blanc",
+   "en": "Carnet blanc (health booklet)"
+  },
   "icon": "📒",
   "description": "مساعدة اجتماعية للطلبة المستحقين.",
   "heading": "الدفتر الأبيض (Carnet blanc)",

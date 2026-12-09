@@ -3,8 +3,11 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../l10n/labels.dart';
+import '../../l10n/strings.dart';
 import '../../models/content.dart';
 import '../../state/app_state.dart';
+import '../shell/main_shell.dart';
 import '../shell/page_header.dart';
 import 'article_screen.dart';
 
@@ -27,6 +30,7 @@ class _TipsScreenState extends State<TipsScreen> {
     final articles = state.catalog.articles.where((a) => _category == null || a.category.id == _category).toList();
 
     return SafeArea(
+      bottom: false,
       child: FutureBuilder<Map<int, DateTime>>(
         key: ValueKey(state.version),
         future: state.content.readArticles(student),
@@ -34,58 +38,75 @@ class _TipsScreenState extends State<TipsScreen> {
           final read = snap.data ?? const <int, DateTime>{};
           final total = state.catalog.articles.length;
           return ListView(
-            padding: const EdgeInsets.fromLTRB(18, 16, 18, 24),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, kTabBarSpace),
             children: [
-              const PageHeader(title: 'نصائح وحياة جامعية', subtitle: 'أفكار صغيرة تعاونك كل يوم'),
+              PageHeader(title: context.tr('tips.title'), subtitle: context.tr('tips.subtitle')),
               KCard(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                child: Row(
                   children: [
-                    Row(
-                      children: [
-                        Text('✅ المقروءة : ${read.length} من $total',
-                            style: const TextStyle(fontWeight: FontWeight.w700)),
-                        const Spacer(),
-                        Pill.amber('نقاطك : ${student.points} ⭐'),
-                      ],
+                    SizedBox(
+                      width: 58,
+                      height: 58,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          CircularProgressIndicator(
+                            value: total == 0 ? 0 : read.length / total,
+                            strokeWidth: 6,
+                            color: AppColors.green,
+                            backgroundColor: AppColors.greySoft,
+                            strokeCap: StrokeCap.round,
+                          ),
+                          Text('${read.length}/$total', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+                        ],
+                      ),
                     ),
-                    const SizedBox(height: 8),
-                    KProgressBar(total == 0 ? 0 : read.length / total),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(context.tr('tips.progress'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                          Text(context.tr('tips.progressText', {'n': read.length, 'total': total}),
+                              style: Theme.of(context).textTheme.bodySmall),
+                        ],
+                      ),
+                    ),
+                    Pill.amber(context.tr('common.points', {'n': student.points}), icon: Icons.star_rounded),
                   ],
                 ),
               ),
-              const SectionTitle('نصيحة الأسبوع 💡'),
+              SectionTitle(context.tr('home.weeklyTip')),
               _ArticleTile(article: tip.article, read: read.containsKey(tip.article.id), highlight: true),
-              const SectionTitle('كل النصائح'),
+              SectionTitle(context.tr('tips.all')),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 6),
-                      child: ChoiceChip(
-                        label: const Text('الكل'),
-                        selected: _category == null,
-                        onSelected: (_) => setState(() => _category = null),
-                      ),
-                    ),
-                    for (final c in state.catalog.articleCategories)
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(end: 6),
-                        child: ChoiceChip(
-                          label: Text(c.name),
-                          selected: _category == c.id,
-                          onSelected: (_) => setState(() => _category = c.id),
-                        ),
-                      ),
+                    _chip(null, context.tr('common.all')),
+                    for (final c in state.catalog.articleCategories) _chip(c.id, c.name.on(context)),
                   ],
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               for (final a in articles) _ArticleTile(article: a, read: read.containsKey(a.id)),
             ],
           );
         },
+      ),
+    );
+  }
+
+  Widget _chip(int? id, String label) {
+    final selected = _category == id;
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: 8),
+      child: ChoiceChip(
+        label: Text(label),
+        selected: selected,
+        selectedColor: AppColors.navy,
+        labelStyle: TextStyle(color: selected ? Colors.white : AppColors.navy, fontWeight: FontWeight.w700),
+        onSelected: (_) => setState(() => _category = id),
       ),
     );
   }
@@ -100,32 +121,41 @@ class _ArticleTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => KCard(
-        accent: highlight ? AppColors.amber : null,
+        color: highlight ? AppColors.amberSoft : AppColors.surface,
         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ArticleScreen(article: article))),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             IconTile(
-              background: highlight ? AppColors.amberSoft : AppColors.greySoft,
-              child: Text(article.emoji, style: const TextStyle(fontSize: 22)),
+              background: highlight ? Colors.white : AppColors.surfaceAlt,
+              size: 54,
+              child: Text(article.emoji, style: const TextStyle(fontSize: 24)),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Wrap(spacing: 6, children: [
-                    Pill(article.category.name),
-                    read ? const Pill.green('✓ مقروءة') : const Pill('غير مقروءة'),
+                  Wrap(spacing: 6, runSpacing: 6, children: [
+                    Pill(article.category.name.on(context)),
+                    read
+                        ? Pill.green(context.tr('tips.read'), icon: Icons.check_rounded)
+                        : Pill(context.tr('tips.unread'), background: Colors.white, foreground: AppColors.faint),
                   ]),
-                  const SizedBox(height: 6),
-                  Text(article.title, style: const TextStyle(fontWeight: FontWeight.w800, height: 1.5)),
-                  const SizedBox(height: 2),
-                  Text('${article.readingLabel} قراءة', style: Theme.of(context).textTheme.bodySmall),
+                  const SizedBox(height: 8),
+                  Text(article.title.on(context), style: const TextStyle(fontWeight: FontWeight.w800, height: 1.45)),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      const Icon(Icons.schedule_rounded, size: 14, color: AppColors.faint),
+                      const SizedBox(width: 4),
+                      Text(readingLabel(context, article.readingMinutes), style: Theme.of(context).textTheme.bodySmall),
+                    ],
+                  ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: AppColors.faint),
+            const Icon(Icons.chevron_right_rounded, color: AppColors.faint),
           ],
         ),
       );

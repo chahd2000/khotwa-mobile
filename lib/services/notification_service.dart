@@ -33,12 +33,11 @@ class NotificationService {
       final id = 'news-${n.id}';
       out.add(AppNotification(
         id: id,
-        title: n.title,
-        message: d == 0 ? 'آخر أجل اليوم' : 'آخر أجل بعد $d ${d == 1 ? "نهار" : "أيام"}',
         type: urgent ? NotificationType.urgentNews : NotificationType.deadline,
         createdAt: n.publishedAt ?? now,
         read: read.contains(id),
         newsId: n.id,
+        daysLeft: d,
       ));
     }
 
@@ -46,8 +45,6 @@ class NotificationService {
     final tipId = 'tip-${tip.weekStart.toIso8601String().substring(0, 10)}';
     out.add(AppNotification(
       id: tipId,
-      title: 'نصيحة الأسبوع ✨',
-      message: tip.article.title,
       type: NotificationType.tip,
       createdAt: tip.weekStart,
       read: read.contains(tipId),

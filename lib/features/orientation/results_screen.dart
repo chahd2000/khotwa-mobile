@@ -5,6 +5,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
 import '../../models/enums.dart';
 import '../../models/orientation.dart';
+import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import 'specialties_screen.dart';
 import 'test_screen.dart';
@@ -20,15 +21,15 @@ class ResultsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.read<AppState>();
     final results = state.orientation.computeTopDomains(attempt, test, state.catalog.domains);
-    final topLabel = test.targetStatus == StudyStatus.bac ? 'أحسن ${test.topN} شعب ليك' : 'أحسن ${test.topN} أنواع هندسة ليك';
+    final topLabel = context.tr(test.targetStatus == StudyStatus.bac ? 'results.topBac' : 'results.topPrepa', {'n': test.topN});
     return Scaffold(
-      appBar: AppBar(title: const Text('نتائج الاختبار')),
+      appBar: AppBar(title: Text(context.tr('results.title'))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(18),
           children: [
             Text(topLabel, style: Theme.of(context).textTheme.headlineSmall),
-            Text('اختبار بتاريخ ${formatDate(attempt.takenAt)} · اضغط على اختصاص باش تشوف التفاصيل وحظوظك.',
+            Text(context.tr('results.subtitle', {'date': formatDate(attempt.takenAt)}),
                 style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 14),
             for (final r in results)
@@ -52,7 +53,7 @@ class ResultsScreen extends StatelessWidget {
                                   color: r.rank == 1 ? Colors.white : AppColors.blue)),
                         ),
                         const SizedBox(width: 10),
-                        Expanded(child: Text(r.domain.name, style: Theme.of(context).textTheme.titleMedium)),
+                        Expanded(child: Text(r.domain.name.on(context), style: Theme.of(context).textTheme.titleMedium)),
                         Text('${r.score.round()}%',
                             textDirection: TextDirection.ltr,
                             style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.blue)),
@@ -64,7 +65,7 @@ class ResultsScreen extends StatelessWidget {
                     Row(
                       children: [
                         Expanded(
-                          child: Text('المهن : ${r.domain.careers}',
+                          child: Text(context.tr('domain.careers', {'list': r.domain.careers.on(context)}),
                               style: Theme.of(context).textTheme.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
                         ),
                         const Icon(Icons.chevron_right, color: AppColors.faint),
@@ -79,10 +80,10 @@ class ResultsScreen extends StatelessWidget {
                 context,
                 MaterialPageRoute(builder: (_) => TestScreen(test: test)),
               ),
-              icon: const Icon(Icons.refresh),
-              label: const Text('عاود الاختبار'),
+              icon: const Icon(Icons.refresh_rounded),
+              label: Text(context.tr('results.retake')),
             ),
-            const ExampleNote('النتيجة تعطيك فكرة، موش حكم نهائي. قارنها مع أعدادك وحظوظك.'),
+            ExampleNote(context.tr('results.note')),
           ],
         ),
       ),

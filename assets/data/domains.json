@@ -3,7 +3,11 @@
   "id": "bac-inf",
   "code": "inf",
   "target": "BAC",
-  "name": "الإعلامية والرقمنة",
+  "name": {
+   "ar": "الإعلامية والرقمنة",
+   "fr": "Informatique et numérique",
+   "en": "Computing and digital"
+  },
   "description": "تقرا البرمجة، قواعد البيانات، الشبكات والذكاء الاصطناعي. إجازة 3 سنوات، وبعدها تنجم تكمل ماستر ولا تدخل لمدرسة مهندسين.",
   "careers": "مطوّر، محلل بيانات، مهندس شبكات، خبير أمن سيبراني"
  },
@@ -11,7 +15,11 @@
   "id": "bac-ing",
   "code": "ing",
   "target": "BAC",
-  "name": "الهندسة (مدنية، ميكانيكية، كهربائية)",
+  "name": {
+   "ar": "الهندسة (مدنية، ميكانيكية، كهربائية)",
+   "fr": "Ingénierie (civile, mécanique, électrique)",
+   "en": "Engineering (civil, mechanical, electrical)"
+  },
   "description": "فما طريقان: سنتين تحضيريتين (MP / PC / PT) وبعدها مناظرة وطنية لمدارس المهندسين، ولا إجازة تطبيقية في الـISET باش تخدم تقني سامي.",
   "careers": "مهندس دراسات، صيانة، إنتاج، كهرباء، بناء"
  },
@@ -19,7 +27,11 @@
   "id": "bac-san",
   "code": "san",
   "target": "BAC",
-  "name": "الطب والصحة",
+  "name": {
+   "ar": "الطب والصحة",
+   "fr": "Médecine et santé",
+   "en": "Medicine and health"
+  },
   "description": "دراسة طويلة (7 سنوات للطب العام) والتنافس فيها كبير على السكور، وهي من أعلى السكورات في الدليل.",
   "careers": "طبيب، جرّاح، باحث في الصحة"
  },
@@ -27,7 +39,11 @@
   "id": "bac-sci",
   "code": "sci",
   "target": "BAC",
-  "name": "العلوم الأساسية",
+  "name": {
+   "ar": "العلوم الأساسية",
+   "fr": "Sciences fondamentales",
+   "en": "Fundamental sciences"
+  },
   "description": "رياضيات، فيزياء، كيمياء وعلوم الحياة. إجازة 3 سنوات تفتحلك الماستر والبحث والتدريس.",
   "careers": "باحث، أستاذ، محلل، مهندس عن طريق المناظرة"
  },
@@ -35,7 +51,11 @@
   "id": "bac-ges",
   "code": "ges",
   "target": "BAC",
-  "name": "التصرف والاقتصاد",
+  "name": {
+   "ar": "التصرف والاقتصاد",
+   "fr": "Gestion et économie",
+   "en": "Business and economics"
+  },
   "description": "محاسبة، مالية، تسويق وإدارة أعمال، وأغلب الشعب فيها اختصاصات تتختار بعد الجذع المشترك.",
   "careers": "محاسب، مراقب تصرف، مسؤول مالي، موارد بشرية"
  },
@@ -43,7 +63,11 @@
   "id": "bac-dro",
   "code": "dro",
   "target": "BAC",
-  "name": "الحقوق والعلوم السياسية",
+  "name": {
+   "ar": "الحقوق والعلوم السياسية",
+   "fr": "Droit et sciences politiques",
+   "en": "Law and political science"
+  },
   "description": "قانون عام وقانون خاص، مع إمكانية التخصص بعد الإجازة (جباية، أعمال، عقارات…).",
   "careers": "محامي، مستشار قانوني، إداري، قاضي (بمناظرة)"
  },
@@ -51,7 +75,11 @@
   "id": "bac-let",
   "code": "let",
   "target": "BAC",
-  "name": "الآداب واللغات والاتصال",
+  "name": {
+   "ar": "الآداب واللغات والاتصال",
+   "fr": "Lettres, langues et communication",
+   "en": "Humanities, languages and communication"
+  },
   "description": "عربية، إنجليزية، فرنسية، ترجمة وتدريس، وأحيانا اتصال وصحافة.",
   "careers": "أستاذ، مترجم، صحفي، مسؤول اتصال"
  },
@@ -59,7 +87,11 @@
   "id": "bac-art",
   "code": "art",
   "target": "BAC",
-  "name": "العمارة والفنون والتصميم",
+  "name": {
+   "ar": "العمارة والفنون والتصميم",
+   "fr": "Architecture, arts et design",
+   "en": "Architecture, arts and design"
+  },
   "description": "بعض الاختصاصات تطلب اختبار موهبة. ما عندناش معطيات للمجال هذا في الدليل اللي عندنا توّا.",
   "careers": "مصمم، مهندس معماري، فنان"
  },
@@ -67,7 +99,11 @@
   "id": "bac-ens",
   "code": "ens",
   "target": "BAC",
-  "name": "التربية والعلوم الاجتماعية",
+  "name": {
+   "ar": "التربية والعلوم الاجتماعية",
+   "fr": "Éducation et sciences sociales",
+   "en": "Education and social sciences"
+  },
   "description": "علم النفس، علم الاجتماع والتربية، ودراسة المجتمع والسلوك الإنساني.",
   "careers": "أخصائي نفساني، باحث اجتماعي، أستاذ"
  },
@@ -75,7 +111,11 @@
   "id": "prepa-inf",
   "code": "inf",
   "target": "PREPA",
-  "name": "هندسة الإعلامية والبيانات",
+  "name": {
+   "ar": "هندسة الإعلامية والبيانات",
+   "fr": "Génie informatique et données",
+   "en": "Computer and data engineering"
+  },
   "description": "مدارس: ENSI، SUP'COM وENIT (إعلامية). الخدمة في البرمجة، البيانات والذكاء الاصطناعي.",
   "careers": "مهندس برمجيات، عالم بيانات، مهندس ذكاء اصطناعي"
  },
@@ -83,7 +123,11 @@
   "id": "prepa-civ",
   "code": "civ",
   "target": "PREPA",
-  "name": "الهندسة المدنية",
+  "name": {
+   "ar": "الهندسة المدنية",
+   "fr": "Génie civil",
+   "en": "Civil engineering"
+  },
   "description": "ENIT (مدنية وهيدروليكية وبيئة): بناء، طرقات، جسور وماء.",
   "careers": "مهندس بناء، دراسات هياكل، تسيير مشاريع"
  },
@@ -91,7 +135,11 @@
   "id": "prepa-ele",
   "code": "ele",
   "target": "PREPA",
-  "name": "الهندسة الكهربائية والاتصالات",
+  "name": {
+   "ar": "الهندسة الكهربائية والاتصالات",
+   "fr": "Génie électrique et télécoms",
+   "en": "Electrical and telecom engineering"
+  },
   "description": "ENIT (كهربائية واتصالات)، SUP'COM وEPT: الطاقة، الإلكترونيك والشبكات.",
   "careers": "مهندس اتصالات، كهرباء، طاقة متجددة"
  },
@@ -99,7 +147,11 @@
   "id": "prepa-mec",
   "code": "mec",
   "target": "PREPA",
-  "name": "الهندسة الميكانيكية",
+  "name": {
+   "ar": "الهندسة الميكانيكية",
+   "fr": "Génie mécanique",
+   "en": "Mechanical engineering"
+  },
   "description": "ENIT (ميكانيك): تصميم، صناعة وصيانة المنظومات الميكانيكية.",
   "careers": "مهندس ميكانيك، إنتاج، صيانة صناعية"
  },
@@ -107,7 +159,11 @@
   "id": "prepa-ind",
   "code": "ind",
   "target": "PREPA",
-  "name": "الهندسة الصناعية",
+  "name": {
+   "ar": "الهندسة الصناعية",
+   "fr": "Génie industriel",
+   "en": "Industrial engineering"
+  },
   "description": "ENIT (صناعية، النمذجة، تقنيات متقدمة) وEPT: تنظيم الإنتاج والجودة والنمذجة.",
   "careers": "مهندس صناعي، لوجستيك، جودة"
  },
@@ -115,7 +171,11 @@
   "id": "prepa-bio",
   "code": "bio",
   "target": "PREPA",
-  "name": "الهندسة الكيميائية والبيولوجية",
+  "name": {
+   "ar": "الهندسة الكيميائية والبيولوجية",
+   "fr": "Génie chimique et biologique",
+   "en": "Chemical and biological engineering"
+  },
   "description": "ما عندناش معطيات للاختصاص هذا في دليل مدارس المهندسين المتوفر (EPT، SUP'COM، ENSI، ENIT).",
   "careers": "مهندس كيمياء، بيوتكنولوجيا"
  }

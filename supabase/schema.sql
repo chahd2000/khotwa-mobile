@@ -33,6 +33,14 @@ create table if not exists public.user_kv (
 );
 
 -- ---------------------------------------------------------------------
+-- 2 bis. Accès des étudiants connectés aux tables par l'API
+--        (indispensable si « Grant API access to new tables » n'est pas coché)
+-- ---------------------------------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.profiles to authenticated;
+grant select, insert, update, delete on public.user_kv  to authenticated;
+
+-- ---------------------------------------------------------------------
 -- 3. Sécurité : Row Level Security
 --    Chaque étudiant ne peut lire et modifier QUE ses propres lignes.
 -- ---------------------------------------------------------------------

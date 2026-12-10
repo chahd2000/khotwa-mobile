@@ -27,7 +27,10 @@ class ContentService {
     return [...news]..sort((a, b) {
         final g = group(a).compareTo(group(b));
         if (g != 0) return g;
-        return group(a) == 2 ? b.deadline.compareTo(a.deadline) : a.deadline.compareTo(b.deadline);
+        final da = a.deadline, db = b.deadline;
+        // Sans date unique : après les offres datées.
+        if (da == null || db == null) return da == null ? (db == null ? 0 : 1) : -1;
+        return group(a) == 2 ? db.compareTo(da) : da.compareTo(db);
       });
   }
 

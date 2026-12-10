@@ -8,31 +8,29 @@ import 'helpers.dart';
 
 void main() {
   group('Textes de l\'interface', () {
-    test('chaque clé existe dans les 3 langues', () {
+    test('chaque clé existe dans les 2 langues', () {
       final keys = {for (final m in kStrings.values) ...m.keys};
-      for (final lang in ['ar', 'fr', 'en']) {
+      for (final lang in ['ar', 'fr']) {
         final missing = keys.difference(kStrings[lang]!.keys.toSet());
         expect(missing, isEmpty, reason: 'clés manquantes en $lang');
       }
     });
 
-    test('mêmes paramètres {x} dans les 3 langues', () {
+    test('mêmes paramètres {x} dans les 2 langues', () {
       final ph = RegExp(r'\{(\w+)\}');
       Set<String> params(String t) => ph.allMatches(t).map((m) => m.group(1)!).toSet();
       for (final key in kStrings['fr']!.keys) {
         final fr = params(kStrings['fr']![key]!);
         expect(params(kStrings['ar']![key]!), fr, reason: key);
-        expect(params(kStrings['en']![key]!), fr, reason: key);
       }
     });
 
     test('paramètres remplacés', () {
       expect(translate('fr', 'days.left', {'n': 3}), 'Encore 3 jours');
-      expect(translate('en', 'days.left', {'n': 3}), '3 days left');
     });
 
     test('clé inconnue : affichée telle quelle', () {
-      expect(translate('en', 'cle.inconnue'), 'cle.inconnue');
+      expect(translate('fr', 'cle.inconnue'), 'cle.inconnue');
     });
   });
 
@@ -43,8 +41,8 @@ void main() {
       expect(t.has('fr'), isFalse);
     });
 
-    test('objet {ar, fr, en}', () {
-      final t = L10nText.from({'ar': 'تونس', 'fr': 'Tunis', 'en': 'Tunis'});
+    test('objet {ar, fr}', () {
+      final t = L10nText.from({'ar': 'تونس', 'fr': 'Tunis'});
       expect(t.of('fr'), 'Tunis');
       expect(t.of('ar'), 'تونس');
     });
@@ -52,16 +50,16 @@ void main() {
     test('les libellés courts des données sont traduits', () {
       final c = loadCatalog();
       for (final s in c.sections) {
-        expect(s.name.has('fr') && s.name.has('en'), isTrue, reason: s.name.of('ar'));
+        expect(s.name.has('fr'), isTrue, reason: s.name.of('ar'));
       }
       for (final r in c.regions) {
         expect(r.name.has('fr'), isTrue, reason: r.id);
       }
       for (final d in c.documents) {
-        expect(d.name.has('en'), isTrue, reason: d.name.of('ar'));
+        expect(d.name.has('fr'), isTrue, reason: d.name.of('ar'));
       }
       for (final h in c.help) {
-        expect(h.question.has('fr') && h.answer.has('en'), isTrue);
+        expect(h.question.has('fr') && h.answer.has('fr'), isTrue);
       }
     });
   });

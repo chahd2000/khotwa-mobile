@@ -22,7 +22,7 @@ class FavoritesScreen extends StatelessWidget {
           builder: (context, snap) {
             final favs = snap.data ?? const <int>{};
             final items = state.content.getNews().where((n) => favs.contains(n.id)).toList()
-              ..sort((a, b) => a.deadline.compareTo(b.deadline));
+              ..sort((a, b) => (a.deadline ?? DateTime(9999)).compareTo(b.deadline ?? DateTime(9999)));
             return ListView(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
               children: [

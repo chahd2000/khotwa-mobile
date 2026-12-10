@@ -31,7 +31,9 @@ class NewsItem {
 
   /// Date de publication ou de dernière vérification.
   final DateTime? publishedAt;
-  final DateTime deadline;
+  /// Date limite ; null = pas de date unique (portail ouvert selon le
+  /// calendrier officiel, à vérifier sur la source).
+  final DateTime? deadline;
   final String category;
   final L10nText categoryName;
   final List<StudyStatus> levels;
@@ -41,18 +43,23 @@ class NewsItem {
   final bool isExample;
 
   /// Nombre de jours avant la date limite (négatif si passée).
-  int daysLeft(DateTime now) {
+  int? daysLeft(DateTime now) {
+    final dl = deadline;
+    if (dl == null) return null;
     final today = DateTime(now.year, now.month, now.day);
-    final end = DateTime(deadline.year, deadline.month, deadline.day);
+    final end = DateTime(dl.year, dl.month, dl.day);
     return end.difference(today).inDays;
   }
 
-  bool isOpen(DateTime now) => daysLeft(now) >= 0;
+  bool isOpen(DateTime now) {
+    final d = daysLeft(now);
+    return d == null || d >= 0;
+  }
 
   /// Urgent : indicateur posé, ou date limite dans 7 jours ou moins (règle du site).
   bool isUrgent(DateTime now, int withinDays) {
     final d = daysLeft(now);
-    return d >= 0 && (urgentFlag || d <= withinDays);
+    return d != null && d >= 0 && (urgentFlag || d <= withinDays);
   }
 
   factory NewsItem.fromJson(Map<String, dynamic> j) => NewsItem(
@@ -63,7 +70,7 @@ class NewsItem {
         source: L10nText.from(j['source']),
         sourceUrl: j['sourceUrl'] as String?,
         publishedAt: j['publishedAt'] == null ? null : DateTime.parse(j['publishedAt'] as String),
-        deadline: DateTime.parse(j['deadline'] as String),
+        deadline: j['deadline'] == null ? null : DateTime.parse(j['deadline'] as String),
         category: j['category'] as String,
         categoryName: L10nText.from(j['categoryName']),
         levels: (j['levels'] as List).map((l) => StudyStatus.fromCode(l as String)).toList(),

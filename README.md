@@ -24,7 +24,7 @@ Version mobile du site [khotwa-web1](https://github.com/takwaessalemselmi-glitch
 
 | Module | Ce que fait l'app |
 |---|---|
-| **Langues** | Arabe tunisien (de droite à gauche), français, anglais. Choix au premier lancement, puis bouton 🌐 en haut de chaque écran. |
+| **Langues** | Arabe tunisien (de droite à gauche) et français. Choix au premier lancement, puis bouton 🌐 en haut de chaque écran. |
 | **Inscription** | Nom, e-mail, mot de passe → statut (BAC / PREPA / LICENCE) → profil académique → **code à 6 chiffres par e-mail**. Le compte n'est créé qu'après validation du code. |
 | **Connexion** | E-mail + mot de passe, puis **nouveau code à chaque connexion**. Message d'erreur générique. |
 | **Accueil** | Bouton du test d'orientation, dernière actualité, conseil de la semaine, pastille rouge seulement s'il y a du non lu. |
@@ -76,7 +76,7 @@ lib/
 ├── core/                        # config métier, thème, widgets communs, sécurité
 ├── models/                      # classes de l'UML (Student, BacProfile, Specialty…)
 ├── data/                        # catalogue (assets/data) + base de données
-├── l10n/                        # 3 langues : textes, choix de langue, contenu multilingue
+├── l10n/                        # 2 langues : textes, choix de langue, contenu multilingue
 ├── services/                    # AuthService, VerificationService, FGCalculator,
 │                                # estimateurs, OrientationService, ContentService…
 │                                # SupabaseAuthBackend (vrai back-end)

@@ -1,300 +1,528 @@
 [
- {
-  "id": 1,
-  "name": {
-   "ar": "تبديل بطاقة التعريف من تلميذ إلى طالب",
-   "fr": "CIN : passer d'élève à étudiant",
-   "en": "ID card: from pupil to student"
-  },
-  "icon": "🪪",
-  "description": "تحديث الوضعية المهنية لدخول الجامعة.",
-  "heading": "تبديل بطاقة التعريف من تلميذ إلى طالب 🪪",
-  "intro": "كي تدخل للجامعة، يلزمك تحيّن وضعيتك المهنية في بطاقة التعريف الوطنية.",
-  "papers": [
-   {
-    "id": 100,
-    "label": "مضمون ولادة حديث، ما فاتوش 3 أشهر.",
-    "order": 1
-   },
-   {
-    "id": 101,
-    "label": "نسخة من بطاقة التعريف الوطنية القديمة مع الأصل.",
-    "order": 2
-   },
-   {
-    "id": 102,
-    "label": "3 تصاور شمسية بخلفية بيضاء أو فاتحة.",
-    "order": 3
-   },
-   {
-    "id": 103,
-    "label": "شهادة ترسيم جامعي تثبت إنك طالب.",
-    "order": 4
-   },
-   {
-    "id": 104,
-    "label": "مطلب تغيير المعطيات المهنية.",
-    "order": 5
-   },
-   {
-    "id": 105,
-    "label": "وصل خلاص معلوم الطابع الجبائي.",
-    "order": 6
-   }
-  ],
-  "adminInfo": {
-   "items": [
-    {
-     "label": "وين تمشي؟",
-     "text": "مركز الأمن أو الحرس الوطني المختص ترابيا."
+  {
+    "id": 1,
+    "icon": "🪪",
+    "name": {
+      "ar": "تبديل بطاقة التعريف من تلميذ إلى طالب",
+      "fr": "CIN : passer d'élève à étudiant"
     },
-    {
-     "label": "قداش تكلف؟",
-     "text": "3 دنانير إذا البطاقة في حالة جيدة، 25 دينار إذا متضررة."
-    }
-   ],
-   "officialSourceUrl": null,
-   "sourceLabel": "إدارتي - تجديد بطاقة التعريف",
-   "updatedAt": null
-  },
-  "isExample": true
- },
- {
-  "id": 2,
-  "name": {
-   "ar": "كيفاش تعمل Passeport وإنت طالب؟",
-   "fr": "Faire son passeport quand on est étudiant",
-   "en": "Getting a passport as a student"
-  },
-  "icon": "✈️",
-  "description": "تحضير ملف جواز السفر للسفر أو التربص.",
-  "heading": "كيفاش تعمل Passeport وإنت طالب؟ ✈️",
-  "intro": "تحب تسافر، تعمل Stage، ولا تخطط تقضي عطلة خارج تونس؟",
-  "papers": [
-   {
-    "id": 200,
-    "label": "استمارة مطلب جواز سفر معمرة وممضاة.",
-    "order": 1
-   },
-   {
-    "id": 201,
-    "label": "نسخة من بطاقة التعريف الوطنية مع تقديم الأصل.",
-    "order": 2
-   },
-   {
-    "id": 202,
-    "label": "4 تصاور شمسية بخلفية بيضاء.",
-    "order": 3
-   },
-   {
-    "id": 203,
-    "label": "شهادة ترسيم جامعي أو شهادة حضور.",
-    "order": 4
-   },
-   {
-    "id": 204,
-    "label": "وصل خلاص معلوم الطابع الجبائي.",
-    "order": 5
-   }
-  ],
-  "adminInfo": {
-   "items": [
-    {
-     "label": "وين تمشي؟",
-     "text": "مركز الأمن أو الحرس الوطني المختص ترابيا."
+    "description": {
+      "ar": "تحديث المهنة في بطاقة التعريف كي تدخل للجامعة.",
+      "fr": "Mettre à jour la profession sur la CIN à l'entrée à l'université."
     },
-    {
-     "label": "قداش تكلف؟",
-     "text": "20 دينار (معلوم الطابع الجبائي للطلبة)."
-    }
-   ],
-   "officialSourceUrl": null,
-   "sourceLabel": "وزارة الداخلية - إجراءات جواز السفر",
-   "updatedAt": null
-  },
-  "isExample": true
- },
- {
-  "id": 3,
-  "name": {
-   "ar": "Carte Technologique Internationale (CTI)",
-   "fr": "Carte technologique internationale (CTI)",
-   "en": "International tech card (CTI)"
-  },
-  "icon": "💳",
-  "description": "كيفاش تعملها كطالب؟ (1000 DT/سنة)",
-  "heading": "Carte Technologique Internationale 💳",
-  "intro": "تحب تخلّص abonnement متاع logiciels ولا خدمات أجنبية عبر الإنترنت؟",
-  "papers": [
-   {
-    "id": 300,
-    "label": "نسخة مطابقة للأصل من شهادة الباكالوريا.",
-    "order": 1
-   },
-   {
-    "id": 301,
-    "label": "نسخة من بطاقة التعريف الوطنية.",
-    "order": 2
-   },
-   {
-    "id": 302,
-    "label": "حساب بريدي جاري CCP فعّال.",
-    "order": 3
-   },
-   {
-    "id": 303,
-    "label": "مطلب الحصول على البطاقة تعمّرو في مكتب البريد.",
-    "order": 4
-   }
-  ],
-  "adminInfo": {
-   "items": [
-    {
-     "label": "وين تمشي؟",
-     "text": "في مكتب بريد يوفر خدمة CTI."
+    "intro": {
+      "ar": "كي تدخل للجامعة، يلزمك تبدّل المهنة في بطاقة التعريف الوطنية من «تلميذ» إلى «طالب».",
+      "fr": "À l'entrée à l'université, il faut changer la profession sur ta CIN : « élève » devient « étudiant »."
     },
-    {
-     "label": "الحد الأقصى",
-     "text": "1000 DT / سنة."
-    }
-   ],
-   "officialSourceUrl": null,
-   "sourceLabel": "إدارتي - الحصول على CTI عبر البريد التونسي",
-   "updatedAt": null
+    "papers": [
+      {
+        "id": 100,
+        "label": {
+          "ar": "المطبوعة الإدارية معمّرة وممضية",
+          "fr": "Imprimé administratif rempli et signé"
+        },
+        "order": 1
+      },
+      {
+        "id": 101,
+        "label": {
+          "ar": "مضمون ولادة ما فاتوش 3 أشهر",
+          "fr": "Extrait de naissance de moins de 3 mois"
+        },
+        "order": 2
+      },
+      {
+        "id": 102,
+        "label": {
+          "ar": "3 تصاور شمسية 3×4 بخلفية بيضاء ولا فاتحة",
+          "fr": "3 photos d'identité 3×4 cm, fond blanc ou clair"
+        },
+        "order": 3
+      },
+      {
+        "id": 103,
+        "label": {
+          "ar": "نسخة من بطاقة التعريف القديمة مع الأصل",
+          "fr": "Copie et original de l'ancienne CIN"
+        },
+        "order": 4
+      },
+      {
+        "id": 104,
+        "label": {
+          "ar": "شهادة ترسيم جامعي (تثبت المهنة الجديدة)",
+          "fr": "Attestation d'inscription universitaire (nouvelle profession)"
+        },
+        "order": 5
+      },
+      {
+        "id": 105,
+        "label": {
+          "ar": "وصل خلاص الطابع الجبائي",
+          "fr": "Quittance du timbre fiscal"
+        },
+        "order": 6
+      }
+    ],
+    "adminInfo": {
+      "items": [
+        {
+          "label": {
+            "ar": "وين تمشي؟",
+            "fr": "Où aller ?"
+          },
+          "text": {
+            "ar": "مركز الأمن ولا الحرس الوطني متاع بلاصة سكناك.",
+            "fr": "Poste de police ou de garde nationale de ton lieu de résidence."
+          }
+        },
+        {
+          "label": {
+            "ar": "قداش تكلف؟",
+            "fr": "Combien ça coûte ?"
+          },
+          "text": {
+            "ar": "3 دنانير لتبديل المعطيات، و25 دينار إذا ضاعت، تسرقت ولا تفسدت.",
+            "fr": "3 DT pour un changement de données, 25 DT en cas de perte, vol ou détérioration."
+          }
+        },
+        {
+          "label": {
+            "ar": "قداش تستنى؟",
+            "fr": "Quel délai ?"
+          },
+          "text": {
+            "ar": "15 يوم تقريبا.",
+            "fr": "Environ 15 jours."
+          }
+        }
+      ],
+      "officialSourceUrl": "https://services.interieur.gov.tn",
+      "sourceLabel": {
+        "ar": "وزارة الداخلية - الخدمات على الخط (بطاقة التعريف)",
+        "fr": "Ministère de l'Intérieur — e-services (CIN)"
+      },
+      "updatedAt": "2026-12-10"
+    },
+    "isExample": false
   },
-  "isExample": true
- },
- {
-  "id": 4,
-  "name": {
-   "ar": "أول عام Fac؟ أوراق المنحة الجامعية",
-   "fr": "Première année ? Le dossier de la bourse",
-   "en": "First year? University grant papers"
+  {
+    "id": 2,
+    "icon": "✈️",
+    "name": {
+      "ar": "كيفاش تعمل Passeport وإنت طالب؟",
+      "fr": "Faire son passeport quand on est étudiant"
+    },
+    "description": {
+      "ar": "جواز السفر بالتعريفة متاع التلامذة والطلبة.",
+      "fr": "Le passeport au tarif élèves et étudiants."
+    },
+    "intro": {
+      "ar": "الطلبة عندهم تعريفة خاصة في جواز السفر. حضّر الأوراق هاذي وامشي لمركز الأمن.",
+      "fr": "Les étudiants bénéficient d'un tarif réduit pour le passeport. Prépare ces pièces et va au poste de police."
+    },
+    "papers": [
+      {
+        "id": 200,
+        "label": {
+          "ar": "مطبوعة مطلب جواز السفر معمّرة وممضية",
+          "fr": "Imprimé de demande de passeport rempli et signé"
+        },
+        "order": 1
+      },
+      {
+        "id": 201,
+        "label": {
+          "ar": "نسخة من بطاقة التعريف مع الأصل",
+          "fr": "Copie de la CIN avec l'original"
+        },
+        "order": 2
+      },
+      {
+        "id": 202,
+        "label": {
+          "ar": "4 تصاور شمسية 3,5×4,5 بخلفية بيضاء",
+          "fr": "4 photos 3,5×4,5 cm, fond blanc"
+        },
+        "order": 3
+      },
+      {
+        "id": 203,
+        "label": {
+          "ar": "شهادة ترسيم جامعي",
+          "fr": "Certificat d'inscription universitaire"
+        },
+        "order": 4
+      },
+      {
+        "id": 204,
+        "label": {
+          "ar": "وصل خلاص الطابع الجبائي",
+          "fr": "Quittance du timbre fiscal"
+        },
+        "order": 5
+      }
+    ],
+    "adminInfo": {
+      "items": [
+        {
+          "label": {
+            "ar": "وين تمشي؟",
+            "fr": "Où aller ?"
+          },
+          "text": {
+            "ar": "مركز الأمن ولا الحرس الوطني.",
+            "fr": "Poste de police ou de garde nationale."
+          }
+        },
+        {
+          "label": {
+            "ar": "قداش تكلف؟",
+            "fr": "Combien ça coûte ?"
+          },
+          "text": {
+            "ar": "25 دينار للتلامذة والطلبة، 80 دينار للآخرين، 150 دينار إذا ضاع ولا تفسد.",
+            "fr": "25 DT pour les élèves et étudiants, 80 DT pour les autres, 150 DT en cas de perte ou de détérioration."
+          }
+        },
+        {
+          "label": {
+            "ar": "قداش تستنى؟",
+            "fr": "Quel délai ?"
+          },
+          "text": {
+            "ar": "15 يوم تقريبا.",
+            "fr": "Environ 15 jours."
+          }
+        }
+      ],
+      "officialSourceUrl": "https://services.interieur.gov.tn",
+      "sourceLabel": {
+        "ar": "وزارة الداخلية - جواز السفر",
+        "fr": "Ministère de l'Intérieur — Passeport"
+      },
+      "updatedAt": "2026-12-10"
+    },
+    "isExample": false
   },
-  "icon": "🎓",
-  "description": "تقديم مطلب للحصول على المنحة الجامعية.",
-  "heading": "أول عام Fac؟ أوراق المنحة الجامعية 🎓",
-  "intro": "تنجم تقدّم مطلب للحصول على المنحة الجامعية حسب شروط الاستحقاق.",
-  "papers": [
-   {
-    "id": 400,
-    "label": "نسخة من مطلب الترشح الإلكتروني.",
-    "order": 1
-   },
-   {
-    "id": 401,
-    "label": "نسخة من بطاقة التعريف الوطنية.",
-    "order": 2
-   },
-   {
-    "id": 402,
-    "label": "نسخة مطابقة للأصل من شهادة الترسيم النهائي.",
-    "order": 3
-   },
-   {
-    "id": 403,
-    "label": "مضمون ولادة.",
-    "order": 4
-   },
-   {
-    "id": 404,
-    "label": "التصاريح السنوية بالدخل للأب والأم.",
-    "order": 5
-   },
-   {
-    "id": 405,
-    "label": "شهادة عدم الانخراط بالصناديق الاجتماعية.",
-    "order": 6
-   },
-   {
-    "id": 406,
-    "label": "التزام الولي ممضى.",
-    "order": 7
-   }
-  ],
-  "adminInfo": {
-   "items": [
-    {
-     "label": "وين تمشي؟",
-     "text": "ديوان الخدمات الجامعية للشمال (OOUN)."
-    }
-   ],
-   "officialSourceUrl": null,
-   "sourceLabel": "قائمة وثائق المنحة للطلبة الجدد",
-   "updatedAt": null
+  {
+    "id": 3,
+    "icon": "💳",
+    "name": {
+      "ar": "Carte Technologique Internationale (CTI)",
+      "fr": "Carte technologique internationale (CTI)"
+    },
+    "description": {
+      "ar": "بطاقة باش تخلّص على الإنترنت بالعملة الصعبة.",
+      "fr": "Pour payer en devises sur Internet."
+    },
+    "intro": {
+      "ar": "الـCTI تخليك تخلّص على الإنترنت (تسجيل، كتب، خدمات). تطلبها من البريد التونسي.",
+      "fr": "La CTI permet de payer en ligne en devises (inscriptions, livres, services). Elle se demande à La Poste."
+    },
+    "papers": [
+      {
+        "id": 300,
+        "label": {
+          "ar": "نسخة مطابقة للأصل من الباكالوريا (على الأقل)",
+          "fr": "Copie conforme du baccalauréat (au minimum)"
+        },
+        "order": 1
+      },
+      {
+        "id": 301,
+        "label": {
+          "ar": "نسخة من بطاقة التعريف",
+          "fr": "Copie de la CIN"
+        },
+        "order": 2
+      },
+      {
+        "id": 302,
+        "label": {
+          "ar": "المطلب في مكتب البريد (ولا عن طريق MyPoste)",
+          "fr": "Demande au bureau de poste (ou via MyPoste)"
+        },
+        "order": 3
+      },
+      {
+        "id": 303,
+        "label": {
+          "ar": "حساب CCP مفتوح ولا تحلّو",
+          "fr": "Compte CCP existant ou à ouvrir"
+        },
+        "order": 4
+      }
+    ],
+    "adminInfo": {
+      "items": [
+        {
+          "label": {
+            "ar": "وين تمشي؟",
+            "fr": "Où aller ?"
+          },
+          "text": {
+            "ar": "مكتب البريد ولا تطبيقة/موقع MyPoste.",
+            "fr": "Bureau de poste, ou l'espace en ligne MyPoste."
+          }
+        },
+        {
+          "label": {
+            "ar": "الحد الأقصى",
+            "fr": "Plafond"
+          },
+          "text": {
+            "ar": "1000 دينار في العام للأشخاص الطبيعيين.",
+            "fr": "1 000 DT par an pour les personnes physiques."
+          }
+        },
+        {
+          "label": {
+            "ar": "للاستفسار",
+            "fr": "Renseignements"
+          },
+          "text": {
+            "ar": "مركز النداء متاع البريد التونسي: 1828.",
+            "fr": "Centre d'appel de La Poste Tunisienne : 1828."
+          }
+        }
+      ],
+      "officialSourceUrl": "https://my.poste.tn",
+      "sourceLabel": {
+        "ar": "البريد التونسي - MyPoste",
+        "fr": "La Poste Tunisienne — MyPoste"
+      },
+      "updatedAt": "2026-12-10"
+    },
+    "isExample": false
   },
-  "isExample": true
- },
- {
-  "id": 5,
-  "name": {
-   "ar": "المبيت الجامعي (OOUS)",
-   "fr": "Foyer universitaire (OOUS)",
-   "en": "University housing (OOUS)"
+  {
+    "id": 4,
+    "icon": "🎓",
+    "name": {
+      "ar": "أول عام Fac؟ أوراق المنحة الجامعية",
+      "fr": "Première année ? Le dossier de la bourse"
+    },
+    "description": {
+      "ar": "التسجيل المسبق على الخط، وبعدها الملف الورقي.",
+      "fr": "Pré-inscription en ligne, puis dossier papier."
+    },
+    "intro": {
+      "ar": "المنحة تمر بديوان الخدمات الجامعية اللي تتبعو الفاك متاعك (الشمال، الوسط ولا الجنوب). لازم تبدا بالتسجيل على الخط.",
+      "fr": "La bourse passe par l'Office des œuvres universitaires dont dépend ta faculté (Nord, Centre ou Sud). Commence obligatoirement par la pré-inscription en ligne."
+    },
+    "papers": [
+      {
+        "id": 400,
+        "label": {
+          "ar": "التسجيل المسبق على موقع الديوان",
+          "fr": "Pré-inscription en ligne sur le site de l'Office"
+        },
+        "order": 1
+      },
+      {
+        "id": 401,
+        "label": {
+          "ar": "المطلب المطبوع من الموقع",
+          "fr": "Demande imprimée depuis le site"
+        },
+        "order": 2
+      },
+      {
+        "id": 402,
+        "label": {
+          "ar": "نسخة من بطاقة التعريف",
+          "fr": "Copie de la CIN"
+        },
+        "order": 3
+      },
+      {
+        "id": 403,
+        "label": {
+          "ar": "شهادة ترسيم جامعي",
+          "fr": "Attestation d'inscription"
+        },
+        "order": 4
+      },
+      {
+        "id": 404,
+        "label": {
+          "ar": "مضمون ولادة",
+          "fr": "Extrait de naissance"
+        },
+        "order": 5
+      },
+      {
+        "id": 405,
+        "label": {
+          "ar": "تصاريح بمداخيل الوالدين",
+          "fr": "Déclarations de revenus des parents"
+        },
+        "order": 6
+      },
+      {
+        "id": 406,
+        "label": {
+          "ar": "شهادة عدم انخراط في CNSS / CNRPS (إذا لزم)",
+          "fr": "Attestation de non-affiliation CNSS / CNRPS (si applicable)"
+        },
+        "order": 7
+      }
+    ],
+    "adminInfo": {
+      "items": [
+        {
+          "label": {
+            "ar": "وين تمشي؟",
+            "fr": "Où aller ?"
+          },
+          "text": {
+            "ar": "ديوان الخدمات الجامعية: الشمال ooun.tn · الوسط oouc.rnu.tn · الجنوب oous.rnu.tn",
+            "fr": "Office des œuvres universitaires : Nord ooun.tn · Centre oouc.rnu.tn · Sud oous.rnu.tn"
+          }
+        }
+      ],
+      "officialSourceUrl": "https://www.ooun.tn",
+      "sourceLabel": {
+        "ar": "ديوان الخدمات الجامعية للشمال (OOUN)",
+        "fr": "Office des œuvres universitaires du Nord (OOUN)"
+      },
+      "updatedAt": "2026-12-10"
+    },
+    "isExample": false
   },
-  "icon": "🏠",
-  "description": "التسجيل في المبيت الجامعي.",
-  "heading": "المبيت الجامعي (OOUS)",
-  "intro": "حضّر ملف المبيت خطوة خطوة.",
-  "papers": [
-   {
-    "id": 500,
-    "label": "اعمل حساب في oous.tn",
-    "order": 1
-   },
-   {
-    "id": 501,
-    "label": "شهادة إقامة",
-    "order": 2
-   },
-   {
-    "id": 502,
-    "label": "اختار الرغبات متاعك للمبيت",
-    "order": 3
-   }
-  ],
-  "adminInfo": {
-   "items": [],
-   "officialSourceUrl": null,
-   "sourceLabel": "المصدر الرسمي",
-   "updatedAt": "2026-11-10"
+  {
+    "id": 5,
+    "icon": "🏠",
+    "name": {
+      "ar": "المبيت الجامعي (OOUN / OOUC / OOUS)",
+      "fr": "Foyer universitaire (OOUN / OOUC / OOUS)"
+    },
+    "description": {
+      "ar": "تعمل حساب وتختار المبيت على الخط.",
+      "fr": "Créer un compte et choisir son foyer en ligne."
+    },
+    "intro": {
+      "ar": "الطلب يتعمل على موقع الديوان حسب الولاية متاع المؤسسة الجامعية متاعك.",
+      "fr": "La demande se fait sur le portail de l'Office selon le gouvernorat de ton établissement."
+    },
+    "papers": [
+      {
+        "id": 500,
+        "label": {
+          "ar": "حساب على موقع الديوان واختيار المبيت",
+          "fr": "Compte sur le portail de l'Office et choix du foyer"
+        },
+        "order": 1
+      },
+      {
+        "id": 501,
+        "label": {
+          "ar": "شهادة ترسيم جامعي",
+          "fr": "Attestation d'inscription"
+        },
+        "order": 2
+      },
+      {
+        "id": 502,
+        "label": {
+          "ar": "شهادة إقامة",
+          "fr": "Certificat de résidence"
+        },
+        "order": 3
+      },
+      {
+        "id": 503,
+        "label": {
+          "ar": "نسخة من بطاقة التعريف",
+          "fr": "Copie de la CIN"
+        },
+        "order": 4
+      }
+    ],
+    "adminInfo": {
+      "items": [
+        {
+          "label": {
+            "ar": "وين تمشي؟",
+            "fr": "Où aller ?"
+          },
+          "text": {
+            "ar": "الشمال: ooun.tn/foyers-prives · الوسط: oouc.rnu.tn · الجنوب: oous.rnu.tn",
+            "fr": "Nord : ooun.tn/foyers-prives · Centre : oouc.rnu.tn · Sud : oous.rnu.tn"
+          }
+        }
+      ],
+      "officialSourceUrl": "https://www.ooun.tn/foyers-prives/",
+      "sourceLabel": {
+        "ar": "ديوان الخدمات الجامعية (OOUN / OOUC / OOUS)",
+        "fr": "Offices des œuvres universitaires (OOUN / OOUC / OOUS)"
+      },
+      "updatedAt": "2026-12-10"
+    },
+    "isExample": false
   },
-  "isExample": true
- },
- {
-  "id": 6,
-  "name": {
-   "ar": "الدفتر الأبيض (Carnet blanc)",
-   "fr": "Carnet blanc",
-   "en": "Carnet blanc (health booklet)"
-  },
-  "icon": "📒",
-  "description": "مساعدة اجتماعية للطلبة المستحقين.",
-  "heading": "الدفتر الأبيض (Carnet blanc)",
-  "intro": "ثبّت كان تستحقها وحضّر الطلب متاعك.",
-  "papers": [
-   {
-    "id": 600,
-    "label": "ثبّت كان تستحق المساعدة",
-    "order": 1
-   },
-   {
-    "id": 601,
-    "label": "حضّر الوثائق المثبتة",
-    "order": 2
-   },
-   {
-    "id": 602,
-    "label": "قدّم الطلب",
-    "order": 3
-   }
-  ],
-  "adminInfo": {
-   "items": [],
-   "officialSourceUrl": null,
-   "sourceLabel": "المصدر الرسمي",
-   "updatedAt": "2026-11-10"
-  },
-  "isExample": true
- }
+  {
+    "id": 6,
+    "icon": "📒",
+    "name": {
+      "ar": "الدفتر الأبيض (Carnet blanc)",
+      "fr": "Carnet blanc (soins gratuits)"
+    },
+    "description": {
+      "ar": "العلاج المجاني ولا بتعريفة منخفضة للعائلات محدودة الدخل.",
+      "fr": "Soins gratuits ou à tarif réduit pour les familles à faible revenu."
+    },
+    "intro": {
+      "ar": "الإعانة هاذي (برنامج أمان اجتماعي) للعائلات اللي دخلها محدود. الملف يتحط في مصالح النهوض الاجتماعي. الوزارة تعوّض شوية بشوية الدفاتر البيضاء والصفراء ببطاقة «أمان اجتماعي».",
+      "fr": "Cette aide (programme Amen Social) vise les familles à faible revenu. Le dossier se dépose auprès des services de la Promotion sociale. Le ministère remplace progressivement les carnets blancs et jaunes par la carte Amen Social."
+    },
+    "papers": [
+      {
+        "id": 600,
+        "label": {
+          "ar": "امشي لوحدة النهوض الاجتماعي الأقرب ليك واسأل على قائمة الوثائق",
+          "fr": "Va à l'unité locale de promotion sociale la plus proche et demande la liste des pièces"
+        },
+        "order": 1
+      },
+      {
+        "id": 601,
+        "label": {
+          "ar": "حضّر الوثائق اللي تثبت دخل العائلة",
+          "fr": "Prépare les justificatifs de revenus de la famille"
+        },
+        "order": 2
+      },
+      {
+        "id": 602,
+        "label": {
+          "ar": "حط الملف وتابعو مع نفس الوحدة",
+          "fr": "Dépose le dossier et suis-le auprès de la même unité"
+        },
+        "order": 3
+      }
+    ],
+    "adminInfo": {
+      "items": [
+        {
+          "label": {
+            "ar": "وين تمشي؟",
+            "fr": "Où aller ?"
+          },
+          "text": {
+            "ar": "وحدة النهوض الاجتماعي المحلية (وزارة الشؤون الاجتماعية).",
+            "fr": "Unité locale de promotion sociale (ministère des Affaires sociales)."
+          }
+        }
+      ],
+      "officialSourceUrl": "https://www.social.gov.tn",
+      "sourceLabel": {
+        "ar": "وزارة الشؤون الاجتماعية",
+        "fr": "Ministère des Affaires sociales"
+      },
+      "updatedAt": "2026-12-10"
+    },
+    "isExample": false
+  }
 ]

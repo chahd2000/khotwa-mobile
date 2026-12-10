@@ -28,6 +28,7 @@ class NotificationService {
     for (final n in content.getNews()) {
       if (!n.isOpen(now) || !n.levels.contains(student.status)) continue;
       final d = n.daysLeft(now);
+      if (d == null) continue;
       final urgent = content.isUrgent(n);
       if (!urgent && d > AppConfig.deadlineNotifyWithinDays) continue;
       final id = 'news-${n.id}';

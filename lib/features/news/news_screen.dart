@@ -181,9 +181,11 @@ class NewsCard extends StatelessWidget {
                 const SizedBox(width: 6),
                 Flexible(
                   child: Text(
-                    d < 0
-                        ? context.tr('days.closed')
-                        : '${context.tr('news.deadline')} ${formatDate(item.deadline)} · ${daysLeftLabel(context, d)}',
+                    d == null
+                        ? context.tr('days.ongoing')
+                        : d < 0
+                            ? '${context.tr('days.closed')} · ${formatDate(item.deadline!)}'
+                            : '${context.tr('news.deadline')} ${formatDate(item.deadline!)} · ${daysLeftLabel(context, d)}',
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/source_card.dart';
 import '../../models/enums.dart';
 import '../../models/reference.dart';
 import '../../models/specialty.dart';
@@ -155,6 +156,11 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
                         : context.tr('spec.howPrepa'),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
+                ),
+                SourceCard(
+                  label: context.tr('spec.source'),
+                  url: 'https://www.orientation.tn',
+                  checkedAt: DateTime(2026, 12, 10),
                 ),
                 ExampleNote(context.tr('spec.note')),
               ],

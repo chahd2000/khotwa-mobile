@@ -341,7 +341,8 @@ String formatDate(DateTime d) =>
     '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
 
 /// « Fermé », « aujourd'hui », « demain », « encore 3 jours ».
-String daysLeftLabel(BuildContext context, int d) {
+String daysLeftLabel(BuildContext context, int? d) {
+  if (d == null) return context.tr('days.ongoing');
   if (d < 0) return context.tr('days.closed');
   if (d == 0) return context.tr('days.today');
   if (d == 1) return context.tr('days.tomorrow');

@@ -1,187 +1,371 @@
 [
- {
-  "id": 1,
-  "title": "منحة تفوّق لماستر في أوروبا (مثال)",
-  "summary": "تغطية المصاريف ومنحة شهرية لماستر في الخارج.",
-  "requiredDocs": [
-   "كشوفات النقاط",
-   "رسالة تحفيزية",
-   "شهادة في اللغة"
-  ],
-  "source": "برنامج المنح الدولية",
-  "sourceUrl": null,
-  "publishedAt": "2026-11-10",
-  "verifiedAt": "2026-11-10",
-  "deadline": "2026-12-15",
-  "category": "etranger",
-  "categoryName": {
-   "ar": "القراية في الخارج",
-   "fr": "Études à l'étranger",
-   "en": "Study abroad"
+  {
+    "id": 1,
+    "title": {
+      "ar": "منح الماجستير والدكتوراه في الخارج 2027-2028",
+      "fr": "Bourses de master et de doctorat à l'étranger 2027-2028"
+    },
+    "summary": {
+      "ar": "وزارة التعليم العالي فتحت الترشحات لمنح الماجستير والدكتوراه في الخارج للطلبة المتميزين في الاختصاصات ذات الأولوية: المتحصلين على شهادة مهندس، وطلبة السنة الثالثة إجازة والسنة الرابعة bachelor. التسجيل على الخط، وبعدها تحط الملف الورقي قبل 21 ديسمبر 2026. الإعلان على المترشحين المقبولين نهار 5 فيفري 2027.",
+      "fr": "Le ministère de l'Enseignement supérieur ouvre les candidatures aux bourses de master et de doctorat à l'étranger pour les meilleurs étudiants des spécialités prioritaires : diplômés ingénieurs, étudiants en 3e année de licence et en 4e année de bachelor. Inscription en ligne, puis dépôt du dossier papier avant le 21 décembre 2026. Résultats annoncés le 5 février 2027."
+    },
+    "requiredDocs": [
+      {
+        "ar": "التسجيل على الخط قبل الملف الورقي",
+        "fr": "Inscription en ligne avant le dossier papier"
+      },
+      {
+        "ar": "كشوفات النقاط والترتيب",
+        "fr": "Relevés de notes et classement"
+      },
+      {
+        "ar": "الملف الورقي في المؤسسة متاعك",
+        "fr": "Dossier papier déposé dans ton établissement"
+      }
+    ],
+    "source": {
+      "ar": "وزارة التعليم العالي والبحث العلمي",
+      "fr": "Ministère de l'Enseignement supérieur (MESRS)"
+    },
+    "sourceUrl": "https://www.mes.tn",
+    "publishedAt": "2026-10-29",
+    "deadline": "2026-12-21",
+    "category": "etranger",
+    "categoryName": {
+      "ar": "القراية في الخارج",
+      "fr": "Études à l'étranger"
+    },
+    "levels": [
+      "LICENCE"
+    ],
+    "urgent": false,
+    "isExample": false
   },
-  "levels": [
-   "BAC",
-   "PREPA",
-   "LICENCE"
-  ],
-  "urgent": false,
-  "isExample": true
- },
- {
-  "id": 2,
-  "title": "تبادل جامعي لسداسي واحد (مثال)",
-  "summary": "سداسي في جامعة شريكة مع معادلة الأرصدة.",
-  "requiredDocs": [
-   "كشوفات النقاط",
-   "مشروع الدراسة"
-  ],
-  "source": "العلاقات الدولية في جامعتك",
-  "sourceUrl": null,
-  "publishedAt": "2026-11-10",
-  "verifiedAt": "2026-11-10",
-  "deadline": "2027-02-28",
-  "category": "etranger",
-  "categoryName": {
-   "ar": "القراية في الخارج",
-   "fr": "Études à l'étranger",
-   "en": "Study abroad"
+  {
+    "id": 2,
+    "title": {
+      "ar": "منح التميّز السويسرية 2027-2028",
+      "fr": "Bourses d'excellence de la Confédération suisse 2027-2028"
+    },
+    "summary": {
+      "ar": "منح للباحثين الشبان (لازمك تكون كمّلت الماستر) باش تعمل دكتوراه ولا إقامة بحث في سويسرا. تونس من البلدان المعنية. الترشحات تحلّت في أوت 2026، والآجال تختلف حسب البلاد: ثبّت في الموقع الرسمي السويسري وفي موقع الوزارة.",
+      "fr": "Bourses pour jeunes chercheurs (master terminé exigé) : doctorat ou séjour de recherche en Suisse. La Tunisie fait partie des pays éligibles. Les candidatures ont ouvert en août 2026 ; la date limite dépend du pays : vérifie sur le site officiel suisse et sur celui du ministère."
+    },
+    "requiredDocs": [
+      {
+        "ar": "شهادة الماستر",
+        "fr": "Diplôme de master"
+      },
+      {
+        "ar": "مشروع بحث وموافقة أستاذ مؤطر في سويسرا",
+        "fr": "Projet de recherche et accord d'un professeur en Suisse"
+      }
+    ],
+    "source": {
+      "ar": "كتابة الدولة السويسرية للتكوين والبحث (SEFRI)",
+      "fr": "Secrétariat d'État suisse à la formation et à la recherche (SEFRI)"
+    },
+    "sourceUrl": "https://www.sbfi.admin.ch/scholarships_fr",
+    "publishedAt": "2026-08-20",
+    "deadline": null,
+    "category": "etranger",
+    "categoryName": {
+      "ar": "القراية في الخارج",
+      "fr": "Études à l'étranger"
+    },
+    "levels": [
+      "LICENCE"
+    ],
+    "urgent": false,
+    "isExample": false
   },
-  "levels": [
-   "PREPA",
-   "LICENCE"
-  ],
-  "urgent": false,
-  "isExample": true
- },
- {
-  "id": 3,
-  "title": "مناظرة على الملف : من الإجازة لدورة مهندس (مثال)",
-  "summary": "الدخول لدورة مهندس لأصحاب الإجازة.",
-  "requiredDocs": [
-   "كشوفات النقاط",
-   "CV",
-   "نسخة من بطاقة التعريف"
-  ],
-  "source": "مدرسة مهندسين",
-  "sourceUrl": null,
-  "publishedAt": "2026-11-10",
-  "verifiedAt": "2026-11-10",
-  "deadline": "2026-12-20",
-  "category": "ingenieur",
-  "categoryName": {
-   "ar": "من الإجازة للهندسة",
-   "fr": "De la licence à l'ingénierie",
-   "en": "From bachelor to engineering"
+  {
+    "id": 3,
+    "title": {
+      "ar": "ماستر تونسي-إيطالي في الانتقال البيئي",
+      "fr": "Master tuniso-italien sur la transition écologique"
+    },
+    "summary": {
+      "ar": "ماستر مختص في إطار التعاون التونسي-الإيطالي: «Science, Technology and Sustainable Innovation for the Ecological Transition». الإعلان منشور في ركن التعاون الدولي في موقع وزارة التعليم العالي.",
+      "fr": "Master spécialisé de la coopération tuniso-italienne : « Science, Technology and Sustainable Innovation for the Ecological Transition ». L'appel à candidatures est publié dans la rubrique Coopération du site du ministère."
+    },
+    "requiredDocs": [
+      {
+        "ar": "شوف قائمة الوثائق في الإعلان الرسمي",
+        "fr": "Voir la liste des pièces dans l'appel officiel"
+      }
+    ],
+    "source": {
+      "ar": "وزارة التعليم العالي - التعاون الدولي",
+      "fr": "MESRS — Coopération internationale"
+    },
+    "sourceUrl": "https://www.mes.tn",
+    "publishedAt": null,
+    "deadline": null,
+    "category": "etranger",
+    "categoryName": {
+      "ar": "القراية في الخارج",
+      "fr": "Études à l'étranger"
+    },
+    "levels": [
+      "LICENCE"
+    ],
+    "urgent": false,
+    "isExample": false
   },
-  "levels": [
-   "LICENCE"
-  ],
-  "urgent": false,
-  "isExample": true
- },
- {
-  "id": 4,
-  "title": "جسر من الإجازة للهندسة في الإعلامية (مثال)",
-  "summary": "سنة تأهيلية وبعدها الدخول لدورة مهندس.",
-  "requiredDocs": [
-   "شهادة الإجازة",
-   "رسالة تحفيزية"
-  ],
-  "source": "مدرسة مهندسين",
-  "sourceUrl": null,
-  "publishedAt": "2026-11-10",
-  "verifiedAt": "2026-11-10",
-  "deadline": "2027-01-31",
-  "category": "ingenieur",
-  "categoryName": {
-   "ar": "من الإجازة للهندسة",
-   "fr": "De la licence à l'ingénierie",
-   "en": "From bachelor to engineering"
+  {
+    "id": 4,
+    "title": {
+      "ar": "مناظرة خاصة: من الإجازة لمرحلة المهندسين",
+      "fr": "Concours spécifique : de la licence au cycle ingénieur"
+    },
+    "summary": {
+      "ar": "كل عام تتحل مناظرة خاصة لأصحاب الإجازة (والمرحلة التحضيرية المندمجة) باش يدخلو لمدارس المهندسين، حسب منشور الوزارة. الترشحات عادة تتحل في الصيف (مثال: دورة 2026 في INTeK تسكّرت نهار 21 أوت 2026).",
+      "fr": "Chaque année, un concours spécifique permet aux diplômés de licence (et des cycles préparatoires intégrés) d'entrer en école d'ingénieurs, selon la circulaire du ministère. Les candidatures ouvrent en général l'été (ex. : la session 2026 de l'INTeK a fermé le 21 août 2026)."
+    },
+    "requiredDocs": [
+      {
+        "ar": "كشوفات النقاط",
+        "fr": "Relevés de notes"
+      },
+      {
+        "ar": "نسخة من الشهادة ولا شهادة النجاح",
+        "fr": "Copie du diplôme ou attestation de réussite"
+      },
+      {
+        "ar": "CV",
+        "fr": "CV"
+      },
+      {
+        "ar": "نسخة من بطاقة التعريف",
+        "fr": "Copie de la CIN"
+      }
+    ],
+    "source": {
+      "ar": "ENIT · INTeK · ENET'Com",
+      "fr": "ENIT · INTeK · ENET'Com"
+    },
+    "sourceUrl": "https://enit.rnu.tn/formation/",
+    "publishedAt": null,
+    "deadline": null,
+    "category": "ingenieur",
+    "categoryName": {
+      "ar": "من الإجازة للهندسة",
+      "fr": "De la licence à l'ingénieur"
+    },
+    "levels": [
+      "LICENCE"
+    ],
+    "urgent": false,
+    "isExample": false
   },
-  "levels": [
-   "LICENCE"
-  ],
-  "urgent": false,
-  "isExample": true
- },
- {
-  "id": 5,
-  "title": "مناظرة انتداب أعوان الحرس الوطني (مثال)",
-  "summary": "انتداب بمناظرة عمومية مع اختبارات كتابية وبدنية.",
-  "requiredDocs": [
-   "نسخة من بطاقة التعريف",
-   "مضمون ولادة",
-   "شهادة طبية"
-  ],
-  "source": "وزارة الداخلية",
-  "sourceUrl": null,
-  "publishedAt": "2026-11-10",
-  "verifiedAt": "2026-11-10",
-  "deadline": "2027-01-10",
-  "category": "securite",
-  "categoryName": {
-   "ar": "مناظرات الأمن",
-   "fr": "Concours de la sécurité",
-   "en": "Security forces exams"
+  {
+    "id": 5,
+    "title": {
+      "ar": "انتداب الأمن الوطني (ضباط، متفقدين، أعوان)",
+      "fr": "Recrutement de la Sûreté nationale (officiers, inspecteurs, agents)"
+    },
+    "summary": {
+      "ar": "التسجيل على البوابة الرسمية، وبعدها تحط الملف في مركز الأمن ولا الحرس الوطني. الشروط العامة: الجنسية التونسية، العمر 20 سنة على الأقل، الطول 1,70 م للذكور و1,65 م للإناث، والنظر 15/20 على الأقل قبل التصحيح.",
+      "fr": "Inscription sur le portail officiel, puis dépôt du dossier au poste de police ou de garde nationale. Conditions générales : nationalité tunisienne, 20 ans minimum, taille minimale 1,70 m (H) / 1,65 m (F), acuité visuelle d'au moins 15/20 avant correction."
+    },
+    "requiredDocs": [
+      {
+        "ar": "التسجيل على البوابة الرسمية",
+        "fr": "Inscription sur le portail officiel"
+      },
+      {
+        "ar": "الملف في مركز الأمن ولا الحرس",
+        "fr": "Dossier au poste de police ou de garde nationale"
+      }
+    ],
+    "source": {
+      "ar": "وزارة الداخلية - الإدارة العامة للأمن الوطني",
+      "fr": "Ministère de l'Intérieur — Sûreté nationale (DGSN)"
+    },
+    "sourceUrl": "https://recrutementdgsn.interieur.gov.tn",
+    "publishedAt": null,
+    "deadline": null,
+    "category": "securite",
+    "categoryName": {
+      "ar": "الأمن والديوانة",
+      "fr": "Sécurité & douane"
+    },
+    "levels": [
+      "BAC",
+      "LICENCE"
+    ],
+    "urgent": false,
+    "isExample": false
   },
-  "levels": [
-   "BAC",
-   "LICENCE"
-  ],
-  "urgent": false,
-  "isExample": true
- },
- {
-  "id": 6,
-  "title": "مناظرة الشرطة Chorta (مثال)",
-  "summary": "تسجيل في الأنترنت وبعدها اختبارات الانتقاء.",
-  "requiredDocs": [
-   "نسخة من بطاقة التعريف",
-   "الشهادة",
-   "صور شمسية"
-  ],
-  "source": "وزارة الداخلية",
-  "sourceUrl": null,
-  "publishedAt": "2026-11-10",
-  "verifiedAt": "2026-11-10",
-  "deadline": "2026-12-28",
-  "category": "securite",
-  "categoryName": {
-   "ar": "مناظرات الأمن",
-   "fr": "Concours de la sécurité",
-   "en": "Security forces exams"
+  {
+    "id": 6,
+    "title": {
+      "ar": "مناظرات الحرس الوطني",
+      "fr": "Concours de la Garde nationale"
+    },
+    "summary": {
+      "ar": "مناظرة بالاختبارات: ملازم ولا وكيل بالباكالوريا (أقصى عمر 22 سنة للملازم و24 للوكيل)، وملازم أول بالأستاذية ولا الإجازة (أقصى عمر 30 سنة). الملف يتحط كان في مركز الأمن ولا الحرس الوطني متاع بلاصتك.",
+      "fr": "Concours sur épreuves : lieutenant ou adjudant avec le bac (âge max. 22 ans pour lieutenant, 24 ans pour adjudant), sous-lieutenant avec une maîtrise ou une licence (âge max. 30 ans). Dépôt uniquement au poste de police ou de garde nationale de ton lieu de résidence."
+    },
+    "requiredDocs": [
+      {
+        "ar": "الباكالوريا ولا الإجازة حسب الرتبة",
+        "fr": "Bac ou licence selon le grade"
+      },
+      {
+        "ar": "الملف في مركز الأمن ولا الحرس",
+        "fr": "Dossier au poste de police ou de garde nationale"
+      }
+    ],
+    "source": {
+      "ar": "وزارة الداخلية - الحرس الوطني",
+      "fr": "Ministère de l'Intérieur — Garde nationale"
+    },
+    "sourceUrl": "https://www.interieur.gov.tn",
+    "publishedAt": null,
+    "deadline": null,
+    "category": "securite",
+    "categoryName": {
+      "ar": "الأمن والديوانة",
+      "fr": "Sécurité & douane"
+    },
+    "levels": [
+      "BAC",
+      "LICENCE"
+    ],
+    "urgent": false,
+    "isExample": false
   },
-  "levels": [
-   "BAC",
-   "LICENCE"
-  ],
-  "urgent": false,
-  "isExample": true
- },
- {
-  "id": 7,
-  "title": "مناظرة الديوانة (مثال)",
-  "summary": "مناظرة تسكّرت، حطيناها باش تشوف كيفاش تظهر حالة «تسكّرت».",
-  "requiredDocs": [
-   "نسخة من بطاقة التعريف",
-   "الشهادة"
-  ],
-  "source": "الإدارة العامة للديوانة",
-  "sourceUrl": null,
-  "publishedAt": "2026-11-10",
-  "verifiedAt": "2026-11-10",
-  "deadline": "2026-10-30",
-  "category": "securite",
-  "categoryName": {
-   "ar": "مناظرات الأمن",
-   "fr": "Concours de la sécurité",
-   "en": "Security forces exams"
+  {
+    "id": 7,
+    "title": {
+      "ar": "مناظرات الديوانة التونسية",
+      "fr": "Concours de la Douane tunisienne"
+    },
+    "summary": {
+      "ar": "مناظرات خارجية لانتداب ملازمين أولين، رقباء وعرفاء ديوانة. الاختبارات: كتابي (ثقافة عامة ولا اختصاص)، شفاهي ورياضي. الإعلانات تتنشر في بوابة المناظرات متاع الديوانة.",
+      "fr": "Concours externes de sous-lieutenants, sergents et caporaux des douanes. Épreuves : écrit (culture générale ou spécialité), oral et sportif. Les avis sont publiés sur le portail des concours de la Douane."
+    },
+    "requiredDocs": [
+      {
+        "ar": "مطلب باسم وزير المالية",
+        "fr": "Demande au nom du ministre des Finances"
+      },
+      {
+        "ar": "نسخة من بطاقة التعريف",
+        "fr": "Copie de la CIN"
+      },
+      {
+        "ar": "نسخة من الشهادة (ومعادلة إذا من الخارج)",
+        "fr": "Copie du diplôme (+ équivalence si étranger)"
+      },
+      {
+        "ar": "مضمون ولادة ما فاتوش 3 أشهر",
+        "fr": "Extrait de naissance de moins de 3 mois"
+      },
+      {
+        "ar": "بطاقة إرشادات على الخط",
+        "fr": "Fiche de renseignements en ligne"
+      },
+      {
+        "ar": "4 ظروف خالصة معلوم البريد",
+        "fr": "4 enveloppes affranchies"
+      }
+    ],
+    "source": {
+      "ar": "الإدارة العامة للديوانة",
+      "fr": "Direction générale des Douanes"
+    },
+    "sourceUrl": "https://concours.douane.gov.tn",
+    "publishedAt": null,
+    "deadline": null,
+    "category": "securite",
+    "categoryName": {
+      "ar": "الأمن والديوانة",
+      "fr": "Sécurité & douane"
+    },
+    "levels": [
+      "BAC",
+      "LICENCE"
+    ],
+    "urgent": false,
+    "isExample": false
   },
-  "levels": [
-   "BAC",
-   "LICENCE"
-  ],
-  "urgent": false,
-  "isExample": true
- }
+  {
+    "id": 8,
+    "title": {
+      "ar": "الأكاديمية العسكرية، الأكاديمية البحرية ومدرسة الطيران ببرج العامري",
+      "fr": "Académie militaire, Académie navale et École de l'aviation de Borj El Amri"
+    },
+    "summary": {
+      "ar": "مناظرة للناجحين في الدورة الرئيسية متاع الباك باش تولّي تلميذ ضابط. الشروط: تونسي، أعزب، عمرك بين 18 و23 سنة (في 31 ديسمبر)، معدل الباك 10/20 على الأقل و12/20 في التربية البدنية، والطول 1,67 م للذكور و1,60 م للإناث. دورة 2026 كانت من 23 جوان حتى 19 جويلية 2026 على موقع الوزارة: الدورة الجاية بعد نتائج باك 2027.",
+      "fr": "Concours réservé aux admis de la session principale du bac pour devenir élève officier. Conditions : nationalité tunisienne, célibataire, 18 à 23 ans (au 31 décembre), bac avec au moins 10/20 et 12/20 en éducation physique, taille minimale 1,67 m (H) / 1,60 m (F). La session 2026 s'est tenue du 23 juin au 19 juillet 2026 sur le site du ministère : prochaine session après les résultats du bac 2027."
+    },
+    "requiredDocs": [
+      {
+        "ar": "التسجيل على الخط في موقع وزارة الدفاع",
+        "fr": "Inscription en ligne sur le site du ministère de la Défense"
+      },
+      {
+        "ar": "نجاح في الدورة الرئيسية متاع الباك",
+        "fr": "Admission à la session principale du bac"
+      }
+    ],
+    "source": {
+      "ar": "وزارة الدفاع الوطني",
+      "fr": "Ministère de la Défense nationale"
+    },
+    "sourceUrl": "https://www.defense.tn",
+    "publishedAt": "2026-06-23",
+    "deadline": null,
+    "category": "defense",
+    "categoryName": {
+      "ar": "الأكاديميات العسكرية",
+      "fr": "Académies militaires"
+    },
+    "levels": [
+      "BAC"
+    ],
+    "urgent": false,
+    "isExample": false
+  },
+  {
+    "id": 9,
+    "title": {
+      "ar": "الصحة العسكرية: تلاميذ ضباط صف (اختصاصات شبه طبية)",
+      "fr": "Santé militaire : élèves sous-officiers (spécialités paramédicales)"
+    },
+    "summary": {
+      "ar": "مناظرة ثانية للناجحين في الدورة الرئيسية متاع الباك، للتكوين في الاختصاصات شبه الطبية في مدرسة الصحة العسكرية. الترشحات كانت على موقع وزارة الدفاع من 23 جوان حتى 19 جويلية 2026: الدورة الجاية بعد نتائج باك 2027.",
+      "fr": "Second concours pour les admis de la session principale du bac : formation aux spécialités paramédicales à l'École de santé militaire. Candidatures sur le site du ministère de la Défense du 23 juin au 19 juillet 2026 : prochaine session après les résultats du bac 2027."
+    },
+    "requiredDocs": [
+      {
+        "ar": "التسجيل على الخط في موقع وزارة الدفاع",
+        "fr": "Inscription en ligne sur le site du ministère de la Défense"
+      },
+      {
+        "ar": "نسخة من الاستدعاء للاختبارات",
+        "fr": "Copie de la convocation aux épreuves"
+      }
+    ],
+    "source": {
+      "ar": "وزارة الدفاع الوطني - الإدارة العامة للصحة العسكرية",
+      "fr": "Ministère de la Défense — Direction générale de la santé militaire"
+    },
+    "sourceUrl": "https://www.defense.tn",
+    "publishedAt": "2026-06-23",
+    "deadline": null,
+    "category": "defense",
+    "categoryName": {
+      "ar": "الأكاديميات العسكرية",
+      "fr": "Académies militaires"
+    },
+    "levels": [
+      "BAC"
+    ],
+    "urgent": false,
+    "isExample": false
+  }
 ]

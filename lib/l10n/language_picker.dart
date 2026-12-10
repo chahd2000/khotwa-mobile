@@ -6,7 +6,7 @@ import '../core/widgets/common.dart';
 import 'locale_controller.dart';
 import 'strings.dart';
 
-const _flags = {AppLanguage.ar: '🇹🇳', AppLanguage.fr: '🇫🇷', AppLanguage.en: '🇬🇧'};
+const _flags = {AppLanguage.ar: '🇹🇳', AppLanguage.fr: '🇫🇷'};
 
 /// Écran du tout premier lancement : choisir sa langue.
 class LanguageScreen extends StatelessWidget {
@@ -26,8 +26,8 @@ class LanguageScreen extends StatelessWidget {
                 children: [
                   Image.asset('assets/images/logo_full.png', height: 150),
                   const SizedBox(height: 28),
-                  // Titre écrit dans les 3 langues : on ne sait pas encore laquelle lire.
-                  Text('اختار اللغة · Choisis ta langue · Choose your language',
+                  // Titre écrit dans les 2 langues : on ne sait pas encore laquelle lire.
+                  Text('اختار اللغة · Choisis ta langue',
                       textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 20),
                   for (final l in AppLanguage.values)

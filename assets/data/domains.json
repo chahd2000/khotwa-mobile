@@ -1,182 +1,257 @@
 [
- {
-  "id": "bac-inf",
-  "code": "inf",
-  "target": "BAC",
-  "name": {
-   "ar": "الإعلامية والرقمنة",
-   "fr": "Informatique et numérique",
-   "en": "Computing and digital"
+  {
+    "id": "bac-inf",
+    "code": "inf",
+    "target": "BAC",
+    "name": {
+      "ar": "الإعلامية والرقمنة",
+      "fr": "Informatique et numérique"
+    },
+    "description": {
+      "ar": "تقرا البرمجة، قواعد البيانات، الشبكات والذكاء الاصطناعي. إجازة 3 سنوات، وبعدها تنجم تكمل ماستر ولا تدخل لمدرسة مهندسين.",
+      "fr": "Programmation, bases de données, réseaux et intelligence artificielle. Licence en 3 ans, puis master ou école d'ingénieurs."
+    },
+    "careers": {
+      "ar": "مطوّر، محلل بيانات، مهندس شبكات، خبير أمن سيبراني",
+      "fr": "Développeur, analyste de données, ingénieur réseaux, expert en cybersécurité"
+    }
   },
-  "description": "تقرا البرمجة، قواعد البيانات، الشبكات والذكاء الاصطناعي. إجازة 3 سنوات، وبعدها تنجم تكمل ماستر ولا تدخل لمدرسة مهندسين.",
-  "careers": "مطوّر، محلل بيانات، مهندس شبكات، خبير أمن سيبراني"
- },
- {
-  "id": "bac-ing",
-  "code": "ing",
-  "target": "BAC",
-  "name": {
-   "ar": "الهندسة (مدنية، ميكانيكية، كهربائية)",
-   "fr": "Ingénierie (civile, mécanique, électrique)",
-   "en": "Engineering (civil, mechanical, electrical)"
+  {
+    "id": "bac-ing",
+    "code": "ing",
+    "target": "BAC",
+    "name": {
+      "ar": "الهندسة (مدنية، ميكانيكية، كهربائية)",
+      "fr": "Ingénierie (civile, mécanique, électrique)"
+    },
+    "description": {
+      "ar": "فما طريقان: سنتين تحضيريتين (MP / PC / PT) وبعدها مناظرة وطنية لمدارس المهندسين، ولا إجازة تطبيقية في الـISET باش تخدم تقني سامي.",
+      "fr": "Deux voies : deux ans de prépa (MP / PC / PT) puis le concours national des écoles d'ingénieurs, ou une licence appliquée en ISET pour devenir technicien supérieur."
+    },
+    "careers": {
+      "ar": "مهندس دراسات، صيانة، إنتاج، كهرباء، بناء",
+      "fr": "Ingénieur d'études, maintenance, production, électricité, BTP"
+    }
   },
-  "description": "فما طريقان: سنتين تحضيريتين (MP / PC / PT) وبعدها مناظرة وطنية لمدارس المهندسين، ولا إجازة تطبيقية في الـISET باش تخدم تقني سامي.",
-  "careers": "مهندس دراسات، صيانة، إنتاج، كهرباء، بناء"
- },
- {
-  "id": "bac-san",
-  "code": "san",
-  "target": "BAC",
-  "name": {
-   "ar": "الطب والصحة",
-   "fr": "Médecine et santé",
-   "en": "Medicine and health"
+  {
+    "id": "bac-san",
+    "code": "san",
+    "target": "BAC",
+    "name": {
+      "ar": "الطب والصحة",
+      "fr": "Médecine et santé"
+    },
+    "description": {
+      "ar": "دراسة طويلة (7 سنوات للطب العام) والتنافس فيها كبير على السكور، وهي من أعلى السكورات في الدليل.",
+      "fr": "Études longues (7 ans pour la médecine générale) et forte concurrence : ce sont parmi les scores les plus élevés du guide."
+    },
+    "careers": {
+      "ar": "طبيب، جرّاح، باحث في الصحة",
+      "fr": "Médecin, chirurgien, chercheur en santé"
+    }
   },
-  "description": "دراسة طويلة (7 سنوات للطب العام) والتنافس فيها كبير على السكور، وهي من أعلى السكورات في الدليل.",
-  "careers": "طبيب، جرّاح، باحث في الصحة"
- },
- {
-  "id": "bac-sci",
-  "code": "sci",
-  "target": "BAC",
-  "name": {
-   "ar": "العلوم الأساسية",
-   "fr": "Sciences fondamentales",
-   "en": "Fundamental sciences"
+  {
+    "id": "bac-sci",
+    "code": "sci",
+    "target": "BAC",
+    "name": {
+      "ar": "العلوم الأساسية",
+      "fr": "Sciences fondamentales"
+    },
+    "description": {
+      "ar": "رياضيات، فيزياء، كيمياء وعلوم الحياة. إجازة 3 سنوات تفتحلك الماستر والبحث والتدريس.",
+      "fr": "Maths, physique, chimie et sciences de la vie. Une licence en 3 ans qui ouvre au master, à la recherche et à l'enseignement."
+    },
+    "careers": {
+      "ar": "باحث، أستاذ، محلل، مهندس عن طريق المناظرة",
+      "fr": "Chercheur, enseignant, analyste, ingénieur via concours"
+    }
   },
-  "description": "رياضيات، فيزياء، كيمياء وعلوم الحياة. إجازة 3 سنوات تفتحلك الماستر والبحث والتدريس.",
-  "careers": "باحث، أستاذ، محلل، مهندس عن طريق المناظرة"
- },
- {
-  "id": "bac-ges",
-  "code": "ges",
-  "target": "BAC",
-  "name": {
-   "ar": "التصرف والاقتصاد",
-   "fr": "Gestion et économie",
-   "en": "Business and economics"
+  {
+    "id": "bac-ges",
+    "code": "ges",
+    "target": "BAC",
+    "name": {
+      "ar": "التصرف والاقتصاد",
+      "fr": "Gestion et économie"
+    },
+    "description": {
+      "ar": "محاسبة، مالية، تسويق وإدارة أعمال، وأغلب الشعب فيها اختصاصات تتختار بعد الجذع المشترك.",
+      "fr": "Comptabilité, finance, marketing et management ; la plupart des spécialités se choisissent après le tronc commun."
+    },
+    "careers": {
+      "ar": "محاسب، مراقب تصرف، مسؤول مالي، موارد بشرية",
+      "fr": "Comptable, contrôleur de gestion, responsable financier, ressources humaines"
+    }
   },
-  "description": "محاسبة، مالية، تسويق وإدارة أعمال، وأغلب الشعب فيها اختصاصات تتختار بعد الجذع المشترك.",
-  "careers": "محاسب، مراقب تصرف، مسؤول مالي، موارد بشرية"
- },
- {
-  "id": "bac-dro",
-  "code": "dro",
-  "target": "BAC",
-  "name": {
-   "ar": "الحقوق والعلوم السياسية",
-   "fr": "Droit et sciences politiques",
-   "en": "Law and political science"
+  {
+    "id": "bac-dro",
+    "code": "dro",
+    "target": "BAC",
+    "name": {
+      "ar": "الحقوق والعلوم السياسية",
+      "fr": "Droit et sciences politiques"
+    },
+    "description": {
+      "ar": "قانون عام وقانون خاص، مع إمكانية التخصص بعد الإجازة (جباية، أعمال، عقارات…).",
+      "fr": "Droit public et droit privé, avec spécialisation possible après la licence (fiscalité, affaires, immobilier…)."
+    },
+    "careers": {
+      "ar": "محامي، مستشار قانوني، إداري، قاضي (بمناظرة)",
+      "fr": "Avocat, conseiller juridique, administrateur, magistrat (sur concours)"
+    }
   },
-  "description": "قانون عام وقانون خاص، مع إمكانية التخصص بعد الإجازة (جباية، أعمال، عقارات…).",
-  "careers": "محامي، مستشار قانوني، إداري، قاضي (بمناظرة)"
- },
- {
-  "id": "bac-let",
-  "code": "let",
-  "target": "BAC",
-  "name": {
-   "ar": "الآداب واللغات والاتصال",
-   "fr": "Lettres, langues et communication",
-   "en": "Humanities, languages and communication"
+  {
+    "id": "bac-let",
+    "code": "let",
+    "target": "BAC",
+    "name": {
+      "ar": "الآداب واللغات والاتصال",
+      "fr": "Lettres, langues et communication"
+    },
+    "description": {
+      "ar": "عربية، إنجليزية، فرنسية، ترجمة وتدريس، وأحيانا اتصال وصحافة.",
+      "fr": "Arabe, anglais, français, traduction et enseignement, parfois communication et journalisme."
+    },
+    "careers": {
+      "ar": "أستاذ، مترجم، صحفي، مسؤول اتصال",
+      "fr": "Enseignant, traducteur, journaliste, chargé de communication"
+    }
   },
-  "description": "عربية، إنجليزية، فرنسية، ترجمة وتدريس، وأحيانا اتصال وصحافة.",
-  "careers": "أستاذ، مترجم، صحفي، مسؤول اتصال"
- },
- {
-  "id": "bac-art",
-  "code": "art",
-  "target": "BAC",
-  "name": {
-   "ar": "العمارة والفنون والتصميم",
-   "fr": "Architecture, arts et design",
-   "en": "Architecture, arts and design"
+  {
+    "id": "bac-art",
+    "code": "art",
+    "target": "BAC",
+    "name": {
+      "ar": "العمارة والفنون والتصميم",
+      "fr": "Architecture, arts et design"
+    },
+    "description": {
+      "ar": "بعض الاختصاصات تطلب اختبار موهبة. ما عندناش معطيات للمجال هذا في الدليل اللي عندنا توّا.",
+      "fr": "Certaines filières demandent un test d'aptitude. Le guide dont nous disposons ne contient pas encore de données pour ce domaine."
+    },
+    "careers": {
+      "ar": "مصمم، مهندس معماري، فنان",
+      "fr": "Designer, architecte, artiste"
+    }
   },
-  "description": "بعض الاختصاصات تطلب اختبار موهبة. ما عندناش معطيات للمجال هذا في الدليل اللي عندنا توّا.",
-  "careers": "مصمم، مهندس معماري، فنان"
- },
- {
-  "id": "bac-ens",
-  "code": "ens",
-  "target": "BAC",
-  "name": {
-   "ar": "التربية والعلوم الاجتماعية",
-   "fr": "Éducation et sciences sociales",
-   "en": "Education and social sciences"
+  {
+    "id": "bac-ens",
+    "code": "ens",
+    "target": "BAC",
+    "name": {
+      "ar": "التربية والعلوم الاجتماعية",
+      "fr": "Éducation et sciences sociales"
+    },
+    "description": {
+      "ar": "علم النفس، علم الاجتماع والتربية، ودراسة المجتمع والسلوك الإنساني.",
+      "fr": "Psychologie, sociologie et sciences de l'éducation : l'étude de la société et du comportement humain."
+    },
+    "careers": {
+      "ar": "أخصائي نفساني، باحث اجتماعي، أستاذ",
+      "fr": "Psychologue, chercheur en sciences sociales, enseignant"
+    }
   },
-  "description": "علم النفس، علم الاجتماع والتربية، ودراسة المجتمع والسلوك الإنساني.",
-  "careers": "أخصائي نفساني، باحث اجتماعي، أستاذ"
- },
- {
-  "id": "prepa-inf",
-  "code": "inf",
-  "target": "PREPA",
-  "name": {
-   "ar": "هندسة الإعلامية والبيانات",
-   "fr": "Génie informatique et données",
-   "en": "Computer and data engineering"
+  {
+    "id": "prepa-inf",
+    "code": "inf",
+    "target": "PREPA",
+    "name": {
+      "ar": "هندسة الإعلامية والبيانات",
+      "fr": "Génie informatique et données"
+    },
+    "description": {
+      "ar": "مدارس: ENSI، SUP'COM وENIT (إعلامية). الخدمة في البرمجة، البيانات والذكاء الاصطناعي.",
+      "fr": "Écoles : ENSI, SUP'COM et ENIT (informatique). Métiers du logiciel, des données et de l'IA."
+    },
+    "careers": {
+      "ar": "مهندس برمجيات، عالم بيانات، مهندس ذكاء اصطناعي",
+      "fr": "Ingénieur logiciel, data scientist, ingénieur en IA"
+    }
   },
-  "description": "مدارس: ENSI، SUP'COM وENIT (إعلامية). الخدمة في البرمجة، البيانات والذكاء الاصطناعي.",
-  "careers": "مهندس برمجيات، عالم بيانات، مهندس ذكاء اصطناعي"
- },
- {
-  "id": "prepa-civ",
-  "code": "civ",
-  "target": "PREPA",
-  "name": {
-   "ar": "الهندسة المدنية",
-   "fr": "Génie civil",
-   "en": "Civil engineering"
+  {
+    "id": "prepa-civ",
+    "code": "civ",
+    "target": "PREPA",
+    "name": {
+      "ar": "الهندسة المدنية",
+      "fr": "Génie civil"
+    },
+    "description": {
+      "ar": "ENIT (مدنية وهيدروليكية وبيئة): بناء، طرقات، جسور وماء.",
+      "fr": "ENIT (génie civil, hydraulique et environnement) : bâtiments, routes, ponts et eau."
+    },
+    "careers": {
+      "ar": "مهندس بناء، دراسات هياكل، تسيير مشاريع",
+      "fr": "Ingénieur BTP, calcul de structures, gestion de projets"
+    }
   },
-  "description": "ENIT (مدنية وهيدروليكية وبيئة): بناء، طرقات، جسور وماء.",
-  "careers": "مهندس بناء، دراسات هياكل، تسيير مشاريع"
- },
- {
-  "id": "prepa-ele",
-  "code": "ele",
-  "target": "PREPA",
-  "name": {
-   "ar": "الهندسة الكهربائية والاتصالات",
-   "fr": "Génie électrique et télécoms",
-   "en": "Electrical and telecom engineering"
+  {
+    "id": "prepa-ele",
+    "code": "ele",
+    "target": "PREPA",
+    "name": {
+      "ar": "الهندسة الكهربائية والاتصالات",
+      "fr": "Génie électrique et télécoms"
+    },
+    "description": {
+      "ar": "ENIT (كهربائية واتصالات)، SUP'COM وEPT: الطاقة، الإلكترونيك والشبكات.",
+      "fr": "ENIT (génie électrique, télécoms), SUP'COM et EPT : énergie, électronique et réseaux."
+    },
+    "careers": {
+      "ar": "مهندس اتصالات، كهرباء، طاقة متجددة",
+      "fr": "Ingénieur télécoms, électricité, énergies renouvelables"
+    }
   },
-  "description": "ENIT (كهربائية واتصالات)، SUP'COM وEPT: الطاقة، الإلكترونيك والشبكات.",
-  "careers": "مهندس اتصالات، كهرباء، طاقة متجددة"
- },
- {
-  "id": "prepa-mec",
-  "code": "mec",
-  "target": "PREPA",
-  "name": {
-   "ar": "الهندسة الميكانيكية",
-   "fr": "Génie mécanique",
-   "en": "Mechanical engineering"
+  {
+    "id": "prepa-mec",
+    "code": "mec",
+    "target": "PREPA",
+    "name": {
+      "ar": "الهندسة الميكانيكية",
+      "fr": "Génie mécanique"
+    },
+    "description": {
+      "ar": "ENIT (ميكانيك): تصميم، صناعة وصيانة المنظومات الميكانيكية.",
+      "fr": "ENIT (génie mécanique) : conception, fabrication et maintenance des systèmes mécaniques."
+    },
+    "careers": {
+      "ar": "مهندس ميكانيك، إنتاج، صيانة صناعية",
+      "fr": "Ingénieur mécanique, production, maintenance industrielle"
+    }
   },
-  "description": "ENIT (ميكانيك): تصميم، صناعة وصيانة المنظومات الميكانيكية.",
-  "careers": "مهندس ميكانيك، إنتاج، صيانة صناعية"
- },
- {
-  "id": "prepa-ind",
-  "code": "ind",
-  "target": "PREPA",
-  "name": {
-   "ar": "الهندسة الصناعية",
-   "fr": "Génie industriel",
-   "en": "Industrial engineering"
+  {
+    "id": "prepa-ind",
+    "code": "ind",
+    "target": "PREPA",
+    "name": {
+      "ar": "الهندسة الصناعية",
+      "fr": "Génie industriel"
+    },
+    "description": {
+      "ar": "ENIT (صناعية، النمذجة، تقنيات متقدمة) وEPT: تنظيم الإنتاج والجودة والنمذجة.",
+      "fr": "ENIT (génie industriel, modélisation, techniques avancées) et EPT : organisation de la production, qualité et modélisation."
+    },
+    "careers": {
+      "ar": "مهندس صناعي، لوجستيك، جودة",
+      "fr": "Ingénieur industriel, logistique, qualité"
+    }
   },
-  "description": "ENIT (صناعية، النمذجة، تقنيات متقدمة) وEPT: تنظيم الإنتاج والجودة والنمذجة.",
-  "careers": "مهندس صناعي، لوجستيك، جودة"
- },
- {
-  "id": "prepa-bio",
-  "code": "bio",
-  "target": "PREPA",
-  "name": {
-   "ar": "الهندسة الكيميائية والبيولوجية",
-   "fr": "Génie chimique et biologique",
-   "en": "Chemical and biological engineering"
-  },
-  "description": "ما عندناش معطيات للاختصاص هذا في دليل مدارس المهندسين المتوفر (EPT، SUP'COM، ENSI، ENIT).",
-  "careers": "مهندس كيمياء، بيوتكنولوجيا"
- }
+  {
+    "id": "prepa-bio",
+    "code": "bio",
+    "target": "PREPA",
+    "name": {
+      "ar": "الهندسة الكيميائية والبيولوجية",
+      "fr": "Génie chimique et biologique"
+    },
+    "description": {
+      "ar": "ما عندناش معطيات للاختصاص هذا في دليل مدارس المهندسين المتوفر (EPT، SUP'COM، ENSI، ENIT).",
+      "fr": "Le guide des écoles d'ingénieurs disponible (EPT, SUP'COM, ENSI, ENIT) ne contient pas de données pour cette spécialité."
+    },
+    "careers": {
+      "ar": "مهندس كيمياء، بيوتكنولوجيا",
+      "fr": "Ingénieur chimiste, biotechnologies"
+    }
+  }
 ]

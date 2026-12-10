@@ -1,191 +1,438 @@
 {
- "categories": [
-  {
-   "id": 1,
-   "name": {
-    "ar": "Bons Plans",
-    "fr": "Bons plans",
-    "en": "Good deals"
-   }
-  },
-  {
-   "id": 2,
-   "name": {
-    "ar": "Budget",
-    "fr": "Budget",
-    "en": "Budget"
-   }
-  },
-  {
-   "id": 3,
-   "name": {
-    "ar": "Survie",
-    "fr": "Survie",
-    "en": "Survival"
-   }
-  },
-  {
-   "id": 4,
-   "name": {
-    "ar": "الإجازة",
-    "fr": "Licence",
-    "en": "Bachelor"
-   }
-  },
-  {
-   "id": 5,
-   "name": {
-    "ar": "الباك",
-    "fr": "Bac",
-    "en": "Baccalaureate"
-   }
-  },
-  {
-   "id": 6,
-   "name": {
-    "ar": "التحضيرية",
-    "fr": "Prépa",
-    "en": "Prep school"
-   }
-  },
-  {
-   "id": 7,
-   "name": {
-    "ar": "الراحة",
-    "fr": "Bien-être",
-    "en": "Well-being"
-   }
-  }
- ],
- "articles": [
-  {
-   "id": 1,
-   "title": "كيفاش ما تصرفش مصروف شهر كامل في جمعة وحدة؟",
-   "emoji": "💸",
-   "categoryId": 2,
-   "intro": "نهار الاثنين تحس روحك مليونير، ونهار الجمعة تولّي تحسب في الدنانير باش تشري قهوة؟ Welcome to student life! 😂\n\nأول ما يوصلك المصروف، تبدأ الأحلام: قهوة مع أصحابك، شوية shopping، commande، sortie في الويكاند... وتقول في بالك: \"مازال الشهر طويل، عندي برشا فلوس!\"\n\nأما المفاجأة؟ بعد 5 أيام، تفتح portefeuille تلقى فيه 3 دنانير وbon courage حتى لآخر الشهر. 💀",
-   "readingMinutes": 1,
-   "sections": [
+  "categories": [
     {
-     "order": 1,
-     "heading": "1. قبل ما تصرف، اعرف قداش عندك",
-     "body": "أول خطوة هي تعرف الميزانية الحقيقية متاعك. قداش لازمك transport؟ قداش للماكلة؟ خاطر الـ300 دينار موش الكل فلوس تنجم تصرفهم على كيفك!"
+      "id": 1,
+      "name": {
+        "ar": "Bons Plans",
+        "fr": "Bons plans"
+      }
     },
     {
-     "order": 2,
-     "heading": "2. قاعدة الـ50/30/20... بنسخة étudiant",
-     "body": "تنجم تقسّم مصروفك: 50% للحاجات الأساسية، 30% للمصاريف الشخصية، و20% للطوارئ."
+      "id": 2,
+      "name": {
+        "ar": "Budget",
+        "fr": "Budget"
+      }
     },
     {
-     "order": 3,
-     "heading": "3. احذر من مصاريف \"كان دينار ولا زوز\"",
-     "body": "أخطر حاجة في الميزانية هي المصاريف الصغيرة! قهوة بـ3 دنانير، snack بـ4 دنانير... كي تجمعهم تلقى روحك صرفت برشا."
+      "id": 3,
+      "name": {
+        "ar": "Survie",
+        "fr": "Survie"
+      }
+    },
+    {
+      "id": 4,
+      "name": {
+        "ar": "الإجازة",
+        "fr": "Licence"
+      }
+    },
+    {
+      "id": 5,
+      "name": {
+        "ar": "الباك",
+        "fr": "Bac"
+      }
+    },
+    {
+      "id": 6,
+      "name": {
+        "ar": "التحضيرية",
+        "fr": "Prépa"
+      }
+    },
+    {
+      "id": 7,
+      "name": {
+        "ar": "الراحة",
+        "fr": "Bien-être"
+      }
     }
-   ]
-  },
-  {
-   "id": 2,
-   "title": "كيفاش عديت جمعة كاملة بـ10 دنانير؟",
-   "emoji": "😭",
-   "categoryId": 3,
-   "intro": "10 دنانير، 7 أيام، وطالب جامعي... هل هي مهمة مستحيلة ولا نجموا ننجحو فيها؟\n\nتخيّل تفيق نهار الاثنين، تفتح portefeuille وتلقى كان ورقة 10 دنانير. الشهر مازال ما كملش، والمصروف الجاي بعيد. Panic mode activated. 💀",
-   "readingMinutes": 1,
-   "sections": [
+  ],
+  "articles": [
     {
-     "order": 1,
-     "heading": "الاثنين: أول خطوة، نعمل Plan",
-     "body": "قبل ما نشري أي حاجة، لازم نعرف شنوّة موجود عندي في الدار. خبز؟ موجود. مقرونة؟ موجودة. أول قاعدة: ما تشريش حاجة عندك منها أصلاً."
+      "id": 1,
+      "emoji": "💸",
+      "categoryId": 2,
+      "readingMinutes": 3,
+      "title": {
+        "ar": "كيفاش ما تصرفش مصروف شهر كامل في جمعة وحدة؟",
+        "fr": "Comment ne pas dépenser l'argent du mois en une semaine ?"
+      },
+      "intro": {
+        "ar": "نهار الاثنين تحس روحك مليونير، ونهار الجمعة تولّي تحسب في الدنانير باش تشري قهوة؟ Welcome to student life! 😂\n\nأول ما يوصلك المصروف، تبدأ الأحلام: قهوة مع أصحابك، شوية shopping، commande، sortie في الويكاند... وتقول في بالك: \"مازال الشهر طويل، عندي برشا فلوس!\"\n\nأما المفاجأة؟ بعد 5 أيام، تفتح portefeuille تلقى فيه 3 دنانير وbon courage حتى لآخر الشهر. 💀",
+        "fr": "Le lundi tu te sens millionnaire, et le vendredi tu comptes tes dinars pour un café ? Bienvenue dans la vie étudiante ! 😂\n\nDès que l'argent du mois arrive, on se fait plaisir : café avec les amis, un peu de shopping, une commande, une sortie le week-end… en se disant : « le mois est encore long, j'ai plein d'argent ! »\n\nLa surprise ? Cinq jours plus tard, il reste 3 dinars dans le portefeuille… et bon courage jusqu'à la fin du mois. 💀"
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "1. قبل ما تصرف، اعرف قداش عندك",
+            "fr": "1. Avant de dépenser, sache combien tu as"
+          },
+          "body": {
+            "ar": "أول خطوة هي تعرف الميزانية الحقيقية متاعك. قداش لازمك transport؟ قداش للماكلة؟ خاطر الـ300 دينار موش الكل فلوس تنجم تصرفهم على كيفك!",
+            "fr": "Première étape : connaître ton vrai budget. Combien pour le transport ? Pour la nourriture ? Tes 300 dinars ne sont pas tous de l'argent libre !"
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "2. قاعدة الـ50/30/20... بنسخة étudiant",
+            "fr": "2. La règle 50/30/20… version étudiant"
+          },
+          "body": {
+            "ar": "تنجم تقسّم مصروفك: 50% للحاجات الأساسية، 30% للمصاريف الشخصية، و20% للطوارئ والتوفير.",
+            "fr": "Répartis ton budget : 50 % pour l'essentiel, 30 % pour tes envies, 20 % pour les imprévus et l'épargne."
+          }
+        },
+        {
+          "order": 3,
+          "heading": {
+            "ar": "3. احذر من مصاريف \"كان دينار ولا زوز\"",
+            "fr": "3. Attention aux dépenses « juste un ou deux dinars »"
+          },
+          "body": {
+            "ar": "أخطر حاجة في الميزانية هي المصاريف الصغيرة! قهوة بـ3 دنانير، snack بـ4 دنانير... كي تجمعهم تلقى روحك صرفت برشا.",
+            "fr": "Le plus dangereux, ce sont les petites dépenses ! Un café à 3 dinars, un snack à 4 dinars… additionnés, ça fait beaucoup."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "ar": "Elizabeth Warren و Amelia Warren Tyagi، كتاب «All Your Worth» (2005): أصل قاعدة 50/30/20",
+            "fr": "Elizabeth Warren et Amelia Warren Tyagi, « All Your Worth » (2005) : origine de la règle 50/30/20"
+          },
+          "url": null
+        }
+      ]
     },
     {
-     "order": 2,
-     "heading": "الثلاثاء: Goodbye livraison!",
-     "body": "أكبر عدو للميزانية هو الأكل الجاهز. بدل ما تشري sandwich كل نهار، حضّر حاجة بسيطة من الدار."
+      "id": 2,
+      "emoji": "🥖",
+      "categoryId": 3,
+      "readingMinutes": 3,
+      "title": {
+        "ar": "كيفاش عديت جمعة كاملة بـ10 دنانير؟",
+        "fr": "Comment j'ai tenu une semaine avec 10 dinars"
+      },
+      "intro": {
+        "ar": "10 دنانير، 7 أيام، وطالب جامعي... هل هي مهمة مستحيلة ولا نجموا ننجحو فيها؟\n\nتخيّل تفيق نهار الاثنين، تفتح portefeuille وتلقى كان ورقة 10 دنانير. الشهر مازال ما كملش، والمصروف الجاي بعيد. Panic mode activated. 💀",
+        "fr": "10 dinars, 7 jours, un étudiant… mission impossible ou défi réussi ?\n\nImagine : lundi matin, tu ouvres ton portefeuille et il ne reste qu'un billet de 10 dinars. Le mois n'est pas fini et le prochain virement est loin. Mode panique activé. 💀"
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "الاثنين: أول خطوة، نعمل Plan",
+            "fr": "Lundi : d'abord, un plan"
+          },
+          "body": {
+            "ar": "قبل ما نشري أي حاجة، لازم نعرف شنوّة موجود عندي في الدار. خبز؟ موجود. مقرونة؟ موجودة. أول قاعدة: ما تشريش حاجة عندك منها أصلاً.",
+            "fr": "Avant d'acheter quoi que ce soit, je regarde ce que j'ai déjà. Du pain ? Oui. Des pâtes ? Oui. Règle n° 1 : ne pas racheter ce qu'on a déjà."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "الثلاثاء: Goodbye livraison!",
+            "fr": "Mardi : adieu la livraison !"
+          },
+          "body": {
+            "ar": "أكبر عدو للميزانية هو الأكل الجاهز. بدل ما تشري sandwich كل نهار، حضّر حاجة بسيطة من الدار.",
+            "fr": "Le pire ennemi du budget, c'est la nourriture toute prête. Au lieu d'un sandwich par jour, prépare quelque chose de simple à la maison."
+          }
+        },
+        {
+          "order": 3,
+          "heading": {
+            "ar": "الأربعاء: اكتشفت قيمة الدينار!",
+            "fr": "Mercredi : j'ai découvert la valeur d'un dinar !"
+          },
+          "body": {
+            "ar": "كي تكون ميزانيتك محدودة، تولّي تفكّر مرتين قبل كل achat. هل نحتاج الحاجة هاذي؟ هل نجم نستنى؟",
+            "fr": "Avec un petit budget, on réfléchit à deux fois avant chaque achat. En ai-je vraiment besoin ? Est-ce que ça peut attendre ?"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "ar": "تجربة شخصية لطالب من فريق Khotwa (موش دراسة علمية)",
+            "fr": "Témoignage d'un étudiant de l'équipe Khotwa (pas une étude scientifique)"
+          },
+          "url": null
+        }
+      ]
     },
     {
-     "order": 3,
-     "heading": "الأربعاء: اكتشفت قيمة الدينار!",
-     "body": "كي تكون ميزانيتك محدودة، تولّي تفكّر مرتين قبل كل achat. هل نحتاج الحاجة هاذي؟ هل نجم نستنى؟"
+      "id": 3,
+      "emoji": "🎫",
+      "categoryId": 1,
+      "readingMinutes": 3,
+      "title": {
+        "ar": "Carte étudiant: juste un outil باش تسطّر بيها ولا عندها قيمة أكبر؟",
+        "fr": "Carte étudiant : simple bout de plastique ou vrai bon plan ?"
+      },
+      "intro": {
+        "ar": "تخرجها وقت inscription، تستعملها في الجامعة، وبعد تحطّها في portefeuille وتنسى وجودها... أما تعرف اللي Carte étudiant تنجم تكون أكثر من مجرد بطاقة؟ 👀",
+        "fr": "On la sort à l'inscription, on l'utilise à la fac, puis on l'oublie au fond du portefeuille… Et si ta carte étudiant valait plus que ça ? 👀"
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "1. Transport: اشتراك الطلبة",
+            "fr": "1. Transport : l'abonnement étudiant"
+          },
+          "body": {
+            "ar": "في تونس الكبرى، تنجم تشري اشتراك Transtu / TGM / Métro متاع الطلبة على الخط في ichtirak.poste.tn ولا في مكتب البريد. يلزمك وصل التسجيل الجامعي (ولا شهادة ترسيم فيها تصويرتك وطابع المؤسسة) وتصويرة. للاستفسار: 1828.",
+            "fr": "Dans le Grand Tunis, l'abonnement étudiant Transtu / TGM / Métro s'achète en ligne sur ichtirak.poste.tn ou au bureau de poste. Il faut le reçu d'inscription universitaire (ou un certificat d'inscription avec ta photo et le cachet de l'établissement) et une photo. Renseignements : 1828."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "2. Réductions؟ إي، اسأل قبل ما تخلّص!",
+            "fr": "2. Des réductions ? Demande avant de payer !"
+          },
+          "body": {
+            "ar": "ما فماش قائمة رسمية وحدة للتخفيضات. بعض المكتبات، قاعات الرياضة والسينما يعملو تعريفة طلبة: ديما اسأل وورّي البطاقة.",
+            "fr": "Il n'existe pas de liste officielle unique des réductions. Certaines librairies, salles de sport et cinémas ont un tarif étudiant : demande toujours en montrant ta carte."
+          }
+        },
+        {
+          "order": 3,
+          "heading": {
+            "ar": "3. ثقافة وترفيه بأسعار الطلبة",
+            "fr": "3. Culture et loisirs à prix étudiant"
+          },
+          "body": {
+            "ar": "فتّش على Tarifs étudiants ولا Journées portes ouvertes في الفضاءات الثقافية، وثبّت في الصفحات الرسمية متاعهم.",
+            "fr": "Cherche les tarifs étudiants et les journées portes ouvertes des lieux culturels, et vérifie sur leurs pages officielles."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "ar": "إدارتي: شراء اشتراك Transtu / TGM / Métro للطلبة عبر البريد",
+            "fr": "Idaraty : achat d'abonnement Transtu, TGM, Métro (étudiants) via La Poste"
+          },
+          "url": "https://idaraty.tn/fr/procedures/achat-dabonnement-transtu-tgm-metro-etudiants-la-poste"
+        },
+        {
+          "label": {
+            "ar": "البريد التونسي: اشتراكات النقل على الخط",
+            "fr": "La Poste Tunisienne : abonnements de transport en ligne"
+          },
+          "url": "https://www.ichtirak.poste.tn"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "emoji": "🍅",
+      "categoryId": 6,
+      "readingMinutes": 2,
+      "title": {
+        "ar": "طريقة Pomodoro",
+        "fr": "La méthode Pomodoro"
+      },
+      "intro": {
+        "ar": "25 دقيقة خدمة مركّزة و5 دقايق راحة. بعد 4 دورات، خذ راحة طويلة (15 لـ30 دقيقة).",
+        "fr": "25 minutes de travail concentré, puis 5 minutes de pause. Après 4 cycles, fais une longue pause (15 à 30 minutes)."
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "كيفاش تطبّقها؟",
+            "fr": "Comment l'appliquer ?"
+          },
+          "body": {
+            "ar": "اختار مهمة وحدة، حط chrono على 25 دقيقة، وما تقطعش روحك حتى يرنّ. إذا تفكّرت حاجة أخرى، اكتبها على ورقة وكمّل.",
+            "fr": "Choisis une seule tâche, règle un minuteur sur 25 minutes et ne t'interromps pas avant la sonnerie. Si une autre idée arrive, note-la sur une feuille et continue."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "علاش تخدم؟",
+            "fr": "Pourquoi ça marche ?"
+          },
+          "body": {
+            "ar": "الوقت القصير يسهّل البداية ويقلّل التشتيت، والراحة المنتظمة تحافظ على التركيز.",
+            "fr": "Un temps court rend le démarrage plus facile et limite les distractions ; les pauses régulières entretiennent la concentration."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "ar": "Francesco Cirillo، صاحب طريقة Pomodoro (الموقع الرسمي)",
+            "fr": "Francesco Cirillo, créateur de la méthode Pomodoro (site officiel)"
+          },
+          "url": "https://www.pomodorotechnique.com"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "emoji": "🫁",
+      "categoryId": 6,
+      "readingMinutes": 2,
+      "title": {
+        "ar": "كيفاش تقلل التوتر قبل المناظرة",
+        "fr": "Réduire le stress avant le concours"
+      },
+      "intro": {
+        "ar": "جرّب «التماسك القلبي»: شهيق 5 ثواني وزفير 5 ثواني (6 أنفاس في الدقيقة)، لمدة 5 دقايق.",
+        "fr": "Essaie la cohérence cardiaque : inspire 5 secondes, expire 5 secondes (6 respirations par minute), pendant 5 minutes."
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "القاعدة 3-6-5",
+            "fr": "La règle 3-6-5"
+          },
+          "body": {
+            "ar": "3 مرات في النهار، 6 أنفاس في الدقيقة، 5 دقايق كل مرة. تنجم تعملها قبل المراجعة ولا قبل ما تدخل للامتحان.",
+            "fr": "3 fois par jour, 6 respirations par minute, 5 minutes à chaque fois. À faire avant de réviser ou avant d'entrer à l'examen."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "إذا التوتر كبير",
+            "fr": "Si le stress est trop fort"
+          },
+          "body": {
+            "ar": "التنفس يعاون، أما ما يعوّضش الطبيب. إذا التوتر مانعك تنعس ولا تقرا، احكي مع طبيب ولا أخصائي نفساني.",
+            "fr": "La respiration aide, mais ne remplace pas un médecin. Si le stress t'empêche de dormir ou d'étudier, parles-en à un médecin ou à un psychologue."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "ar": "Université Laval: التماسك القلبي",
+            "fr": "Université Laval — La cohérence cardiaque"
+          },
+          "url": "https://www.ulaval.ca/mon-equilibre-ul/mes-habitudes-de-vie/coherence-cardiaque"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "emoji": "🧭",
+      "categoryId": 5,
+      "readingMinutes": 2,
+      "title": {
+        "ar": "رتّب رغباتك في التوجيه",
+        "fr": "Classe bien tes vœux d'orientation"
+      },
+      "intro": {
+        "ar": "رتّب اختياراتك من اللي تحبها أكثر للأضمن، وقارن السكور متاعك بسكورات آخر الموجّهين في السنوات اللي فاتت.",
+        "fr": "Classe tes choix du plus souhaité au plus sûr, et compare ton score aux scores des derniers orientés des années précédentes."
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "استعمل الأرقام الرسمية",
+            "fr": "Utilise les chiffres officiels"
+          },
+          "body": {
+            "ar": "سكورات آخر الموجّهين ودليل التوجيه الجامعي يتنشرو كل عام على البوابة الرسمية للتوجيه الجامعي. Khotwa يستعمل أرقام 2025 كمرجع، أما هي تتبدّل من عام لعام.",
+            "fr": "Les scores des derniers orientés et le guide de l'orientation universitaire sont publiés chaque année sur le portail officiel de l'orientation. Khotwa utilise les chiffres 2025 comme repère, mais ils changent d'une année à l'autre."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "ar": "البوابة الرسمية للتوجيه الجامعي",
+            "fr": "Portail officiel de l'orientation universitaire"
+          },
+          "url": "https://www.orientation.tn"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "emoji": "🤝",
+      "categoryId": 5,
+      "readingMinutes": 1,
+      "title": {
+        "ar": "ما تقررش وإنت تحت الضغط",
+        "fr": "Ne décide pas sous la pression"
+      },
+      "intro": {
+        "ar": "كلّم مستشار إعلام وتوجيه قبل ما تثبّت رغباتك، موش برك الأهل والصحاب.",
+        "fr": "Parle à un conseiller d'information et d'orientation avant de valider tes vœux, pas seulement à ta famille et tes amis."
+      },
+      "sections": [],
+      "sources": [
+        {
+          "label": {
+            "ar": "البوابة الرسمية للتوجيه الجامعي",
+            "fr": "Portail officiel de l'orientation universitaire"
+          },
+          "url": "https://www.orientation.tn"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "emoji": "📁",
+      "categoryId": 4,
+      "readingMinutes": 1,
+      "title": {
+        "ar": "حضّر ملف المناظرة",
+        "fr": "Prépare ton dossier de concours"
+      },
+      "intro": {
+        "ar": "اجمع كشوفات النقاط، نسخة الشهادة، الـCV ونسخة بطاقة التعريف قبل ما يتحلّ التسجيل في المناظرة الخاصة لمرحلة المهندسين.",
+        "fr": "Rassemble relevés de notes, copie du diplôme, CV et copie de la CIN avant l'ouverture du concours spécifique d'accès au cycle ingénieur."
+      },
+      "sections": [],
+      "sources": [
+        {
+          "label": {
+            "ar": "ENIT: التكوين والمناظرات",
+            "fr": "ENIT — Formation et concours"
+          },
+          "url": "https://enit.rnu.tn/formation/"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "emoji": "😴",
+      "categoryId": 7,
+      "readingMinutes": 1,
+      "title": {
+        "ar": "نعس قبل ما تزيد تقرا",
+        "fr": "Dors avant de réviser encore"
+      },
+      "intro": {
+        "ar": "النوم يعاون المخ باش يثبّت اللي قريتو في الذاكرة الطويلة. ليلة نوم مليحة خير من ساعة مراجعة زايدة.",
+        "fr": "Le sommeil aide le cerveau à fixer ce que tu as appris dans la mémoire à long terme. Une bonne nuit vaut mieux qu'une heure de révision en plus."
+      },
+      "sections": [],
+      "sources": [
+        {
+          "label": {
+            "ar": "Inserm (2011): النوم يلعب دور كبير في حفظ المعلومات المهمة",
+            "fr": "Inserm (2011) : le sommeil joue un rôle clé dans la mémorisation des informations importantes"
+          },
+          "url": "https://www.ipubli.inserm.fr/handle/10608/13848"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": 3,
-   "title": "Carte étudiant: juste un outil باش تسطّر بيها ولا عندها قيمة أكبر؟",
-   "emoji": "🎟️",
-   "categoryId": 1,
-   "intro": "تخرجها وقت inscription، تستعملها في الجامعة، وبعد تحطّها في portefeuille وتنسى وجودها... أما تعرف اللي Carte étudiant تنجم تكون أكثر من مجرد بطاقة؟ 👀",
-   "readingMinutes": 1,
-   "sections": [
-    {
-     "order": 1,
-     "heading": "1. Réductions؟ إي، اسأل قبل ما تخلّص!",
-     "body": "بعض المؤسسات والمحلات تقدّم تخفيضات للطلبة. تنجم تسأل في المكتبات، قاعات الرياضة، ودور السينما."
-    },
-    {
-     "order": 2,
-     "heading": "2. Transport: ما تخلّصش أكثر من اللازم!",
-     "body": "حسب نظام النقل، بطاقة الطالب تنجم تعاونك في الحصول على اشتراك. تثبت من الشروط قبل ما تشري اشتراك عادي."
-    },
-    {
-     "order": 3,
-     "heading": "3. ثقافة وترفيه بأسعار الطلبة",
-     "body": "طالب وما عندكش Budget كبير؟ فتّش على Tarifs étudiants أو Journées portes ouvertes في الفضاءات الثقافية."
-    }
-   ]
-  },
-  {
-   "id": 4,
-   "title": "طريقة Pomodoro",
-   "emoji": "🍅",
-   "categoryId": 6,
-   "intro": "25 دقيقة خدمة و5 دقايق راحة. بعد 4 دورات خذ راحة طويلة.",
-   "readingMinutes": 1,
-   "sections": []
-  },
-  {
-   "id": 5,
-   "title": "كيفاش تقلل التوتر قبل المناظرة",
-   "emoji": "🧘",
-   "categoryId": 6,
-   "intro": "اعمل التنفس المنتظم : شهيق 5 ثواني وزفير 5 ثواني، لمدة 5 دقايق.",
-   "readingMinutes": 1,
-   "sections": []
-  },
-  {
-   "id": 6,
-   "title": "رتّب رغباتك في التوجيه",
-   "emoji": "🧭",
-   "categoryId": 5,
-   "intro": "رتّب اختياراتك من الأحب للأضمن، وشوف سكورات السنوات اللي فاتت.",
-   "readingMinutes": 1,
-   "sections": []
-  },
-  {
-   "id": 7,
-   "title": "ما تقررش وإنت تحت الضغط",
-   "emoji": "🎯",
-   "categoryId": 5,
-   "intro": "كلّم مستشار توجيه قبل ما تثبّت رغباتك، موش برك الأهل والصحاب.",
-   "readingMinutes": 1,
-   "sections": []
-  },
-  {
-   "id": 8,
-   "title": "حضّر ملف المناظرة",
-   "emoji": "📁",
-   "categoryId": 4,
-   "intro": "اجمع كشوفات النقاط، الـCV والرسالة التحفيزية قبل ما يتحلّ التسجيل.",
-   "readingMinutes": 1,
-   "sections": []
-  },
-  {
-   "id": 9,
-   "title": "نعس قبل ما تزيد تقرا",
-   "emoji": "😴",
-   "categoryId": 7,
-   "intro": "نوم منتظم يقوّي الذاكرة أكثر من ساعة مراجعة زايدة.",
-   "readingMinutes": 1,
-   "sections": []
-  }
- ]
+  ]
 }

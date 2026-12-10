@@ -5,8 +5,7 @@ import '../data/key_value_store.dart';
 /// Langues proposées par Khotwa.
 enum AppLanguage {
   ar('ar', 'TN', 'الدارجة التونسية', 'عربي'),
-  fr('fr', null, 'Français', 'FR'),
-  en('en', null, 'English', 'EN');
+  fr('fr', null, 'Français', 'FR');
 
   const AppLanguage(this.code, this.country, this.nativeName, this.short);
 

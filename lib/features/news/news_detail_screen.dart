@@ -79,7 +79,7 @@ class NewsDetailScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(context.tr('news.deadline'), style: const TextStyle(color: Color(0xCCFFFFFF), fontSize: 12.5)),
-                        Text(formatDate(item.deadline),
+                        Text(item.deadline == null ? context.tr('news.noDeadline') : formatDate(item.deadline!),
                             textDirection: TextDirection.ltr,
                             style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800)),
                       ],

@@ -53,13 +53,29 @@ void main() {
     });
 
     test('urgent = date limite dans 7 jours ou moins', () {
-      final n = catalog.news.first;
-      clock.now = n.deadline.subtract(const Duration(days: 7));
+      final n = catalog.news.firstWhere((x) => x.deadline != null);
+      final deadline = n.deadline!;
+      clock.now = deadline.subtract(const Duration(days: 7));
       expect(content.isUrgent(n), isTrue);
-      clock.now = n.deadline.subtract(const Duration(days: 8));
+      clock.now = deadline.subtract(const Duration(days: 8));
       expect(content.isUrgent(n), n.urgentFlag);
-      clock.now = n.deadline.add(const Duration(days: 1));
+      clock.now = deadline.add(const Duration(days: 1));
       expect(content.isUrgent(n), isFalse, reason: 'une actualité fermée n’est plus urgente');
+    });
+
+    test('sans date unique : toujours ouverte, jamais urgente', () {
+      final n = catalog.news.firstWhere((x) => x.deadline == null);
+      expect(n.isOpen(clock()), isTrue);
+      expect(n.daysLeft(clock()), isNull);
+      expect(content.isUrgent(n), isFalse);
+    });
+
+    test('toutes les actualités ont une source officielle', () {
+      for (final n in catalog.news) {
+        expect(n.isExample, isFalse, reason: n.title.of('fr'));
+        expect(n.sourceUrl, startsWith('https://'), reason: n.title.of('fr'));
+        expect(n.title.has('fr'), isTrue);
+      }
     });
 
     test('favoris : ajout puis retrait', () async {

@@ -3,7 +3,7 @@ import 'package:flutter/widgets.dart';
 /// Texte de contenu disponible en plusieurs langues.
 ///
 /// Dans les fichiers JSON, un champ peut être une simple chaîne (arabe
-/// tunisien) ou un objet {"ar": "...", "fr": "...", "en": "..."}.
+/// tunisien) ou un objet {"ar": "...", "fr": "..."}.
 /// S'il manque une langue, on affiche l'arabe, puis la première disponible.
 class L10nText {
   const L10nText(this.values);

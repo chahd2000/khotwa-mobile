@@ -52,8 +52,16 @@ class SupabaseAuthBackend implements AuthBackend {
       if (m.contains('already registered') || m.contains('already been registered')) {
         return const AuthException('err.emailTaken');
       }
+      if (m.contains('api key') || m.contains('apikey') || m.contains('jwt')) {
+        return AuthException('err.server', {'m': 'clé Supabase (${e.message})'});
+      }
+      if (m.contains('email') && m.contains('invalid')) return const AuthException('err.emailInvalid');
       if (m.contains('password')) return const AuthException('err.passwordShort');
-      if (m.contains('expired') || m.contains('invalid')) return const AuthException('err.codeExpired');
+      // Seulement les vraies erreurs de code (OTP / token) : sinon on montre
+      // le message réel du serveur pour pouvoir diagnostiquer.
+      if ((m.contains('otp') || m.contains('token')) && (m.contains('expired') || m.contains('invalid'))) {
+        return const AuthException('err.codeExpired');
+      }
       return AuthException('err.server', {'m': e.message});
     }
     debugPrint('[Supabase] $e');

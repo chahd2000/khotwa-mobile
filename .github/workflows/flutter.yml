@@ -30,6 +30,8 @@ jobs:
     needs: analyze-and-test
     runs-on: ubuntu-latest
     if: github.event_name != 'pull_request'
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -73,3 +75,19 @@ jobs:
         with:
           name: khotwa-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      # Lien direct pour le téléphone (sans zip) :
+      # https://github.com/<dépôt>/releases/latest/download/Khotwa.apk
+      - name: Publier l'APK dans la Release « apk-latest »
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk Khotwa.apk
+          gh release delete apk-latest --yes --cleanup-tag || true
+          gh release create apk-latest Khotwa.apk \
+            --target "$GITHUB_SHA" \
+            --title "Khotwa — dernière version" \
+            --notes "APK fabriqué automatiquement depuis main (commit ${GITHUB_SHA::7}). Sur un téléphone Android : touche Khotwa.apk pour le télécharger puis l'installer." \
+            --latest

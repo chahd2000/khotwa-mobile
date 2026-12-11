@@ -46,3 +46,6 @@ Thumbs.db
 
 # Clés Supabase locales (voir env.example.json)
 env.json
+
+# Python
+__pycache__/

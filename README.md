@@ -34,6 +34,14 @@ Version mobile du site [khotwa-web1](https://github.com/takwaessalemselmi-glitch
 | **Documents** | CIN, Passeport, CTI, Bourse, OOUS, Carnet blanc : pièces à cocher, progression par dossier et globale, infos administratives. |
 | **Profil** | Résumé, données académiques modifiables, test MBTI, paramètres, aide, déconnexion avec feuille de confirmation, suppression du compte. |
 
+## Installer l'application sur Android
+
+Téléchargez la dernière version directement depuis le téléphone (en étant connecté à GitHub) :
+
+**https://github.com/chahd2000/khotwa-mobile/releases/latest/download/Khotwa.apk**
+
+Chaque modification envoyée sur `main` met ce fichier à jour automatiquement. La première fois, Android demande d'autoriser l'installation depuis cette source.
+
 ## Démarrer
 
 Prérequis : Flutter **3.24 ou plus**, Android Studio avec un émulateur, ou un téléphone en débogage USB (voir le manuel d'installation de la semaine 1).

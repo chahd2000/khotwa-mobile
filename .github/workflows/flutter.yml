@@ -51,14 +51,11 @@ jobs:
             flutter create . --project-name khotwa_tn --org tn.supcom.khotwa --platforms android
           fi
 
-      - name: Nom, icône et accès Internet
+      - name: Nom, icône, accès Internet et ouverture des liens
         run: |
           flutter pub get
           dart run flutter_launcher_icons -f flutter_launcher_icons-android.yaml
-          M=android/app/src/main/AndroidManifest.xml
-          sed -i 's/android:label="[^"]*"/android:label="Khotwa"/' "$M"
-          grep -q 'android.permission.INTERNET' "$M" || \
-            sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' "$M"
+          python3 tool/android_manifest.py android/app/src/main/AndroidManifest.xml
 
       # Les clés Supabase viennent des « secrets » du dépôt (Settings → Secrets → Actions).
       # Sans secrets, l'APK fonctionne en mode local (code affiché à l'écran).

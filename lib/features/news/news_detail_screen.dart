@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/source_card.dart';
@@ -79,13 +80,14 @@ class NewsDetailScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(context.tr('news.deadline'), style: const TextStyle(color: Color(0xCCFFFFFF), fontSize: 12.5)),
-                        Text(item.deadline == null ? context.tr('news.noDeadline') : formatDate(item.deadline!),
-                            textDirection: TextDirection.ltr,
+                        Text(item.deadline == null ? context.tr('days.ongoing') : formatDate(item.deadline!),
+                            // Une date s'écrit toujours de gauche à droite, même en arabe.
+                            textDirection: item.deadline == null ? null : TextDirection.ltr,
                             style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800)),
                       ],
                     ),
                   ),
-                  Container(
+                  if (d != null) Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     decoration: BoxDecoration(color: const Color(0x33FFFFFF), borderRadius: BorderRadius.circular(99)),
                     child: Text(daysLeftLabel(context, d),
@@ -121,7 +123,7 @@ class NewsDetailScreen extends StatelessWidget {
                 ],
               ),
             ),
-            SourceCard(label: item.source.on(context), url: item.sourceUrl, checkedAt: item.publishedAt),
+            SourceCard(label: item.source.on(context), url: item.sourceUrl, checkedAt: AppConfig.sourcesCheckedAt),
             if (item.isExample) ExampleNote(context.tr('news.detailNote')),
           ],
         ),

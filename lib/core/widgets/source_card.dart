@@ -1,19 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../l10n/strings.dart';
 import '../theme/app_colors.dart';
+import '../utils/link_launcher.dart';
 import 'common.dart';
-
-/// Ouvre un lien dans le navigateur ; affiche un message s'il manque ou échoue.
-Future<void> openLink(BuildContext context, String? url) async {
-  if (url == null || url.isEmpty) {
-    showToast(context, context.tr('source.missing'), icon: Icons.link_off_rounded);
-    return;
-  }
-  final ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
-  if (!ok && context.mounted) showToast(context, context.tr('source.openFailed'), icon: Icons.error_outline_rounded);
-}
 
 /// Bloc « Source » : organisme, date de vérification et bouton d'ouverture.
 /// Sans lien, il indique clairement que la source reste à ajouter.
@@ -26,7 +16,7 @@ class SourceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final missing = url == null || url!.isEmpty;
+    final missing = normalizeLink(url) == null;
     final t = Theme.of(context).textTheme;
     return Container(
       padding: const EdgeInsets.all(14),
@@ -59,7 +49,7 @@ class SourceCard extends StatelessWidget {
           if (!missing)
             IconButton.filledTonal(
               tooltip: context.tr('source.open'),
-              onPressed: () => openLink(context, url),
+              onPressed: () => openExternalLink(context, url),
               icon: const Icon(Icons.open_in_new_rounded),
             ),
         ],

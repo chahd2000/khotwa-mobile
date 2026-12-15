@@ -160,7 +160,7 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
                 SourceCard(
                   label: context.tr('spec.source'),
                   url: 'https://www.orientation.tn',
-                  checkedAt: DateTime(2026, 12, 10),
+                  checkedAt: AppConfig.sourcesCheckedAt,
                 ),
                 ExampleNote(context.tr('spec.note')),
               ],
@@ -259,7 +259,7 @@ class _MatchCard extends StatelessWidget {
           Row(children: [
             const Icon(Icons.place_outlined, size: 15, color: AppColors.faint),
             const SizedBox(width: 4),
-            Text(s.institution.city.on(context), style: small),
+            Expanded(child: Text(s.institution.city.on(context), style: small, overflow: TextOverflow.ellipsis)),
           ]),
           if (match.isEstimated) ...[
             const SizedBox(height: 10),

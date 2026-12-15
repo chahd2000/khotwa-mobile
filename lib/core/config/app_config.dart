@@ -20,6 +20,9 @@ class AppConfig {
   static const Duration sessionValidity = Duration(days: 30);
 
   // ---- Contenu ----
+  /// Date à laquelle les sources officielles ont été vérifiées (docs/SOURCES.md).
+  static final DateTime sourcesCheckedAt = DateTime(2026, 12, 10);
+
   /// Une actualité est « urgente » si sa date limite est dans N jours ou moins.
   static const int urgentWithinDays = 7;
 

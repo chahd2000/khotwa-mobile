@@ -13,6 +13,8 @@ import '../services/admission_estimator.dart';
 import '../services/auth_backend.dart';
 import '../services/auth_service.dart';
 import '../services/chat_service.dart';
+import '../services/deadline_reminders.dart';
+import '../services/phone_notifications.dart';
 import '../services/resource_service.dart';
 import '../services/content_service.dart';
 import '../services/document_vault_service.dart';
@@ -95,6 +97,9 @@ class AppState extends ChangeNotifier {
 
   Student? student;
 
+  /// Rappels des dates limites dans la barre du téléphone (null dans les tests).
+  DeadlineReminders? reminders;
+
   /// Incrémenté à chaque changement : les FutureBuilder s'en servent
   /// comme clé pour recharger leurs données.
   int version = 0;
@@ -121,10 +126,26 @@ class AppState extends ChangeNotifier {
         resources: ResourceService(client),
         store: store,
       );
+      state.reminders = DeadlineReminders(PhoneNotifications());
       await state.reloadContent(notify: false);
       return state;
     }
-    return local(catalog: catalog, store: store);
+    final state = await local(catalog: catalog, store: store);
+    state.reminders = DeadlineReminders(PhoneNotifications());
+    return state;
+  }
+
+  /// Reprogramme les rappels des actualités sauvegardées (dates limites à venir).
+  Future<void> syncReminders(String lang) async {
+    final r = reminders;
+    final s = student;
+    if (r == null || s == null) return;
+    try {
+      final ids = await content.favorites(s);
+      await r.sync(content.news.where((n) => ids.contains(n.id)), lang);
+    } catch (e) {
+      debugPrint('Rappels non programmés : $e');
+    }
   }
 
   /// Back-end local : tout reste sur le téléphone, le code s'affiche à l'écran.
@@ -233,6 +254,7 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> logout() async {
+    await reminders?.clear().catchError((_) {});
     await backend.logout();
     cloudStore?.clearCache();
     student = null;
@@ -240,6 +262,7 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> deleteAccount() async {
+    await reminders?.clear().catchError((_) {});
     await backend.deleteAccount();
     cloudStore?.clearCache();
     student = null;

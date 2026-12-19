@@ -4,6 +4,9 @@
 2. Permission INTERNET (Supabase, liens officiels).
 3. Blocs <queries> pour http et https : sans eux, Android 11+ peut refuser
    d'ouvrir Chrome depuis l'app (url_launcher).
+4. Rappels des dates limites (flutter_local_notifications) : permission
+   RECEIVE_BOOT_COMPLETED et les 2 « receivers » qui affichent les
+   notifications programmées, même après un redémarrage du téléphone.
 
 Usage : python3 tool/android_manifest.py android/app/src/main/AndroidManifest.xml
 """
@@ -37,6 +40,27 @@ if 'android:scheme="https"' not in xml:
         xml = xml.replace("<queries>", "<queries>" + LINKS, 1)
     else:
         xml = xml.replace("</manifest>", "    <queries>" + LINKS + "\n    </queries>\n</manifest>", 1)
+
+if "android.permission.RECEIVE_BOOT_COMPLETED" not in xml:
+    xml = xml.replace(
+        "<application",
+        '<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n    <application',
+        1,
+    )
+
+RECEIVERS = """
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver android:exported="false" android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
+"""
+if "ScheduledNotificationReceiver" not in xml:
+    xml = xml.replace("</application>", RECEIVERS + "    </application>", 1)
 
 open(path, "w", encoding="utf-8").write(xml)
 print("AndroidManifest.xml prêt :", path)

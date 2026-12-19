@@ -56,6 +56,7 @@ jobs:
           flutter pub get
           dart run flutter_launcher_icons -f flutter_launcher_icons-android.yaml
           python3 tool/android_manifest.py android/app/src/main/AndroidManifest.xml
+          python3 tool/android_gradle.py android/app
 
       # Les clés Supabase viennent des « secrets » du dépôt (Settings → Secrets → Actions).
       # Sans secrets, l'APK fonctionne en mode local (code affiché à l'écran).

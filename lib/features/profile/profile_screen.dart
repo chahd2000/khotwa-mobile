@@ -12,7 +12,6 @@ import '../../models/enums.dart';
 import '../../models/profile.dart';
 import '../../state/app_state.dart';
 import '../orientation/orientation_entry.dart';
-import '../orientation/orientation_screen.dart';
 import '../resources/resources_screen.dart';
 import '../../services/riasec_service.dart';
 import '../shell/main_shell.dart';
@@ -134,10 +133,6 @@ class ProfileScreen extends StatelessWidget {
                       icon: Icons.explore_outlined,
                       label: context.tr('profile.orientation'),
                       onTap: () => openOrientation(context)),
-                  _Row(
-                      icon: Icons.school_outlined,
-                      label: context.tr('profile.specialties'),
-                      onTap: () => open(const OrientationScreen())),
                   _Row(
                       icon: Icons.format_list_numbered_rounded,
                       label: context.tr('profile.choices'),

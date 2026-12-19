@@ -11,7 +11,7 @@ import '../../models/enums.dart';
 import '../../state/app_state.dart';
 import '../news/news_detail_screen.dart';
 import '../orientation/orientation_entry.dart';
-import '../orientation/orientation_screen.dart';
+import '../orientation/specialties_screen.dart';
 import '../resources/resources_screen.dart';
 import '../shell/main_shell.dart';
 import '../shell/page_header.dart';
@@ -79,8 +79,8 @@ class HomeScreen extends StatelessWidget {
               final p = state.vault.overallProgress(snap.data ?? const <int>{});
               return _QuickActions(
                 items: [
-                  (Icons.explore_rounded, context.tr('home.quickOrientation'), null,
-                      () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OrientationScreen()))),
+                  (Icons.school_rounded, context.tr('home.quickSpecialties'), null,
+                      () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SpecialtiesScreen()))),
                   (Icons.travel_explore_rounded, context.tr('home.quickResources'), null,
                       () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ResourcesScreen()))),
                   (Icons.folder_rounded, context.tr('tab.documents'), '${p.done}/${p.total}',
@@ -231,7 +231,10 @@ class _QuickActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: 8),
-        child: Row(
+        // Même hauteur pour les 3 raccourcis, même si l'un a une ligne en plus.
+        child: IntrinsicHeight(
+          child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (var i = 0; i < items.length; i++) ...[
               if (i > 0) const SizedBox(width: 10),
@@ -248,6 +251,7 @@ class _QuickActions extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
                       child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Icon(items[i].$1, color: AppColors.blue),
                           const SizedBox(height: 6),
@@ -267,6 +271,7 @@ class _QuickActions extends StatelessWidget {
               ),
             ],
           ],
+          ),
         ),
       );
 }

@@ -19,9 +19,14 @@ class NewsDetailScreen extends StatelessWidget {
     final state = context.read<AppState>();
     final added = await state.content.toggleFavorite(state.student!, item.id);
     if (!context.mounted) return;
+    final lang = context.lang;
     state.refresh();
-    showToast(context, context.tr(added ? 'news.saved' : 'news.unsaved'),
+    // Date limite à venir : on prévient l'étudiant la veille et le jour même.
+    final remind = added && (item.daysLeft(DateTime.now()) ?? -1) >= 0;
+    showToast(context, context.tr(remind ? 'news.savedReminder' : (added ? 'news.saved' : 'news.unsaved')),
         icon: added ? Icons.bookmark_added_rounded : Icons.bookmark_remove_rounded);
+    if (remind) await state.reminders?.scheduler.requestPermission().catchError((_) {});
+    await state.syncReminders(lang);
   }
 
   @override

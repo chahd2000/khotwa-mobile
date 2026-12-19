@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../l10n/strings.dart';
+import '../../state/app_state.dart';
 import '../chat/chat_screen.dart';
 import '../documents/vault_screen.dart';
 import '../home/home_screen.dart';
@@ -28,6 +30,16 @@ class MainShellState extends State<MainShell> {
   String? newsFilter;
 
   static const home = 0, news = 1, tips = 2, documents = 3, profile = 4;
+
+  @override
+  void initState() {
+    super.initState();
+    // À l'ouverture : reprogrammer les rappels des actualités sauvegardées
+    // (utile après une réinstallation ou une connexion sur un autre téléphone).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.read<AppState>().syncReminders(context.lang);
+    });
+  }
 
   void goTo(int index, {String? filter}) {
     setState(() {

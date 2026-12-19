@@ -49,25 +49,5 @@ class OrientationService {
     return results;
   }
 
-  /// MBTI : on compte les lettres E/I, S/N, T/F, J/P ; en cas d'égalité
-  /// la première lettre de la paire l'emporte (règle du site web).
-  String computeMbti(List<Question> questions, Map<int, int> answers) {
-    final count = <String, int>{};
-    answers.forEach((questionId, optionId) {
-      final q = questions.firstWhere((q) => q.id == questionId);
-      final o = q.options.firstWhere((o) => o.id == optionId);
-      for (final w in o.weights) {
-        count[w.domainCode] = (count[w.domainCode] ?? 0) + 1;
-      }
-    });
-    const pairs = [
-      ['E', 'I'],
-      ['S', 'N'],
-      ['T', 'F'],
-      ['J', 'P'],
-    ];
-    return pairs.map((p) => (count[p[1]] ?? 0) > (count[p[0]] ?? 0) ? p[1] : p[0]).join();
-  }
-
   bool hasTest(StudyStatus status) => status != StudyStatus.licence;
 }

@@ -39,11 +39,4 @@ void main() {
     expect(service.hasTest(StudyStatus.licence), isFalse);
   });
 
-  test('MBTI : égalité → première lettre de la paire', () {
-    final qs = catalog.mbtiQuestions;
-    final answers = {for (final q in qs) q.id: 0};
-    final code = service.computeMbti(qs, answers);
-    expect(code.length, 4);
-    expect(catalog.mbtiTypes.any((t) => t.code == code), isTrue);
-  });
 }

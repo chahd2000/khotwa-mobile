@@ -103,9 +103,16 @@ out.append(insert('bac_sections', ['id', 'enum_code', 'name', 'coefficients', 's
                   [[s(x['id']), s(x['enum']), j(x['name']), j(x['coefficients']), arr(x['subjects']), s(i)]
                    for i, x in enumerate(bac['sections'])]))
 
-out.append(insert('domains', ['id', 'code', 'target', 'name', 'description', 'careers'],
+# Lettres RIASEC de chaque domaine (voir supabase/riasec.sql).
+RIASEC = {
+    'bac-art': ['A', 'R'], 'bac-dro': ['E', 'S', 'C'], 'bac-ens': ['S', 'A'], 'bac-ges': ['E', 'C'],
+    'bac-inf': ['I', 'C', 'R'], 'bac-ing': ['R', 'I'], 'bac-let': ['A', 'S'], 'bac-san': ['I', 'S'],
+    'bac-sci': ['I', 'R'], 'prepa-bio': ['I', 'R'], 'prepa-civ': ['R', 'C'], 'prepa-ele': ['R', 'I'],
+    'prepa-ind': ['E', 'C', 'R'], 'prepa-inf': ['I', 'C'], 'prepa-mec': ['R', 'I'],
+}
+out.append(insert('domains', ['id', 'code', 'target', 'name', 'description', 'careers', 'riasec_codes'],
                   [[s(d['id']), s(d['code']), s(d['target']), j(d['name']), j(d.get('description')),
-                    j(d.get('careers'))] for d in load('domains.json')]))
+                    j(d.get('careers')), arr(RIASEC.get(d['id'], []))] for d in load('domains.json')]))
 
 # Établissements : un par (nom, ville) distinct.
 specs = load('specialties.json')

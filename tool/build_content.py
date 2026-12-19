@@ -57,7 +57,7 @@ def save(name, data):
         f.write('\n')
 
 
-for name in ['mbti.json', 'orientation_tests.json', 'domains.json', 'specialties.json',
+for name in ['orientation_tests.json', 'domains.json', 'specialties.json',
              'bac_sections.json', 'regions.json', 'help.json']:
     data = convert(load(name))
     if name == 'specialties.json':

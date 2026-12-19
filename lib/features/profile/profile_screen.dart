@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../orientation/riasec_screen.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
 import '../../l10n/labels.dart';
@@ -17,7 +18,6 @@ import 'choices_screen.dart';
 import 'edit_academic_screen.dart';
 import 'favorites_screen.dart';
 import 'help_screen.dart';
-import 'mbti_screen.dart';
 import 'settings_screen.dart';
 
 /// Profil : résumé, raccourcis, paramètres, aide, déconnexion.
@@ -133,7 +133,7 @@ class ProfileScreen extends StatelessWidget {
                     icon: Icons.bookmark_border_rounded,
                     label: context.tr('profile.saved'),
                     onTap: () => open(const FavoritesScreen())),
-                _Row(icon: Icons.psychology_outlined, label: context.tr('profile.mbti'), onTap: () => open(const MbtiScreen())),
+                _Row(icon: Icons.psychology_outlined, label: context.tr('profile.riasec'), onTap: () => open(const RiasecScreen())),
               ]),
               _Group(children: [
                 _Row(

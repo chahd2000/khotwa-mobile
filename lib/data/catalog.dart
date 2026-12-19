@@ -24,8 +24,6 @@ class Catalog {
     required this.regions,
     required this.domains,
     required this.tests,
-    required this.mbtiQuestions,
-    required this.mbtiTypes,
     required this.specialties,
     required this.news,
     required this.articleCategories,
@@ -39,8 +37,6 @@ class Catalog {
   final List<Region> regions;
   final List<Domain> domains;
   final List<OrientationTest> tests;
-  final List<Question> mbtiQuestions;
-  final List<MbtiType> mbtiTypes;
   final List<Specialty> specialties;
   final List<NewsItem> news;
   final List<ArticleCategory> articleCategories;
@@ -78,7 +74,6 @@ class Catalog {
     Future<dynamic> j(String name) async => jsonDecode(await b.loadString('assets/data/$name'));
 
     final sections = await j('bac_sections.json') as Map<String, dynamic>;
-    final mbti = await j('mbti.json') as Map<String, dynamic>;
     final specs = await j('specialties.json') as Map<String, dynamic>;
     final art = await j('articles.json') as Map<String, dynamic>;
     return fromJson(
@@ -86,7 +81,6 @@ class Catalog {
       regions: await j('regions.json') as List,
       domains: await j('domains.json') as List,
       tests: await j('orientation_tests.json') as List,
-      mbti: mbti,
       specialties: specs,
       news: await j('news.json') as List,
       articles: art,
@@ -96,34 +90,17 @@ class Catalog {
   }
 
   /// Construit le catalogue à partir du contenu téléchargé ([RemoteCatalog]).
-  /// Le test de personnalité reste celui de [bundled] (remplacé en tâche 3).
-  static Catalog fromContent(Map<String, dynamic> c, {required Catalog bundled}) {
-    final built = fromJson(
+  static Catalog fromContent(Map<String, dynamic> c) {
+    return fromJson(
       sections: Map<String, dynamic>.from(c['sections'] as Map),
       regions: c['regions'] as List,
       domains: c['domains'] as List,
       tests: c['tests'] as List,
-      mbti: const {'questions': [], 'types': []},
       specialties: Map<String, dynamic>.from(c['specialties'] as Map),
       news: c['news'] as List,
       articles: Map<String, dynamic>.from(c['articles'] as Map),
       documents: c['documents'] as List,
       help: c['help'] as List,
-    );
-    return Catalog(
-      subjectLabels: built.subjectLabels,
-      sections: built.sections,
-      regions: built.regions,
-      domains: built.domains,
-      tests: built.tests,
-      mbtiQuestions: bundled.mbtiQuestions,
-      mbtiTypes: bundled.mbtiTypes,
-      specialties: built.specialties,
-      news: built.news,
-      articleCategories: built.articleCategories,
-      articles: built.articles,
-      documents: built.documents,
-      help: built.help,
     );
   }
 
@@ -133,7 +110,6 @@ class Catalog {
     required List regions,
     required List domains,
     required List tests,
-    required Map<String, dynamic> mbti,
     required Map<String, dynamic> specialties,
     required List news,
     required Map<String, dynamic> articles,
@@ -151,8 +127,6 @@ class Catalog {
       regions: regions.map((r) => Region.fromJson(m(r))).toList(),
       domains: domains.map((d) => Domain.fromJson(m(d))).toList(),
       tests: tests.map((t) => OrientationTest.fromJson(m(t))).toList(),
-      mbtiQuestions: (mbti['questions'] as List).map((q) => Question.fromJson(m(q))).toList(),
-      mbtiTypes: (mbti['types'] as List).map((t) => MbtiType.fromJson(m(t))).toList(),
       specialties: [
         ...(specialties['bac'] as List).map((s) => Specialty.fromJson(m(s), StudyStatus.bac)),
         ...(specialties['prepa'] as List).map((s) => Specialty.fromJson(m(s), StudyStatus.prepa)),

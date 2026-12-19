@@ -60,10 +60,6 @@ class ProfileService {
 
   Future<void> saveAttempt(Student s, TestAttempt a) => db.addAttempt(s.id, a);
 
-  Future<String?> mbtiType(Student s) => db.mbtiType(s.id);
-
-  Future<void> saveMbti(Student s, String code) => db.saveMbtiType(s.id, code);
-
   // ---- Choix ordonnés (« mes vœux ») ----
   int maxChoices(StudyStatus status) => status == StudyStatus.bac
       ? AppConfig.maxChoicesBac

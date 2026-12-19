@@ -12,7 +12,6 @@ Catalog loadCatalog() {
     regions: j('regions.json') as List,
     domains: j('domains.json') as List,
     tests: j('orientation_tests.json') as List,
-    mbti: j('mbti.json') as Map<String, dynamic>,
     specialties: j('specialties.json') as Map<String, dynamic>,
     news: j('news.json') as List,
     articles: j('articles.json') as Map<String, dynamic>,

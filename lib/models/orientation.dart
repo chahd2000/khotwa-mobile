@@ -148,18 +148,3 @@ class TestAttempt {
             .toList(),
       );
 }
-
-/// Test de personnalité MBTI (repris du site web, hors UML).
-class MbtiType {
-  const MbtiType({required this.code, required this.name, required this.careers});
-
-  final String code;
-  final L10nText name;
-  final L10nText careers;
-
-  factory MbtiType.fromJson(Map<String, dynamic> j) => MbtiType(
-        code: j['code'] as String,
-        name: L10nText.from(j['name']),
-        careers: L10nText.from(j['careers']),
-      );
-}

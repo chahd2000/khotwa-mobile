@@ -167,7 +167,6 @@ class LocalDatabase {
   static const _attempts = 'kh_attempts_';
   static const _choices = 'kh_choices_';
   static const _favorites = 'kh_favorites_';
-  static const _mbti = 'kh_mbti_';
 
   static const _perStudentKeys = [
     _articleReads,
@@ -177,7 +176,6 @@ class LocalDatabase {
     _attempts,
     _choices,
     _favorites,
-    _mbti,
   ];
 
   /// ArticleRead : identifiant de l'article → date de lecture.
@@ -243,9 +241,7 @@ class LocalDatabase {
   Future<void> saveFavorites(String studentId, Set<int> ids) =>
       _user.writeJson('$_favorites$studentId', ids.toList());
 
-  Future<String?> mbtiType(String studentId) => _user.read('$_mbti$studentId');
 
-  Future<void> saveMbtiType(String studentId, String code) => _user.write('$_mbti$studentId', code);
 }
 
 String normalizeEmail(String email) => email.trim().toLowerCase();

@@ -19,6 +19,7 @@ import '../services/fg_calculator.dart';
 import '../services/notification_service.dart';
 import '../services/orientation_service.dart';
 import '../services/profile_service.dart';
+import '../services/riasec_service.dart';
 import '../services/specialty_search_service.dart';
 import '../services/supabase_backend.dart';
 import '../services/verification_service.dart';
@@ -45,6 +46,7 @@ class AppState extends ChangeNotifier {
     required this.backend,
     required this.bundled,
     this.remote,
+    this.riasec,
     this.devInbox,
     this.cloudStore,
   });
@@ -59,6 +61,9 @@ class AppState extends ChangeNotifier {
 
   /// Lecture du contenu dans Supabase (null en mode local).
   final RemoteCatalog? remote;
+
+  /// Test RIASEC, calculé par la fonction serveur (null en mode local).
+  final RiasecService? riasec;
 
   // Le contenu et les services qui en dépendent : remplacés à chaque
   // rechargement depuis la base (voir [reloadContent]).
@@ -101,6 +106,7 @@ class AppState extends ChangeNotifier {
         backend: cloud,
         cloudStore: kv,
         remote: RemoteCatalog(client),
+        riasec: RiasecService(client),
         store: store,
       );
       await state.reloadContent(notify: false);
@@ -129,6 +135,7 @@ class AppState extends ChangeNotifier {
     required AuthBackend backend,
     required KeyValueStore store,
     RemoteCatalog? remote,
+    RiasecService? riasec,
     DevInboxEmailService? devInbox,
     SupabaseKvStore? cloudStore,
   }) async {
@@ -137,6 +144,7 @@ class AppState extends ChangeNotifier {
       backend: backend,
       bundled: bundled,
       remote: remote,
+      riasec: riasec,
       devInbox: devInbox,
       cloudStore: cloudStore,
     );
@@ -179,7 +187,7 @@ class AppState extends ChangeNotifier {
       if ((specs['bac'] as List).isEmpty && (fresh['news'] as List).isEmpty) {
         throw StateError('base de contenu vide');
       }
-      _use(Catalog.fromContent(fresh, bundled: bundled));
+      _use(Catalog.fromContent(fresh));
       contentSource = ContentSource.live;
       await _store.writeJson(_cacheKey, fresh);
       return true;
@@ -189,7 +197,7 @@ class AppState extends ChangeNotifier {
         try {
           final cached = await _store.readJson(_cacheKey);
           if (cached is Map) {
-            _use(Catalog.fromContent(Map<String, dynamic>.from(cached), bundled: bundled));
+            _use(Catalog.fromContent(Map<String, dynamic>.from(cached)));
             contentSource = ContentSource.cache;
           }
         } catch (_) {

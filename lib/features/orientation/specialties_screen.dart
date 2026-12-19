@@ -12,19 +12,30 @@ import '../../models/specialty.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 
-/// Spécialités d'un domaine, avec filtres région / ville / probabilité
-/// et estimation de la probabilité d'affectation.
+/// Spécialités d'un domaine (ou toutes si [domain] est null), avec
+/// recherche, filtres domaine / région / ville / probabilité et estimation
+/// de la probabilité d'affectation.
 class SpecialtiesScreen extends StatefulWidget {
-  const SpecialtiesScreen({super.key, required this.domain});
+  const SpecialtiesScreen({super.key, this.domain, this.embedded = false});
 
-  final Domain domain;
+  final Domain? domain;
+
+  /// Vrai quand l'écran est affiché dans l'écran Orientation (sans sa propre barre de titre).
+  final bool embedded;
 
   @override
   State<SpecialtiesScreen> createState() => _SpecialtiesScreenState();
 }
 
 class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
-  late SpecialtyFilter _filter = SpecialtyFilter(domainCode: widget.domain.code);
+  late SpecialtyFilter _filter = SpecialtyFilter(domainCode: widget.domain?.code);
+  final _search = TextEditingController();
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
   Future<void> _addChoice(Specialty s) async {
     final state = context.read<AppState>();
@@ -39,7 +50,14 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     final student = state.student!;
-    final all = state.search.inDomain(student.status, widget.domain.code);
+    final domain = widget.domain;
+    final all = state.search.inDomain(student.status, _filter.domainCode);
+    // Domaines proposés en filtre (seulement quand on affiche toutes les spécialités).
+    final domains = domain != null
+        ? const <Domain>[]
+        : state.catalog.domains
+            .where((d) => d.target == student.status && state.search.inDomain(student.status, d.code).isNotEmpty)
+            .toList();
     final regions = {for (final s in all) s.institution.region}.toList()..sort();
     final cities = {
       for (final s in all)
@@ -49,15 +67,12 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
     final cityNames = {for (final s in all) s.cityKey: s.institution.city};
     final matches = state.search.search(_filter, student.profile);
     final counts = <AdmissionChance, int>{};
-    for (final m in state.search.search(SpecialtyFilter(domainCode: widget.domain.code), student.profile)) {
+    for (final m in state.search.search(SpecialtyFilter(domainCode: _filter.domainCode, query: _filter.query), student.profile)) {
       if (m.chance != null) counts[m.chance!] = (counts[m.chance!] ?? 0) + 1;
     }
     final isBac = student.status == StudyStatus.bac;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.domain.name.on(context))),
-      body: SafeArea(
-        child: FutureBuilder<List<String>>(
+    final body = FutureBuilder<List<String>>(
           key: ValueKey(state.version),
           future: state.profiles.choices(student),
           builder: (context, snap) {
@@ -68,14 +83,62 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.all(18),
               children: [
+                // ---- Recherche ----
+                TextField(
+                  controller: _search,
+                  textInputAction: TextInputAction.search,
+                  onChanged: (v) => setState(() => _filter = _filter.copyWith(query: v)),
+                  decoration: InputDecoration(
+                    hintText: context.tr('spec.search'),
+                    prefixIcon: const Icon(Icons.search_rounded),
+                    suffixIcon: _filter.query.isEmpty
+                        ? null
+                        : IconButton(
+                            tooltip: context.tr('common.clear'),
+                            icon: const Icon(Icons.close_rounded),
+                            onPressed: () => setState(() {
+                              _search.clear();
+                              _filter = _filter.copyWith(query: '');
+                            }),
+                          ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                if (domains.isNotEmpty) ...[
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        ChoiceChip(
+                          label: Text(context.tr('spec.allDomains')),
+                          selected: _filter.domainCode == null,
+                          onSelected: (_) => setState(() => _filter = _filter.copyWith(clearDomain: true)),
+                        ),
+                        for (final d in domains)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(start: 6),
+                            child: ChoiceChip(
+                              label: Text(d.name.on(context)),
+                              selected: _filter.domainCode == d.code,
+                              onSelected: (_) => setState(() => _filter = _filter.copyWith(domainCode: d.code)),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
                 KCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(widget.domain.description.on(context), style: Theme.of(context).textTheme.bodyMedium),
-                      const SizedBox(height: 6),
-                      Text(context.tr('domain.careers', {'list': widget.domain.careers.on(context)}),
-                          style: Theme.of(context).textTheme.bodySmall),
+                      if (domain != null) ...[
+                        Text(domain.description.on(context), style: Theme.of(context).textTheme.bodyMedium),
+                        const SizedBox(height: 6),
+                        Text(context.tr('domain.careers', {'list': domain.careers.on(context)}),
+                            style: Theme.of(context).textTheme.bodySmall),
+                      ] else
+                        Text(context.tr('spec.intro', {'n': all.length}), style: Theme.of(context).textTheme.bodyMedium),
                       if (counts.isNotEmpty) ...[
                         const SizedBox(height: 10),
                         Wrap(
@@ -170,8 +233,11 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
             ),
             );
           },
-        ),
-      ),
+        );
+    if (widget.embedded) return body;
+    return Scaffold(
+      appBar: AppBar(title: Text(domain?.name.on(context) ?? context.tr('spec.title'))),
+      body: SafeArea(child: body),
     );
   }
 }

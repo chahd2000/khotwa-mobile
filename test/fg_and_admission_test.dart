@@ -117,5 +117,17 @@ void main() {
       final r = search.search(const SpecialtyFilter(domainCode: 'san', region: 'monastir'), bacProfile());
       expect(r.map((m) => m.specialty.id), ['40801']);
     });
+
+    test('sans domaine : toutes les spécialités du statut', () {
+      final all = search.search(const SpecialtyFilter(), bacProfile());
+      final bacCount = catalog.specialties.where((s) => s.target == StudyStatus.bac).length;
+      expect(all.length, bacCount);
+    });
+
+    test('recherche par texte, sans accents ni majuscules', () {
+      final r = search.search(const SpecialtyFilter(query: 'medecine monastir'), bacProfile());
+      expect(r.map((m) => m.specialty.id), ['40801']);
+      expect(search.search(const SpecialtyFilter(query: 'xyz introuvable'), bacProfile()), isEmpty);
+    });
   });
 }

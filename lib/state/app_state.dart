@@ -13,6 +13,7 @@ import '../services/admission_estimator.dart';
 import '../services/auth_backend.dart';
 import '../services/auth_service.dart';
 import '../services/chat_service.dart';
+import '../services/resource_service.dart';
 import '../services/content_service.dart';
 import '../services/document_vault_service.dart';
 import '../services/email_service.dart';
@@ -49,6 +50,7 @@ class AppState extends ChangeNotifier {
     this.remote,
     this.riasec,
     this.chat,
+    this.resources,
     this.devInbox,
     this.cloudStore,
   });
@@ -69,6 +71,9 @@ class AppState extends ChangeNotifier {
 
   /// Chatbot, servi par la fonction serveur khotwa-chat (null en mode local).
   final ChatService? chat;
+
+  /// Sites officiels et guides PDF, lus en direct (null en mode local).
+  final ResourceService? resources;
 
   // Le contenu et les services qui en dépendent : remplacés à chaque
   // rechargement depuis la base (voir [reloadContent]).
@@ -113,6 +118,7 @@ class AppState extends ChangeNotifier {
         remote: RemoteCatalog(client),
         riasec: RiasecService(client),
         chat: ChatService(client),
+        resources: ResourceService(client),
         store: store,
       );
       await state.reloadContent(notify: false);
@@ -143,6 +149,7 @@ class AppState extends ChangeNotifier {
     RemoteCatalog? remote,
     RiasecService? riasec,
     ChatService? chat,
+    ResourceService? resources,
     DevInboxEmailService? devInbox,
     SupabaseKvStore? cloudStore,
   }) async {
@@ -153,6 +160,7 @@ class AppState extends ChangeNotifier {
       remote: remote,
       riasec: riasec,
       chat: chat,
+      resources: resources,
       devInbox: devInbox,
       cloudStore: cloudStore,
     );

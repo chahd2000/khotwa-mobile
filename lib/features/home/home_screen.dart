@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../orientation/riasec_screen.dart';
+import '../orientation/riasec_card.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
 import '../../core/widgets/content_refresh.dart';
 import '../../l10n/labels.dart';
 import '../../l10n/strings.dart';
 import '../../models/enums.dart';
-import '../../services/riasec_service.dart';
 import '../../state/app_state.dart';
 import '../news/news_detail_screen.dart';
 import '../orientation/orientation_entry.dart';
+import '../orientation/orientation_screen.dart';
+import '../resources/resources_screen.dart';
 import '../shell/main_shell.dart';
 import '../shell/page_header.dart';
 import '../tips/article_screen.dart';
@@ -69,13 +70,24 @@ class HomeScreen extends StatelessWidget {
                 : MainShell.of(context).goTo(MainShellState.news, filter: 'ingenieur'),
           ),
           const SizedBox(height: 6),
-          const _RiasecCard(),
-          _QuickActions(
-            items: [
-              (Icons.newspaper_rounded, context.tr('tab.news'), () => MainShell.of(context).goTo(MainShellState.news)),
-              (Icons.lightbulb_rounded, context.tr('tab.tips'), () => MainShell.of(context).goTo(MainShellState.tips)),
-              (Icons.folder_rounded, context.tr('tab.documents'), () => MainShell.of(context).goTo(MainShellState.documents)),
-            ],
+          const RiasecCard(),
+          // Raccourcis : Orientation, Ressources, et la progression du coffre de documents.
+          FutureBuilder<Set<int>>(
+            key: ValueKey('vault-${state.version}'),
+            future: state.vault.checkedPapers(student),
+            builder: (context, snap) {
+              final p = state.vault.overallProgress(snap.data ?? const <int>{});
+              return _QuickActions(
+                items: [
+                  (Icons.explore_rounded, context.tr('home.quickOrientation'), null,
+                      () => Navigator.push(context, MaterialPageRoute(builder: (_) => const OrientationScreen()))),
+                  (Icons.travel_explore_rounded, context.tr('home.quickResources'), null,
+                      () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ResourcesScreen()))),
+                  (Icons.folder_rounded, context.tr('tab.documents'), '${p.done}/${p.total}',
+                      () => MainShell.of(context).goTo(MainShellState.documents)),
+                ],
+              );
+            },
           ),
           SectionTitle(
             context.tr('home.latestNews'),
@@ -213,7 +225,8 @@ class _Hero extends StatelessWidget {
 class _QuickActions extends StatelessWidget {
   const _QuickActions({required this.items});
 
-  final List<(IconData, String, VoidCallback)> items;
+  /// Icône, titre, petit texte en dessous (ex. « 8/14 ») et action.
+  final List<(IconData, String, String?, VoidCallback)> items;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -231,7 +244,7 @@ class _QuickActions extends StatelessWidget {
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
-                    onTap: items[i].$3,
+                    onTap: items[i].$4,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
                       child: Column(
@@ -242,6 +255,10 @@ class _QuickActions extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5)),
+                          if (items[i].$3 != null)
+                            Text(items[i].$3!,
+                                textDirection: TextDirection.ltr,
+                                style: const TextStyle(fontSize: 11.5, color: AppColors.muted, fontWeight: FontWeight.w700)),
                         ],
                       ),
                     ),
@@ -252,62 +269,4 @@ class _QuickActions extends StatelessWidget {
           ],
         ),
       );
-}
-
-/// Carte « Test RIASEC » de l'accueil : explique le test et ce qu'il
-/// apporte ; une fois le test fait, affiche le code de l'étudiant.
-class _RiasecCard extends StatelessWidget {
-  const _RiasecCard();
-
-  @override
-  Widget build(BuildContext context) {
-    final state = context.watch<AppState>();
-    final t = Theme.of(context).textTheme;
-    return FutureBuilder<RiasecResult?>(
-      key: ValueKey('riasec-${state.version}'),
-      future: state.riasec?.latest().catchError((_) => null) ?? Future.value(null),
-      builder: (context, snap) {
-        final result = snap.data;
-        return KCard(
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => RiasecScreen(startTest: result == null)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  const Icon(Icons.psychology_alt_outlined, color: AppColors.blue, size: 28),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(context.tr(result == null ? 'riasec.homeTitle' : 'riasec.homeDoneTitle'),
-                        style: t.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-                  ),
-                  if (result != null)
-                    Text(result.code.split('').join('·'),
-                        textDirection: TextDirection.ltr,
-                        style: t.titleLarge?.copyWith(fontWeight: FontWeight.w800, color: AppColors.navy)),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(context.tr(result == null ? 'riasec.homeText' : 'riasec.homeDoneText'), style: t.bodyMedium),
-              const SizedBox(height: 12),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: FilledButton.tonalIcon(
-                  onPressed: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => RiasecScreen(startTest: result == null)),
-                  ),
-                  icon: Icon(result == null ? Icons.play_arrow_rounded : Icons.insights_rounded),
-                  label: Text(context.tr(result == null ? 'riasec.homeStart' : 'riasec.homeSee')),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
 }

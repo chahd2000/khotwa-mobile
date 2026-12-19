@@ -12,6 +12,9 @@ import '../../models/enums.dart';
 import '../../models/profile.dart';
 import '../../state/app_state.dart';
 import '../orientation/orientation_entry.dart';
+import '../orientation/orientation_screen.dart';
+import '../resources/resources_screen.dart';
+import '../../services/riasec_service.dart';
 import '../shell/main_shell.dart';
 import '../shell/page_header.dart';
 import 'choices_screen.dart';
@@ -89,6 +92,13 @@ class ProfileScreen extends StatelessWidget {
                               Wrap(spacing: 6, runSpacing: 6, children: [
                                 _GlassPill(context.tr(student.status.labelKey)),
                                 _GlassPill(academicLine(context, student.profile)),
+                                // Code RIASEC, s'il a fait le test.
+                                FutureBuilder<RiasecResult?>(
+                                  future: state.riasec?.latest().catchError((_) => null) ?? Future.value(null),
+                                  builder: (context, snap) => snap.data == null
+                                      ? const SizedBox.shrink()
+                                      : _GlassPill('RIASEC ${snap.data!.code}'),
+                                ),
                               ]),
                             ],
                           ),
@@ -125,6 +135,10 @@ class ProfileScreen extends StatelessWidget {
                       label: context.tr('profile.orientation'),
                       onTap: () => openOrientation(context)),
                   _Row(
+                      icon: Icons.school_outlined,
+                      label: context.tr('profile.specialties'),
+                      onTap: () => open(const OrientationScreen())),
+                  _Row(
                       icon: Icons.format_list_numbered_rounded,
                       label: context.tr('profile.choices'),
                       onTap: () => open(const ChoicesScreen())),
@@ -134,6 +148,10 @@ class ProfileScreen extends StatelessWidget {
                     label: context.tr('profile.saved'),
                     onTap: () => open(const FavoritesScreen())),
                 _Row(icon: Icons.psychology_outlined, label: context.tr('profile.riasec'), onTap: () => open(const RiasecScreen())),
+                _Row(
+                    icon: Icons.travel_explore_rounded,
+                    label: context.tr('profile.resources'),
+                    onTap: () => open(const ResourcesScreen())),
               ]),
               _Group(children: [
                 _Row(

@@ -144,9 +144,13 @@ class Specialty {
 }
 
 class SpecialtyFilter {
-  const SpecialtyFilter({required this.domainCode, this.region, this.city, this.chance});
+  const SpecialtyFilter({this.domainCode, this.region, this.city, this.chance, this.query = ''});
 
-  final String domainCode;
+  /// Domaine, ou null pour toutes les spécialités du statut.
+  final String? domainCode;
+
+  /// Texte recherché dans le nom de la spécialité, de l'établissement ou de la ville.
+  final String query;
 
   /// Identifiant du gouvernorat, ou null pour tous.
   final String? region;
@@ -159,12 +163,16 @@ class SpecialtyFilter {
     String? region,
     String? city,
     AdmissionChance? chance,
+    String? query,
+    String? domainCode,
+    bool clearDomain = false,
     bool clearRegion = false,
     bool clearCity = false,
     bool clearChance = false,
   }) =>
       SpecialtyFilter(
-        domainCode: domainCode,
+        domainCode: clearDomain ? null : (domainCode ?? this.domainCode),
+        query: query ?? this.query,
         region: clearRegion ? null : (region ?? this.region),
         city: clearCity ? null : (city ?? this.city),
         chance: clearChance ? null : (chance ?? this.chance),

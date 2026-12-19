@@ -133,7 +133,7 @@ const STOPWORDS = new Set(
   ("je j tu il on nous vous le la les l un une des de du d au aux a et ou en dans pour par sur avec est c ce ca " +
     "quel quelle quels quelles qui que quoi comment combien moi mon ma mes ton ta tes veux voudrais voulais " +
     "savoir connaitre donne donner dis dire montre svp stp merci please s il plait bien aussi encore " +
-    "ecole licence faculte fac institut superieure superieur nationale national sciences science " +
+    "ecole faculte fac institut superieure superieur nationale national sciences science " +
     "شنوه شنيه شني اشنوه اشنيه قداش كيفاش علاش انا نحب نحبو عطيني قلي متاع متاعي في من على و هو هي يا " +
     "باش كان برشا معهد كليه مدرسه عليا وطنيه").split(" ").map(stripArabicArticle),
 );
@@ -244,4 +244,22 @@ export function rankSpecialties(words: string[], specs: SearchableSpecialty[], a
   const best = Math.max(0, ...score.values());
   if (best === 0) return [];
   return specs.filter((s) => score.get(s.id) === best).map((s) => s.id);
+}
+
+/**
+ * Trouve les spécialités dont parle la question.
+ * Cas spécial : « licence math » → « math » n'est pas la section du Bac de
+ * l'étudiant mais le sujet de la licence. Si ajouter les mots de section
+ * rend la recherche plus précise, on les utilise (et on oublie la section).
+ */
+export function findSpecialties(u: Understanding, specs: SearchableSpecialty[], aliases: Alias[]): string[] {
+  const found = rankSpecialties(u.searchTokens, specs, aliases);
+  if (u.sectionTokens.length && (found.length || u.qtype || u.intentHits.orientation)) {
+    const precise = rankSpecialties([...u.searchTokens, ...u.sectionTokens], specs, aliases);
+    if (precise.length && (found.length === 0 || precise.length < found.length)) {
+      u.section = undefined;
+      return precise;
+    }
+  }
+  return found;
 }

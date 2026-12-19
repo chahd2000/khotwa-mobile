@@ -7,6 +7,8 @@
 // Appel depuis l'app :  supabase.functions.invoke('riasec-score', { answers })
 // Entrée  : { "answers": [ { "question_id": 1, "score": 4 }, … ] }  (score 1 à 5)
 // Sortie  : { code, scores, recommended_domains, recommended_specialties }
+//   Chaque domaine proposé indique les lettres du code qu'il partage
+//   (matched_letters) : l'app s'en sert pour expliquer le « pourquoi ».
 // =====================================================================
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -58,11 +60,21 @@ Deno.serve(async (req) => {
     }
   }
 
-  // 3. Les questions viennent de la base : on sait ainsi à quel profil
-  //    appartient chaque question (et qu'elles ont toutes une réponse).
+  // 3. Bac ou Prépa ? (table profiles). Chaque public a sa version du test
+  //    et ses propres domaines.
+  const { data: profile } = await supabase
+    .from("profiles")
+    .select("status")
+    .eq("id", user.id)
+    .maybeSingle();
+  const target = profile?.status === "PREPA" ? "PREPA" : "BAC";
+
+  //    Les questions de cette version viennent de la base : on sait ainsi à
+  //    quel profil appartient chaque question (et qu'elles ont toutes une réponse).
   const { data: questions, error: qError } = await supabase
     .from("riasec_questions")
-    .select("id, dimension");
+    .select("id, dimension")
+    .eq("audience", target);
   if (qError) return reply({ error: qError.message }, 500);
 
   const dimensionOf = new Map<number, Dimension>();
@@ -97,26 +109,12 @@ Deno.serve(async (req) => {
     .slice(0, 3);
   const code = top.join("");
 
-  // 5. Enregistrer le résultat (table riasec_attempts, réservée à l'étudiant).
-  const { error: saveError } = await supabase
-    .from("riasec_attempts")
-    .insert({ user_id: user.id, code, scores, answers });
-  if (saveError) return reply({ error: saveError.message }, 500);
-
-  // 6. Recommandations. On regarde si l'étudiant est au Bac ou en Prépa
-  //    (table profiles) pour proposer les bons domaines.
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("status")
-    .eq("id", user.id)
-    .maybeSingle();
-  const target = profile?.status === "PREPA" ? "PREPA" : "BAC";
-
+  // 5. Recommandations.
   // Domaines qui partagent au moins une lettre du code.
   // Poids : 3 points pour la 1re lettre, 2 pour la 2e, 1 pour la 3e.
   const { data: domains } = await supabase
     .from("domains")
-    .select("code, name, riasec_codes")
+    .select("code, name, description, riasec_codes")
     .eq("target", target)
     .overlaps("riasec_codes", top);
 
@@ -124,6 +122,9 @@ Deno.serve(async (req) => {
     .map((d) => ({
       code: d.code as string,
       name: d.name,
+      description: d.description,
+      // Les lettres du code de l'étudiant que ce domaine demande aussi.
+      matched_letters: top.filter((letter) => (d.riasec_codes as string[]).includes(letter)),
       match: top.reduce((sum, letter, i) => sum + ((d.riasec_codes as string[]).includes(letter) ? 3 - i : 0), 0),
     }))
     .sort((a, b) => b.match - a.match)
@@ -139,10 +140,23 @@ Deno.serve(async (req) => {
     .order("sort")
     .limit(8);
 
-  return reply({
+  const result = {
     code,
     scores,
     recommended_domains: ranked,
     recommended_specialties: specialties ?? [],
+  };
+
+  // 6. Enregistrer le résultat complet (table riasec_attempts, réservée à
+  //    l'étudiant) : il le retrouve en rouvrant l'app.
+  const { error: saveError } = await supabase.from("riasec_attempts").insert({
+    user_id: user.id,
+    code,
+    scores,
+    answers,
+    recommendations: { domains: result.recommended_domains, specialties: result.recommended_specialties },
   });
+  if (saveError) return reply({ error: saveError.message }, 500);
+
+  return reply(result);
 });

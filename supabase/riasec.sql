@@ -192,3 +192,15 @@ update public.domains set riasec_codes = v.codes from (values
   ('prepa-mec', array['R', 'I'])
 ) as v(id, codes)
 where public.domains.id = v.id;
+
+-- ---------------------------------------------------------------------
+-- v3 : test plus court — 18 questions par version (3 par profil).
+-- Les autres sont mises de côté (active = false), pas supprimées :
+-- l'équipe peut en réactiver une dans le Table Editor (colonne active).
+-- ---------------------------------------------------------------------
+alter table public.riasec_questions add column if not exists active boolean not null default true;
+update public.riasec_questions set active = true;
+update public.riasec_questions set active = false where id in (
+  19, 25, 8, 20, 15, 21, 4, 22, 17, 29, 18, 24,
+  119, 125, 120, 126, 121, 127, 104, 128, 123, 129, 118, 130
+);

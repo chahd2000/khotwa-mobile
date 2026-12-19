@@ -106,7 +106,7 @@ class _RiasecScreenState extends State<RiasecScreen> {
     if (next != null) {
       setState(() => _index = next);
     } else {
-      await _submit(); // les 30 réponses sont là
+      await _submit(); // toutes les réponses sont là
     }
   }
 

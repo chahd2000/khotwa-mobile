@@ -153,6 +153,7 @@ class RiasecService {
         .from('riasec_questions')
         .select()
         .eq('audience', audienceFor(status))
+        .eq('active', true) // questions mises de côté par l'équipe : pas affichées
         .order('sort');
     return [for (final r in rows) RiasecQuestion.fromRow(r)];
   }

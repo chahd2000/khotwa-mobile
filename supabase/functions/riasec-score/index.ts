@@ -84,15 +84,24 @@ Deno.serve(async (req) => {
 
   const { data: questions, error: qError } = await supabase
     .from("riasec_questions")
-    .select("id, dimension")
+    .select("id, dimension, active")
     .eq("audience", first.audience);
   if (qError) return reply({ error: qError.message }, 500);
 
+  // Seules les questions actives comptent (colonne active : l'équipe peut
+  // mettre une question de côté dans le Table Editor sans la supprimer).
   const dimensionOf = new Map<number, Dimension>();
-  for (const q of questions) dimensionOf.set(q.id, q.dimension as Dimension);
+  for (const q of questions) {
+    if (q.active) dimensionOf.set(q.id, q.dimension as Dimension);
+  }
+  const known = new Set(questions.map((q) => q.id));
+  const unknown = answers.find((a) => !known.has(a.question_id));
+  if (unknown) return reply({ error: `Question inconnue : ${unknown.question_id}` }, 400);
+  // Une réponse à une question mise de côté (ancienne version de l'app) est ignorée.
+  answers = answers.filter((a) => dimensionOf.has(a.question_id));
 
   const answered = new Set(answers.map((a) => a.question_id));
-  if (answered.size !== dimensionOf.size || ![...answered].every((id) => dimensionOf.has(id))) {
+  if (answered.size !== dimensionOf.size || answers.length !== answered.size) {
     return reply({
       error: `Il faut répondre une fois à chacune des ${dimensionOf.size} questions (reçu : ${answered.size})`,
     }, 400);

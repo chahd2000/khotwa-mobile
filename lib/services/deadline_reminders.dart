@@ -44,9 +44,9 @@ class DeadlineReminders {
         (n.id * 10 + 1, DateTime(d.year, d.month, d.day - 1, hour), 'reminder.tomorrow'),
         (n.id * 10 + 2, DateTime(d.year, d.month, d.day, hour), 'reminder.today'),
       ];
-      for (final (id, when, key) in reminders) {
-        if (!when.isAfter(now)) continue;
-        await scheduler.schedule(id: id, title: translate(lang, key), body: title, when: when);
+      for (final (id, at, key) in reminders) {
+        if (!at.isAfter(now)) continue;
+        await scheduler.schedule(id: id, title: translate(lang, key), body: title, when: at);
         count++;
       }
     }

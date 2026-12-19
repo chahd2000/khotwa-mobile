@@ -16,6 +16,7 @@ import '../services/chat_service.dart';
 import '../services/deadline_reminders.dart';
 import '../services/phone_notifications.dart';
 import '../services/resource_service.dart';
+import '../services/reward_service.dart';
 import '../services/content_service.dart';
 import '../services/document_vault_service.dart';
 import '../services/email_service.dart';
@@ -192,6 +193,37 @@ class AppState extends ChangeNotifier {
   }
 
   late KeyValueStore _store;
+
+  /// Points et badges.
+  late RewardService rewards;
+
+  /// Donne les points des actions déjà faites (une seule fois chacune) :
+  /// test RIASEC, dossiers de papiers complets, actualité sauvegardée,
+  /// question à l'assistant. Renvoie les récompenses nouvellement gagnées.
+  Future<List<String>> checkRewards() async {
+    final s = student;
+    if (s == null) return const [];
+    final got = <String>[];
+    Future<void> give(String key, int points, bool done) async {
+      if (done && await rewards.award(s, key, points)) got.add(key);
+    }
+
+    try {
+      final checked = await vault.checkedPapers(s);
+      for (final c in vault.getCategories()) {
+        await give('dossier_${c.id}', RewardService.dossierPoints, vault.categoryProgress(c, checked).complete);
+      }
+      await give('news_saved', RewardService.newsSavedPoints, (await content.favorites(s)).isNotEmpty);
+      final r = riasec;
+      if (r != null) await give('riasec', RewardService.riasecPoints, await r.latest() != null);
+      final c = chat;
+      if (c != null) await give('chat', RewardService.chatPoints, (await c.history()).any((m) => m.fromUser));
+    } catch (e) {
+      debugPrint('Récompenses non vérifiées : $e');
+    }
+    if (got.isNotEmpty) refresh();
+    return got;
+  }
   static const _cacheKey = 'kh_content_cache';
 
   /// Branche un nouveau contenu : les services sont recréés avec lui.
@@ -200,6 +232,7 @@ class AppState extends ChangeNotifier {
     content = ContentService(db: db, news: c.news, articles: c.articles);
     vault = DocumentVaultService(db: db, categories: c.documents);
     notifications = NotificationService(db: db, content: content);
+    rewards = RewardService(db: db);
     profiles = ProfileService(db: db, content: content, vault: vault, help: c.help);
     search = SpecialtySearchService(
       specialties: c.specialties,

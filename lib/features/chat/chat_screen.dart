@@ -7,6 +7,7 @@ import '../../core/widgets/common.dart';
 import '../../l10n/strings.dart';
 import '../../services/chat_service.dart';
 import '../../state/app_state.dart';
+import '../profile/points_screen.dart';
 
 /// Discussion avec l'assistant de Khotwa.
 ///
@@ -69,6 +70,7 @@ class _ChatScreenState extends State<ChatScreen> {
     try {
       final answer = await _service.send(message, context.lang);
       if (mounted) setState(() => _messages.add(answer));
+      if (mounted) celebrateRewards(context); // +10 points à la première question
     } catch (_) {
       if (mounted) setState(() => _messages.add(ChatMessage(fromUser: false, text: context.tr('chat.error'))));
     } finally {

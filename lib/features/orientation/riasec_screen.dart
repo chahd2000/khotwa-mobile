@@ -8,6 +8,7 @@ import '../../models/enums.dart';
 import '../../services/riasec_service.dart';
 import '../../state/app_state.dart';
 import 'specialties_screen.dart';
+import '../profile/points_screen.dart';
 
 /// Test d'orientation RIASEC (Holland).
 ///
@@ -138,6 +139,7 @@ class _RiasecScreenState extends State<RiasecScreen> {
         _testing = false;
       });
       _state.refresh(); // l'accueil affiche le nouveau code
+      celebrateRewards(context); // +30 points la première fois
     } on RiasecException catch (e) {
       if (mounted) setState(() => _error = '${context.tr('riasec.refused')} ${e.message}');
     } catch (_) {

@@ -13,6 +13,7 @@ import '../../models/profile.dart';
 import '../../state/app_state.dart';
 import '../orientation/orientation_entry.dart';
 import '../resources/resources_screen.dart';
+import '../../services/reward_service.dart';
 import '../../services/riasec_service.dart';
 import '../shell/main_shell.dart';
 import '../shell/page_header.dart';
@@ -20,6 +21,8 @@ import 'choices_screen.dart';
 import 'edit_academic_screen.dart';
 import 'favorites_screen.dart';
 import 'help_screen.dart';
+import 'points_screen.dart';
+import 'read_tips_screen.dart';
 import 'settings_screen.dart';
 
 /// Profil : résumé, raccourcis, paramètres, aide, déconnexion.
@@ -107,13 +110,25 @@ class ProfileScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     Row(
                       children: [
-                        _Stat(value: '${student.points}', label: context.tr('profile.points'), icon: Icons.star_rounded),
+                        // Points → niveau et badges.
+                        _Stat(
+                          value: '${student.points}',
+                          label: '${RewardService.levelFor(student.points).emoji} ${context.tr('profile.points')}',
+                          icon: Icons.star_rounded,
+                          onTap: () => open(PointsScreen(goToTab: MainShell.of(context).goTo)),
+                        ),
+                        // Conseils lus → la liste des conseils lus (ou l'onglet Conseils s'il n'y en a aucun).
                         _Stat(
                           value: p == null ? '–' : '${p.articlesRead}/${p.articlesTotal}',
                           label: context.tr('profile.tipsRead'),
                           icon: Icons.menu_book_rounded,
+                          onTap: () => (p?.articlesRead ?? 0) == 0
+                              ? MainShell.of(context).goTo(MainShellState.tips)
+                              : open(ReadTipsScreen(openAllTips: () => MainShell.of(context).goTo(MainShellState.tips))),
                         ),
+                        // Papiers prêts → l'onglet Documents (avancement de chaque dossier).
                         _Stat(
+                          onTap: () => MainShell.of(context).goTo(MainShellState.documents),
                           value: p == null ? '–' : '${p.documentsPercent}%',
                           label: context.tr('profile.docsReady'),
                           icon: Icons.folder_rounded,
@@ -199,18 +214,25 @@ class _GlassPill extends StatelessWidget {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.value, required this.label, required this.icon});
+  const _Stat({required this.value, required this.label, required this.icon, required this.onTap});
 
   final String value;
   final String label;
   final IconData icon;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) => Expanded(
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 4),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Material(
+            color: const Color(0x1FFFFFFF),
+            borderRadius: BorderRadius.circular(16),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onTap,
+              child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
-          decoration: BoxDecoration(color: const Color(0x1FFFFFFF), borderRadius: BorderRadius.circular(16)),
           child: Column(
             children: [
               Icon(icon, color: Colors.white, size: 18),
@@ -223,6 +245,9 @@ class _Stat extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(fontSize: 11.5, color: Color(0xCCFFFFFF))),
             ],
+          ),
+              ),
+            ),
           ),
         ),
       );

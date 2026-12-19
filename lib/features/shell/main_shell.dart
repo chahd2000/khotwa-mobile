@@ -37,7 +37,9 @@ class MainShellState extends State<MainShell> {
     // À l'ouverture : reprogrammer les rappels des actualités sauvegardées
     // (utile après une réinstallation ou une connexion sur un autre téléphone).
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) context.read<AppState>().syncReminders(context.lang);
+      if (!mounted) return;
+      context.read<AppState>().syncReminders(context.lang);
+      context.read<AppState>().checkRewards();
     });
   }
 

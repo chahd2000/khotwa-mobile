@@ -167,6 +167,7 @@ class LocalDatabase {
   static const _attempts = 'kh_attempts_';
   static const _choices = 'kh_choices_';
   static const _favorites = 'kh_favorites_';
+  static const _rewards = 'kh_rewards_';
 
   static const _perStudentKeys = [
     _articleReads,
@@ -176,6 +177,7 @@ class LocalDatabase {
     _attempts,
     _choices,
     _favorites,
+    _rewards,
   ];
 
   /// ArticleRead : identifiant de l'article → date de lecture.
@@ -240,6 +242,15 @@ class LocalDatabase {
 
   Future<void> saveFavorites(String studentId, Set<int> ids) =>
       _user.writeJson('$_favorites$studentId', ids.toList());
+
+  /// Récompenses déjà gagnées (voir RewardService).
+  Future<Set<String>> rewards(String studentId) async {
+    final raw = await _user.readJson('$_rewards$studentId') as List? ?? const [];
+    return raw.cast<String>().toSet();
+  }
+
+  Future<void> saveRewards(String studentId, Set<String> keys) =>
+      _user.writeJson('$_rewards$studentId', keys.toList());
 
 
 }

@@ -6,6 +6,7 @@ import '../../core/widgets/common.dart';
 import '../../core/widgets/source_card.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
+import '../profile/points_screen.dart';
 
 /// Liste des pièces d'un dossier, à cocher, avec les infos administratives.
 class ChecklistScreen extends StatelessWidget {
@@ -80,6 +81,8 @@ class ChecklistScreen extends StatelessWidget {
                             );
                             if (after.complete && context.mounted) {
                               showToast(context, context.tr('docs.ready'), icon: Icons.celebration_rounded);
+                              await Future<void>.delayed(const Duration(milliseconds: 1800));
+                              if (context.mounted) await celebrateRewards(context); // +20 points par dossier complet
                             }
                           },
                           title: Text(

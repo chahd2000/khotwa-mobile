@@ -8,6 +8,7 @@ import '../../core/widgets/source_card.dart';
 import '../../l10n/strings.dart';
 import '../../models/content.dart';
 import '../../state/app_state.dart';
+import '../profile/points_screen.dart';
 
 /// Détail d'une actualité, avec lien vers la source officielle.
 class NewsDetailScreen extends StatelessWidget {
@@ -27,6 +28,7 @@ class NewsDetailScreen extends StatelessWidget {
         icon: added ? Icons.bookmark_added_rounded : Icons.bookmark_remove_rounded);
     if (remind) await state.reminders?.scheduler.requestPermission().catchError((_) {});
     await state.syncReminders(lang);
+    if (added && context.mounted) await celebrateRewards(context); // +10 points la première fois
   }
 
   @override

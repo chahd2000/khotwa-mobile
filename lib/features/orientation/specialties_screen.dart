@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/content_refresh.dart';
 import '../../core/widgets/source_card.dart';
 import '../../models/enums.dart';
 import '../../models/reference.dart';
@@ -62,7 +63,9 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
           builder: (context, snap) {
             final choices = snap.data ?? const <String>[];
             final max = state.profiles.maxChoices(student.status);
-            return ListView(
+            return ContentRefresh(
+              child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.all(18),
               children: [
                 KCard(
@@ -164,6 +167,7 @@ class _SpecialtiesScreenState extends State<SpecialtiesScreen> {
                 ),
                 ExampleNote(context.tr('spec.note')),
               ],
+            ),
             );
           },
         ),

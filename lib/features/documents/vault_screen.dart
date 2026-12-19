@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/content_refresh.dart';
 import '../../l10n/strings.dart';
 import '../../state/app_state.dart';
 import '../shell/main_shell.dart';
@@ -25,7 +26,9 @@ class VaultScreen extends StatelessWidget {
           final checked = snap.data ?? const <int>{};
           final overall = state.vault.overallProgress(checked);
           final pct = (overall.percent() * 100).round();
-          return ListView(
+          return ContentRefresh(
+              child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(20, 16, 20, kTabBarSpace),
             children: [
               PageHeader(title: context.tr('docs.title'), subtitle: context.tr('docs.subtitle')),
@@ -112,7 +115,8 @@ class VaultScreen extends StatelessWidget {
                 }),
               ExampleNote(context.tr('docs.note')),
             ],
-          );
+          ),
+            );
         },
       ),
     );

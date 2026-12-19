@@ -160,6 +160,10 @@ class ProfileScreen extends StatelessWidget {
                 child: Text(context.tr(state.isCloud ? 'profile.cloud' : 'profile.local'),
                     style: Theme.of(context).textTheme.bodySmall),
               ),
+              Center(
+                child: Text(context.tr('content.${state.contentSource.name}'),
+                    style: Theme.of(context).textTheme.bodySmall),
+              ),
             ],
           );
         },

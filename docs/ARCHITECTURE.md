@@ -62,7 +62,9 @@ Les diagrammes de classes d'origine sont dans [docs/uml/](uml/).
 | Séquence UML | Où elle est codée |
 |---|---|
 | Inscription avec code (1/3 → 3/3) | `SignUpScreen` → `AuthService.requestSignUp` → `VerifyCodeScreen` → `AuthService.verifyCode` |
-| Connexion avec code | `LoginScreen` → `requestLogin` → `VerifyCodeScreen` → `verifyCode(LOGIN)` |
+| Connexion | `LoginScreen` → `signIn` (e-mail + mot de passe, sans code) |
+| Mot de passe oublié | `ForgotPasswordScreen` → `requestPasswordReset` → `resetPassword(code, nouveau mot de passe)` |
+| Contenu en direct | `AppState.reloadContent` → `RemoteCatalog.fetch` (tables de `supabase/content.sql`) |
 | Accueil et notifications | `HomeScreen`, `PageHeader` (pastille), `showNotificationsSheet` (tout marquer lu) |
 | Actualités | `NewsScreen` (`getNews` : urgentes d'abord) → `NewsDetailScreen` (source) |
 | Conseils, marquer comme lu | `TipsScreen` → `ArticleScreen` → `ContentService.markAsRead` (une seule fois, + points) |

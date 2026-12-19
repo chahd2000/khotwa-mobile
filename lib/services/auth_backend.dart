@@ -3,6 +3,18 @@ import '../models/auth_models.dart';
 import '../models/enums.dart';
 import 'auth_service.dart';
 
+/// Résultat d'une connexion : soit l'étudiant est connecté, soit son compte
+/// n'a jamais été confirmé et un code d'inscription vient de lui être envoyé.
+class LoginResult {
+  const LoginResult.signedIn(Student this.student) : needsSignupCode = false;
+  const LoginResult.needsCode()
+      : student = null,
+        needsSignupCode = true;
+
+  final Student? student;
+  final bool needsSignupCode;
+}
+
 /// Ce que l'application attend d'un back-end d'authentification.
 ///
 /// Deux versions existent :
@@ -14,16 +26,21 @@ abstract class AuthBackend {
   /// Vrai pour le back-end en ligne (Supabase).
   bool get isCloud;
 
-  /// Inscription : garde les données en attente et envoie un code.
+  /// Inscription : garde les données en attente et envoie un code par e-mail.
+  /// C'est le SEUL moment où un code est envoyé (avec le mot de passe oublié).
   Future<void> requestSignUp(SignUpData data);
 
-  /// Connexion : vérifie e-mail + mot de passe puis envoie un code.
-  /// Renvoie l'usage du code envoyé : [CodePurpose.login] en général,
-  /// [CodePurpose.signup] si le compte n'avait jamais été confirmé.
-  Future<CodePurpose> requestLogin(String email, String password);
+  /// Connexion : e-mail + mot de passe, sans code.
+  Future<LoginResult> signIn(String email, String password);
 
-  /// Vérifie le code et renvoie l'étudiant connecté.
+  /// Inscription : vérifie le code et renvoie l'étudiant connecté.
   Future<Student> verifyCode(String email, String code, CodePurpose purpose);
+
+  /// Mot de passe oublié : envoie un code à l'adresse.
+  Future<void> requestPasswordReset(String email);
+
+  /// Mot de passe oublié : code + nouveau mot de passe, puis connexion.
+  Future<Student> resetPassword(String email, String code, String newPassword);
 
   Future<void> resendCode(String email, CodePurpose purpose);
 
@@ -50,17 +67,30 @@ class LocalAuthBackend implements AuthBackend {
   Future<void> requestSignUp(SignUpData data) => auth.requestSignUp(data);
 
   @override
-  Future<CodePurpose> requestLogin(String email, String password) async {
-    await auth.requestLogin(email, password);
-    return CodePurpose.login;
+  Future<LoginResult> signIn(String email, String password) async {
+    _session = await auth.login(normalizeEmail(email), password);
+    return LoginResult.signedIn(await _student());
+  }
+
+  @override
+  Future<void> requestPasswordReset(String email) => auth.requestPasswordReset(normalizeEmail(email));
+
+  @override
+  Future<Student> resetPassword(String email, String code, String newPassword) async {
+    _session = await auth.resetPassword(normalizeEmail(email), code, newPassword);
+    return _student();
+  }
+
+  Future<Student> _student() async {
+    final s = await db.studentById(_session!.studentId);
+    if (s == null) throw const AuthException('err.login');
+    return s;
   }
 
   @override
   Future<Student> verifyCode(String email, String code, CodePurpose purpose) async {
     _session = await auth.verifyCode(email, code, purpose);
-    final s = await db.studentById(_session!.studentId);
-    if (s == null) throw const AuthException('err.login');
-    return s;
+    return _student();
   }
 
   @override

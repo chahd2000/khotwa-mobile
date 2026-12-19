@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/content_refresh.dart';
 import '../../l10n/labels.dart';
 import '../../l10n/strings.dart';
 import '../../models/content.dart';
@@ -37,7 +38,9 @@ class _TipsScreenState extends State<TipsScreen> {
         builder: (context, snap) {
           final read = snap.data ?? const <int, DateTime>{};
           final total = state.catalog.articles.length;
-          return ListView(
+          return ContentRefresh(
+              child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(20, 16, 20, kTabBarSpace),
             children: [
               PageHeader(title: context.tr('tips.title'), subtitle: context.tr('tips.subtitle')),
@@ -91,7 +94,8 @@ class _TipsScreenState extends State<TipsScreen> {
               const SizedBox(height: 12),
               for (final a in articles) _ArticleTile(article: a, read: read.containsKey(a.id)),
             ],
-          );
+          ),
+            );
         },
       ),
     );

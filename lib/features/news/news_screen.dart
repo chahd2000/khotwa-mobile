@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/content_refresh.dart';
 import '../../l10n/l10n_text.dart';
 import '../../l10n/strings.dart';
 import '../../models/content.dart';
@@ -58,7 +59,9 @@ class _NewsScreenState extends State<NewsScreen> {
         future: state.content.favorites(student),
         builder: (context, snap) {
           final favs = snap.data ?? const <int>{};
-          return ListView(
+          return ContentRefresh(
+            child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(20, 16, 20, kTabBarSpace),
             children: [
               PageHeader(title: context.tr('news.title'), subtitle: context.tr('news.subtitle')),
@@ -113,6 +116,7 @@ class _NewsScreenState extends State<NewsScreen> {
               for (final n in list) NewsCard(item: n, favorite: favs.contains(n.id)),
               ExampleNote(context.tr('news.note')),
             ],
+            ),
           );
         },
       ),

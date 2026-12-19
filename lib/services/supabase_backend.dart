@@ -17,8 +17,9 @@ import 'auth_service.dart';
 /// - **Code par e-mail** : Supabase envoie un vrai e-mail avec un code à
 ///   6 chiffres ({{ .Token }} dans les modèles d'e-mail). Inscription : le
 ///   compte reste « non confirmé » jusqu'au code (PendingRegistration).
-///   Connexion : après le mot de passe, la session est fermée et un nouveau
-///   code est envoyé ; seule la validation du code ouvre la session.
+///   Connexion : e-mail + mot de passe seulement, sans code.
+///   Mot de passe oublié : un code (modèle « Reset Password ») puis le
+///   nouveau mot de passe.
 /// - **Données** : table `profiles` (un profil par étudiant) et table
 ///   `user_kv` (lectures, cases cochées, choix…), protégées par RLS :
 ///   chaque étudiant ne voit que ses propres lignes.
@@ -35,7 +36,11 @@ class SupabaseAuthBackend implements AuthBackend {
 
   String _attemptKey(String email, CodePurpose p) => '${normalizeEmail(email)}|${p.code}';
 
-  sb.OtpType _otpType(CodePurpose p) => p == CodePurpose.signup ? sb.OtpType.signup : sb.OtpType.email;
+  sb.OtpType _otpType(CodePurpose p) => switch (p) {
+        CodePurpose.signup => sb.OtpType.signup,
+        CodePurpose.reset => sb.OtpType.recovery,
+        CodePurpose.login => sb.OtpType.email,
+      };
 
   /// Traduit une erreur Supabase en clé de message.
   AuthException _map(Object e) {
@@ -92,11 +97,14 @@ class SupabaseAuthBackend implements AuthBackend {
     }
   }
 
+  /// Connexion : e-mail + mot de passe, vérifiés par Supabase Auth.
   @override
-  Future<CodePurpose> requestLogin(String email, String password) async {
+  Future<LoginResult> signIn(String email, String password) async {
     final e = normalizeEmail(email);
+    final sb.User? user;
     try {
-      await client.auth.signInWithPassword(email: e, password: password);
+      final res = await client.auth.signInWithPassword(email: e, password: password);
+      user = res.user;
     } on sb.AuthException catch (err) {
       final m = err.message.toLowerCase();
       if (err.code == 'email_not_confirmed' || m.contains('not confirmed')) {
@@ -105,21 +113,47 @@ class SupabaseAuthBackend implements AuthBackend {
           await client.auth.resend(type: sb.OtpType.signup, email: e);
         } catch (_) {}
         _attempts.remove(_attemptKey(e, CodePurpose.signup));
-        return CodePurpose.signup;
+        return const LoginResult.needsCode();
       }
       throw _map(err);
     } catch (err) {
       throw _map(err);
     }
+    if (user == null) throw const AuthException(AuthService.genericLoginError);
     try {
-      // Mot de passe correct : on ferme cette session et on exige un code.
-      await client.auth.signOut();
-      await client.auth.signInWithOtp(email: e, shouldCreateUser: false);
-      _attempts.remove(_attemptKey(e, CodePurpose.login));
-      return CodePurpose.login;
+      return LoginResult.signedIn(await _loadOrCreateProfile(user));
     } catch (err) {
       throw _map(err);
     }
+  }
+
+  /// Mot de passe oublié : Supabase envoie un code de récupération.
+  @override
+  Future<void> requestPasswordReset(String email) async {
+    final e = normalizeEmail(email);
+    final error = AuthService.validateEmail(e);
+    if (error != null) throw AuthException(error);
+    try {
+      await client.auth.resetPasswordForEmail(e);
+      _attempts.remove(_attemptKey(e, CodePurpose.reset));
+    } catch (err) {
+      throw _map(err);
+    }
+  }
+
+  /// Vérifie le code de récupération, enregistre le nouveau mot de passe
+  /// et ouvre la session.
+  @override
+  Future<Student> resetPassword(String email, String code, String newPassword) async {
+    final error = AuthService.validatePassword(newPassword);
+    if (error != null) throw AuthException(error);
+    final student = await verifyCode(email, code, CodePurpose.reset);
+    try {
+      await client.auth.updateUser(sb.UserAttributes(password: newPassword));
+    } catch (err) {
+      throw _map(err);
+    }
+    return student;
   }
 
   @override
@@ -156,10 +190,13 @@ class SupabaseAuthBackend implements AuthBackend {
   Future<void> resendCode(String email, CodePurpose purpose) async {
     final e = normalizeEmail(email);
     try {
-      if (purpose == CodePurpose.signup) {
-        await client.auth.resend(type: sb.OtpType.signup, email: e);
-      } else {
-        await client.auth.signInWithOtp(email: e, shouldCreateUser: false);
+      switch (purpose) {
+        case CodePurpose.signup:
+          await client.auth.resend(type: sb.OtpType.signup, email: e);
+        case CodePurpose.reset:
+          await client.auth.resetPasswordForEmail(e);
+        case CodePurpose.login:
+          await client.auth.signInWithOtp(email: e, shouldCreateUser: false);
       }
       _attempts.remove(_attemptKey(e, purpose));
     } catch (err) {

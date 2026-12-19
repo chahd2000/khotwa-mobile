@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/common.dart';
+import '../../core/widgets/content_refresh.dart';
 import '../../l10n/labels.dart';
 import '../../l10n/strings.dart';
 import '../../models/enums.dart';
@@ -28,7 +29,9 @@ class HomeScreen extends StatelessWidget {
 
     return SafeArea(
       bottom: false,
-      child: ListView(
+      child: ContentRefresh(
+        child: ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(20, 16, 20, kTabBarSpace),
         children: [
           PageHeader(
@@ -139,6 +142,7 @@ class HomeScreen extends StatelessWidget {
           ),
           if (student.status == StudyStatus.licence) ExampleNote(context.tr('home.licenceNote')),
         ],
+        ),
       ),
     );
   }

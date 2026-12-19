@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' as sb;
 
@@ -5,6 +7,7 @@ import '../core/config/backend_config.dart';
 import '../data/catalog.dart';
 import '../data/key_value_store.dart';
 import '../data/local_database.dart';
+import '../data/remote_catalog.dart';
 import '../models/auth_models.dart';
 import '../services/admission_estimator.dart';
 import '../services/auth_backend.dart';
@@ -20,34 +23,52 @@ import '../services/specialty_search_service.dart';
 import '../services/supabase_backend.dart';
 import '../services/verification_service.dart';
 
-/// État global : back-end, services et étudiant connecté.
+/// D'où vient le contenu affiché (actualités, scores, documents…).
+enum ContentSource {
+  /// Lu à l'instant dans la base Supabase.
+  live,
+
+  /// Dernière copie téléchargée, gardée sur le téléphone (pas d'Internet).
+  cache,
+
+  /// Copie de secours livrée avec l'app (mode local, ou jamais connecté).
+  bundled,
+}
+
+/// État global : back-end, contenu, services et étudiant connecté.
 ///
 /// Les écrans lisent cet objet avec Provider et appellent [refresh] après
 /// une modification pour que tout se redessine.
 class AppState extends ChangeNotifier {
   AppState._({
-    required this.catalog,
     required this.db,
     required this.backend,
-    required this.content,
-    required this.notifications,
-    required this.vault,
-    required this.profiles,
-    required this.search,
+    required this.bundled,
+    this.remote,
     this.devInbox,
     this.cloudStore,
   });
 
-  final Catalog catalog;
   final LocalDatabase db;
 
   /// Supabase (en ligne) ou local (tests, démo hors connexion).
   final AuthBackend backend;
-  final ContentService content;
-  final NotificationService notifications;
-  final DocumentVaultService vault;
-  final ProfileService profiles;
-  final SpecialtySearchService search;
+
+  /// Copie de secours du contenu, livrée dans l'APK.
+  final Catalog bundled;
+
+  /// Lecture du contenu dans Supabase (null en mode local).
+  final RemoteCatalog? remote;
+
+  // Le contenu et les services qui en dépendent : remplacés à chaque
+  // rechargement depuis la base (voir [reloadContent]).
+  late Catalog catalog;
+  late ContentService content;
+  late NotificationService notifications;
+  late DocumentVaultService vault;
+  late ProfileService profiles;
+  late SpecialtySearchService search;
+  ContentSource contentSource = ContentSource.bundled;
   final FGCalculator fg = const FGCalculator();
   final OrientationService orientation = const OrientationService();
 
@@ -74,7 +95,16 @@ class AppState extends ChangeNotifier {
       final cloud = SupabaseAuthBackend(client);
       final kv = SupabaseKvStore(client);
       final db = LocalDatabase(store, userStore: kv, onSaveStudent: cloud.saveProfile);
-      return _build(catalog: catalog, db: db, backend: cloud, cloudStore: kv);
+      final state = await _build(
+        bundled: catalog,
+        db: db,
+        backend: cloud,
+        cloudStore: kv,
+        remote: RemoteCatalog(client),
+        store: store,
+      );
+      await state.reloadContent(notify: false);
+      return state;
     }
     return local(catalog: catalog, store: store);
   }
@@ -85,40 +115,86 @@ class AppState extends ChangeNotifier {
     final mail = email ?? DevInboxEmailService();
     final auth = AuthService(db: db, verification: VerificationService(db: db, email: mail));
     return _build(
-      catalog: catalog,
+      bundled: catalog,
       db: db,
       backend: LocalAuthBackend(auth: auth, db: db),
       devInbox: mail is DevInboxEmailService ? mail : null,
+      store: store,
     );
   }
 
   static Future<AppState> _build({
-    required Catalog catalog,
+    required Catalog bundled,
     required LocalDatabase db,
     required AuthBackend backend,
+    required KeyValueStore store,
+    RemoteCatalog? remote,
     DevInboxEmailService? devInbox,
     SupabaseKvStore? cloudStore,
   }) async {
-    final content = ContentService(db: db, news: catalog.news, articles: catalog.articles);
-    final vault = DocumentVaultService(db: db, categories: catalog.documents);
     final state = AppState._(
-      catalog: catalog,
       db: db,
       backend: backend,
-      content: content,
-      notifications: NotificationService(db: db, content: content),
-      vault: vault,
-      profiles: ProfileService(db: db, content: content, vault: vault, help: catalog.help),
-      search: SpecialtySearchService(
-        specialties: catalog.specialties,
-        bacEstimator: BacAdmissionEstimator(sections: catalog.sections, regions: catalog.regions),
-        prepaEstimator: PrepaAdmissionEstimator(),
-      ),
+      bundled: bundled,
+      remote: remote,
       devInbox: devInbox,
       cloudStore: cloudStore,
     );
+    state._store = store;
+    state._use(bundled);
     state.student = await backend.restore();
     return state;
+  }
+
+  late KeyValueStore _store;
+  static const _cacheKey = 'kh_content_cache';
+
+  /// Branche un nouveau contenu : les services sont recréés avec lui.
+  void _use(Catalog c) {
+    catalog = c;
+    content = ContentService(db: db, news: c.news, articles: c.articles);
+    vault = DocumentVaultService(db: db, categories: c.documents);
+    notifications = NotificationService(db: db, content: content);
+    profiles = ProfileService(db: db, content: content, vault: vault, help: c.help);
+    search = SpecialtySearchService(
+      specialties: c.specialties,
+      bacEstimator: BacAdmissionEstimator(sections: c.sections, regions: c.regions),
+      prepaEstimator: PrepaAdmissionEstimator(),
+    );
+  }
+
+  /// Relit le contenu dans la base Supabase.
+  ///
+  /// 1. Base joignable : on l'affiche et on en garde une copie sur le téléphone.
+  /// 2. Pas d'Internet : on reprend la dernière copie.
+  /// 3. Jamais connecté : on garde la copie livrée avec l'app.
+  /// Renvoie vrai si le contenu vient bien d'être lu en direct.
+  Future<bool> reloadContent({bool notify = true}) async {
+    final remote = this.remote;
+    if (remote == null) return false;
+    try {
+      final fresh = await remote.fetch().timeout(const Duration(seconds: 12));
+      _use(Catalog.fromContent(fresh, bundled: bundled));
+      contentSource = ContentSource.live;
+      await _store.writeJson(_cacheKey, fresh);
+      return true;
+    } catch (e) {
+      debugPrint('Contenu Supabase indisponible : $e');
+      if (contentSource != ContentSource.live) {
+        try {
+          final cached = await _store.readJson(_cacheKey);
+          if (cached is Map) {
+            _use(Catalog.fromContent(Map<String, dynamic>.from(cached), bundled: bundled));
+            contentSource = ContentSource.cache;
+          }
+        } catch (_) {
+          // Copie abîmée : on garde le contenu actuel.
+        }
+      }
+      return false;
+    } finally {
+      if (notify) refresh();
+    }
   }
 
   /// Appelé après la validation du code.

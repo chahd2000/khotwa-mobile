@@ -96,19 +96,48 @@ class AuthService {
     await verification.sendCode(email, CodePurpose.signup);
   }
 
-  /// Étape 1 de la connexion : vérifie les identifiants puis envoie un code.
-  Future<void> requestLogin(String email, String password) async {
+  /// Connexion : e-mail + mot de passe, sans code (le code ne sert qu'à
+  /// l'inscription et au mot de passe oublié).
+  Future<Session> login(String email, String password) async {
     final student = await db.studentByEmail(email);
     if (student == null ||
         !constantTimeEquals(student.passwordHash, hashPassword(password, student.passwordSalt))) {
       throw const AuthException(genericLoginError);
     }
-    await verification.sendCode(student.email, CodePurpose.login);
+    return _openSession(student);
   }
 
-  /// Étape 2 : vérifie le code. Si valide, crée le compte (inscription)
-  /// puis ouvre une session. Sinon lève une [AuthException] explicite.
-  Future<Session> verifyCode(String email, String code, CodePurpose purpose) async {
+  /// Mot de passe oublié, étape 1 : envoie un code si le compte existe.
+  /// Rien ne change à l'écran si l'adresse est inconnue (on ne révèle pas
+  /// quels comptes existent).
+  Future<void> requestPasswordReset(String email) async {
+    final student = await db.studentByEmail(email);
+    if (student != null) await verification.sendCode(student.email, CodePurpose.reset);
+  }
+
+  /// Mot de passe oublié, étape 2 : code + nouveau mot de passe.
+  Future<Session> resetPassword(String email, String code, String newPassword) async {
+    final error = validatePassword(newPassword);
+    if (error != null) throw AuthException(error);
+    await _checkCode(email, code, CodePurpose.reset);
+    final s = await db.studentByEmail(email);
+    if (s == null) throw const AuthException(genericLoginError);
+    final salt = randomToken(random);
+    final updated = Student(
+      id: s.id,
+      fullName: s.fullName,
+      email: s.email,
+      passwordHash: hashPassword(newPassword, salt),
+      passwordSalt: salt,
+      profile: s.profile,
+      createdAt: s.createdAt,
+      points: s.points,
+    );
+    await db.saveStudent(updated);
+    return _openSession(updated);
+  }
+
+  Future<void> _checkCode(String email, String code, CodePurpose purpose) async {
     if (!RegExp('^[0-9]{${AppConfig.codeLength}}\$').hasMatch(code.trim())) {
       throw const AuthException('err.codeFormat', {'n': AppConfig.codeLength});
     }
@@ -123,6 +152,12 @@ class AuthService {
       case VerifyStatus.valid:
         break;
     }
+  }
+
+  /// Inscription, étape 2 : vérifie le code. Si valide, crée le compte
+  /// puis ouvre une session. Sinon lève une [AuthException] explicite.
+  Future<Session> verifyCode(String email, String code, CodePurpose purpose) async {
+    await _checkCode(email, code, purpose);
 
     final Student student;
     if (purpose == CodePurpose.signup) {

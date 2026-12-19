@@ -3,13 +3,15 @@ import 'package:provider/provider.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../l10n/strings.dart';
+import '../../models/enums.dart';
 import '../../services/auth_service.dart';
 import '../../state/app_state.dart';
+import 'forgot_password_screen.dart';
 import 'signup_screen.dart';
 import 'verify_code_screen.dart';
 import 'widgets.dart';
 
-/// Connexion : e-mail + mot de passe, puis code envoyé par e-mail.
+/// Connexion : e-mail + mot de passe (le code e-mail ne sert qu'à l'inscription).
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -44,12 +46,19 @@ class _LoginScreenState extends State<LoginScreen> {
     }
     setState(() => _busy = true);
     try {
-      final purpose = await context.read<AppState>().backend.requestLogin(_email.text, _password.text);
+      final state = context.read<AppState>();
+      final result = await state.backend.signIn(_email.text, _password.text);
       if (!mounted) return;
-      await Navigator.push(
-        context,
-        MaterialPageRoute(builder: (_) => VerifyCodeScreen(email: _email.text.trim(), purpose: purpose)),
-      );
+      if (result.needsSignupCode) {
+        // Compte créé mais jamais confirmé : on termine l'inscription.
+        await Navigator.push(
+          context,
+          MaterialPageRoute(
+              builder: (_) => VerifyCodeScreen(email: _email.text.trim(), purpose: CodePurpose.signup)),
+        );
+      } else {
+        state.signIn(result.student!);
+      }
     } on AuthException catch (e) {
       if (mounted) setState(() => _error = e);
     } finally {
@@ -92,8 +101,18 @@ class _LoginScreenState extends State<LoginScreen> {
                     autofillHints: const [AutofillHints.password],
                     onSubmitted: (_) => _submit(),
                   ),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton(
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => ForgotPasswordScreen(email: _email.text.trim())),
+                      ),
+                      child: Text(context.tr('login.forgot')),
+                    ),
+                  ),
                   FormError(_error == null ? null : context.trError(_error!)),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 12),
                   BusyButton(label: context.tr('login.submit'), busy: _busy, onPressed: _submit),
                   const SizedBox(height: 12),
                   Row(

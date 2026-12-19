@@ -22,7 +22,10 @@ enum StudyStatus {
 
 enum CodePurpose {
   signup('SIGNUP'),
-  login('LOGIN');
+  login('LOGIN'),
+
+  /// Code envoyé pour choisir un nouveau mot de passe.
+  reset('RESET');
 
   const CodePurpose(this.code);
 

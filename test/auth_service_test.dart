@@ -103,27 +103,42 @@ void main() {
     await auth.verifyCode(email, mail.last, CodePurpose.signup);
   });
 
-  test('connexion : erreur générique et nouveau code à chaque fois', () async {
+  test('connexion : erreur générique, et AUCUN code (le code ne sert qu’à l’inscription)', () async {
     await auth.requestSignUp(signUp());
     await auth.verifyCode(email, mail.last, CodePurpose.signup);
 
     await expectLater(
-      auth.requestLogin(email, 'mauvais123'),
+      auth.login(email, 'mauvais123'),
       throwsA(isA<AuthException>().having((e) => e.key, 'key', AuthService.genericLoginError)),
     );
     await expectLater(
-      auth.requestLogin('inconnu@example.tn', password),
+      auth.login('inconnu@example.tn', password),
       throwsA(isA<AuthException>().having((e) => e.key, 'key', AuthService.genericLoginError)),
     );
 
     final before = mail.codes.length;
-    await auth.requestLogin(email, password);
+    final session = await auth.login(email, password);
+    expect(session.isActive(clock()), isTrue);
+    expect(mail.codes.length, before, reason: 'pas de code à la connexion');
+  });
+
+  test('mot de passe oublié : code puis nouveau mot de passe', () async {
+    await auth.requestSignUp(signUp());
+    await auth.verifyCode(email, mail.last, CodePurpose.signup);
+
+    // Adresse inconnue : aucun e-mail, aucune erreur (on ne révèle rien).
+    final before = mail.codes.length;
+    await auth.requestPasswordReset('inconnu@example.tn');
+    expect(mail.codes.length, before);
+
+    await auth.requestPasswordReset(email);
     expect(mail.codes.length, before + 1);
-    final session = await auth.verifyCode(email, mail.last, CodePurpose.login);
+    await expectLater(auth.resetPassword(email, mail.last, 'court'), throwsA(isA<AuthException>()));
+    final session = await auth.resetPassword(email, mail.last, 'nouveau2026');
     expect(session.isActive(clock()), isTrue);
 
-    // Le code de connexion est à usage unique.
-    await expectLater(auth.verifyCode(email, mail.last, CodePurpose.login), throwsA(isA<AuthException>()));
+    await expectLater(auth.login(email, password), throwsA(isA<AuthException>()));
+    expect((await auth.login(email, 'nouveau2026')).isActive(clock()), isTrue);
   });
 
   test('déconnexion : la session est invalidée', () async {

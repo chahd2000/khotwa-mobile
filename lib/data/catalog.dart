@@ -11,9 +11,12 @@ import '../models/profile.dart';
 import '../models/reference.dart';
 import '../models/specialty.dart';
 
-/// Données de référence (contenu, orientation, documents), lues une fois
-/// depuis assets/data/. Elles viennent de backend/db.json du site web
-/// (voir tool/convert_web_data.py) et restent des valeurs d'exemple.
+/// Données de référence (contenu, orientation, documents).
+///
+/// En ligne, elles viennent de la base Supabase (voir remote_catalog.dart et
+/// supabase/content.sql) et peuvent changer sans nouvelle APK. Les fichiers
+/// assets/data/ ne sont qu'une copie de secours (mode local, tests, premier
+/// lancement sans Internet).
 class Catalog {
   Catalog({
     required this.subjectLabels,
@@ -89,6 +92,38 @@ class Catalog {
       articles: art,
       documents: await j('documents.json') as List,
       help: await j('help.json') as List,
+    );
+  }
+
+  /// Construit le catalogue à partir du contenu téléchargé ([RemoteCatalog]).
+  /// Le test de personnalité reste celui de [bundled] (remplacé en tâche 3).
+  static Catalog fromContent(Map<String, dynamic> c, {required Catalog bundled}) {
+    final built = fromJson(
+      sections: Map<String, dynamic>.from(c['sections'] as Map),
+      regions: c['regions'] as List,
+      domains: c['domains'] as List,
+      tests: c['tests'] as List,
+      mbti: const {'questions': [], 'types': []},
+      specialties: Map<String, dynamic>.from(c['specialties'] as Map),
+      news: c['news'] as List,
+      articles: Map<String, dynamic>.from(c['articles'] as Map),
+      documents: c['documents'] as List,
+      help: c['help'] as List,
+    );
+    return Catalog(
+      subjectLabels: built.subjectLabels,
+      sections: built.sections,
+      regions: built.regions,
+      domains: built.domains,
+      tests: built.tests,
+      mbtiQuestions: bundled.mbtiQuestions,
+      mbtiTypes: bundled.mbtiTypes,
+      specialties: built.specialties,
+      news: built.news,
+      articleCategories: built.articleCategories,
+      articles: built.articles,
+      documents: built.documents,
+      help: built.help,
     );
   }
 

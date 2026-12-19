@@ -6,12 +6,12 @@
       "fr": "Compte"
     },
     "question": {
-      "ar": "علاش يجيني كود في الإيميل كل مرة ندخل؟",
-      "fr": "Pourquoi je reçois un code par e-mail à chaque connexion ?"
+      "ar": "علاش يجيني كود في الإيميل كي نعمل حساب؟",
+      "fr": "Pourquoi je reçois un code par e-mail à l’inscription ?"
     },
     "answer": {
-      "ar": "باش نحميو حسابك. بعد ما تكتب الإيميل وكلمة العبور، نبعثولك كود من 6 أرقام صالح 5 دقايق. عندك 3 محاولات، وتنجم تطلب كود جديد بعد 60 ثانية.",
-      "fr": "Pour protéger ton compte. Après ton e-mail et ton mot de passe, nous t'envoyons un code à 6 chiffres valable 5 minutes. Tu as 3 essais, et tu peux demander un nouveau code après 60 secondes."
+      "ar": "باش نثبّتو اللي الإيميل متاعك صحيح. الكود فيه 6 أرقام وصالح 5 دقايق، ويجيك مرة وحدة كي تعمل الحساب. بعدها تدخل بالإيميل وكلمة العبور برك. إذا نسيت كلمة العبور، اطلب كود جديد من «نسيت كلمة العبور».",
+      "fr": "Pour vérifier que ton adresse e-mail est bien la tienne. Le code a 6 chiffres, il est valable 5 minutes et il n’arrive qu’une fois, à la création du compte. Ensuite, tu te connectes avec ton e-mail et ton mot de passe. Si tu oublies ton mot de passe, demande un code avec « Mot de passe oublié »."
     }
   },
   {
@@ -40,8 +40,8 @@
       "fr": "Comment est calculé le score FG ?"
     },
     "answer": {
-      "ar": "نضربو كل عدد في المعامل متاع الشعبة ونجمعو. المعاملات أمثلة لازم تتثبّت منها في دليل التوجيه الجامعي الرسمي.",
-      "fr": "Chaque note est multipliée par le coefficient de ta section, puis on additionne. Les coefficients sont des exemples à vérifier dans le guide officiel d'orientation universitaire."
+      "ar": "كل عدد يتضرب في الضارب متاع شعبتك، وبعد نجمعو الكل. الضوارب مأخوذة من دليل التوجيه الجامعي 2026، وتتبدّل في قاعدة البيانات كي يتبدّل الدليل.",
+      "fr": "Chaque note est multipliée par le coefficient de ta section, puis on additionne. Les coefficients viennent du guide de l’orientation universitaire 2026 et sont mis à jour dans notre base de données quand le guide change."
     }
   },
   {

@@ -67,7 +67,7 @@ class _ChatScreenState extends State<ChatScreen> {
     });
     _scrollToEnd();
     try {
-      final answer = await _service!.send(message, context.lang);
+      final answer = await _service.send(message, context.lang);
       if (mounted) setState(() => _messages.add(answer));
     } catch (_) {
       if (mounted) setState(() => _messages.add(ChatMessage(fromUser: false, text: context.tr('chat.error'))));
@@ -86,7 +86,7 @@ class _ChatScreenState extends State<ChatScreen> {
       icon: Icons.delete_outline_rounded,
     );
     if (!ok || _service == null) return;
-    await _service!.clear();
+    await _service.clear();
     if (mounted) setState(_messages.clear);
   }
 

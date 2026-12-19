@@ -86,20 +86,46 @@ class _RiasecScreenState extends State<RiasecScreen> {
     }
   }
 
+  /// Vrai pendant le petit délai avant la question suivante : un deuxième
+  /// appui est ignoré (sinon une question pourrait être sautée).
+  bool _advancing = false;
+
   /// Réponse à la question affichée, puis question suivante (ou envoi).
   Future<void> _answer(int value) async {
+    if (_advancing) return;
     final qs = _questions!;
+    _advancing = true;
     setState(() => _answers[qs[_index].id] = value);
     await Future.delayed(const Duration(milliseconds: 220)); // on voit le choix
     if (!mounted) return;
-    if (_index < qs.length - 1) {
-      setState(() => _index++);
+    _advancing = false;
+
+    // Prochaine question sans réponse, après celle-ci (puis depuis le début).
+    final next = _nextUnanswered(qs);
+    if (next != null) {
+      setState(() => _index = next);
     } else {
-      await _submit();
+      await _submit(); // les 30 réponses sont là
     }
   }
 
+  int? _nextUnanswered(List<RiasecQuestion> qs) {
+    for (var i = _index + 1; i < qs.length; i++) {
+      if (!_answers.containsKey(qs[i].id)) return i;
+    }
+    for (var i = 0; i < qs.length; i++) {
+      if (!_answers.containsKey(qs[i].id)) return i;
+    }
+    return null;
+  }
+
   Future<void> _submit() async {
+    final qs = _questions!;
+    if (_answers.length < qs.length) {
+      // Sécurité : on ne part jamais au serveur avec une réponse manquante.
+      setState(() => _index = _nextUnanswered(qs) ?? _index);
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;

@@ -174,6 +174,11 @@ class AppState extends ChangeNotifier {
     if (remote == null) return false;
     try {
       final fresh = await remote.fetch().timeout(const Duration(seconds: 12));
+      // Base pas encore remplie (seed.sql pas lancé) : on garde l'ancien contenu.
+      final specs = fresh['specialties'] as Map;
+      if ((specs['bac'] as List).isEmpty && (fresh['news'] as List).isEmpty) {
+        throw StateError('base de contenu vide');
+      }
       _use(Catalog.fromContent(fresh, bundled: bundled));
       contentSource = ContentSource.live;
       await _store.writeJson(_cacheKey, fresh);

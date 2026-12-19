@@ -54,7 +54,10 @@ jobs:
       - name: Nom, icône, accès Internet et ouverture des liens
         run: |
           flutter pub get
-          dart run flutter_launcher_icons -f flutter_launcher_icons-android.yaml
+          dart run flutter_launcher_icons -f flutter_launcher_icons.yaml
+          # Vérifie que le logo est bien dans le dossier compilé (main) : l'icône par défaut de Flutter pèse ~1 Ko.
+          ls -la android/app/src/main/res/mipmap-xxxhdpi/
+          test "$(stat -c %s android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png)" -gt 5000
           python3 tool/android_manifest.py android/app/src/main/AndroidManifest.xml
           python3 tool/android_gradle.py android/app
 

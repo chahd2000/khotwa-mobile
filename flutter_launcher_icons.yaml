@@ -1,4 +1,4 @@
-# Configuration utilisée par la CI (Android seulement, pas de dossier ios/ sur le serveur).
+# Icône de l'app (utilisée par la CI). Nom sans suffixe : un suffixe comme « -android » serait pris pour une variante (flavor) et le logo ne serait pas utilisé.
 flutter_launcher_icons:
   android: true
   ios: false

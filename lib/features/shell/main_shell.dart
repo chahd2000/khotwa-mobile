@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../l10n/strings.dart';
+import '../chat/chat_screen.dart';
 import '../documents/vault_screen.dart';
 import '../home/home_screen.dart';
 import '../news/news_screen.dart';
@@ -46,6 +47,17 @@ class MainShellState extends State<MainShell> {
     ];
     return Scaffold(
       extendBody: true,
+      // Bouton du chatbot, au-dessus de la barre de navigation.
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 78),
+        child: FloatingActionButton(
+          tooltip: context.tr('chat.title'),
+          backgroundColor: AppColors.navy,
+          foregroundColor: Colors.white,
+          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ChatScreen())),
+          child: const Icon(Icons.support_agent_rounded),
+        ),
+      ),
       body: IndexedStack(
         index: _index,
         children: [

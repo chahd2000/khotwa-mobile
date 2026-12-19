@@ -343,7 +343,7 @@ Deno.serve(async (req) => {
 
   // Enregistrer la question puis la réponse dans l'historique de l'étudiant.
   const { error } = await db.from("chat_messages").insert([
-    { user_id: user.id, role: "user", text: message },
+    { user_id: user.id, role: "user", text: message, links: [], chips: [] },
     { user_id: user.id, role: "bot", text: answer.text, links: answer.links, chips: t.chips },
   ]);
   if (error) return reply({ error: error.message }, 500);

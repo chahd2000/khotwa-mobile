@@ -129,6 +129,14 @@ class RiasecResult {
   }
 }
 
+/// Refus de la fonction serveur, avec son message.
+class RiasecException implements Exception {
+  const RiasecException(this.message);
+  final String message;
+  @override
+  String toString() => message;
+}
+
 /// Test RIASEC : questions et descriptions lues dans la base, calcul fait
 /// par notre fonction serveur (supabase/functions/riasec-score).
 class RiasecService {
@@ -156,13 +164,19 @@ class RiasecService {
   }
 
   /// Envoie les réponses (id de question → note de 1 à 5) au serveur.
+  /// En cas de refus, lance une [RiasecException] avec le message du serveur.
   Future<RiasecResult> submit(Map<int, int> answers) async {
-    final res = await client.functions.invoke('riasec-score', body: {
-      'answers': [
-        for (final e in answers.entries) {'question_id': e.key, 'score': e.value},
-      ],
-    });
-    return RiasecResult.fromFunction(Map<String, dynamic>.from(res.data as Map));
+    try {
+      final res = await client.functions.invoke('riasec-score', body: {
+        'answers': [
+          for (final e in answers.entries) {'question_id': e.key, 'score': e.value},
+        ],
+      });
+      return RiasecResult.fromFunction(Map<String, dynamic>.from(res.data as Map));
+    } on FunctionException catch (e) {
+      final details = e.details;
+      throw RiasecException(details is Map ? '${details['error']}' : '$details');
+    }
   }
 
   /// Dernier résultat enregistré de l'étudiant connecté.

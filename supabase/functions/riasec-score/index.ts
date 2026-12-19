@@ -24,6 +24,7 @@ const CORS = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 function reply(body: unknown, status = 200): Response {
+  if (status >= 400) console.error(`riasec-score ${status}`, JSON.stringify(body)); // visible dans les journaux
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...CORS, "Content-Type": "application/json" },
@@ -69,12 +70,22 @@ Deno.serve(async (req) => {
     .maybeSingle();
   const target = profile?.status === "PREPA" ? "PREPA" : "BAC";
 
-  //    Les questions de cette version viennent de la base : on sait ainsi à
-  //    quel profil appartient chaque question (et qu'elles ont toutes une réponse).
+  //    La version du test (Bac ou Prépa) est celle des questions reçues :
+  //    on lit dans la base la première question pour connaître sa version,
+  //    puis toutes les questions de cette version. On sait ainsi à quel
+  //    profil appartient chaque question, et qu'elles ont toutes une réponse.
+  const { data: first, error: fError } = await supabase
+    .from("riasec_questions")
+    .select("audience")
+    .eq("id", answers[0].question_id)
+    .maybeSingle();
+  if (fError) return reply({ error: fError.message }, 500);
+  if (!first) return reply({ error: `Question inconnue : ${answers[0].question_id}` }, 400);
+
   const { data: questions, error: qError } = await supabase
     .from("riasec_questions")
     .select("id, dimension")
-    .eq("audience", target);
+    .eq("audience", first.audience);
   if (qError) return reply({ error: qError.message }, 500);
 
   const dimensionOf = new Map<number, Dimension>();
@@ -82,7 +93,9 @@ Deno.serve(async (req) => {
 
   const answered = new Set(answers.map((a) => a.question_id));
   if (answered.size !== dimensionOf.size || ![...answered].every((id) => dimensionOf.has(id))) {
-    return reply({ error: `Il faut répondre une fois à chacune des ${dimensionOf.size} questions` }, 400);
+    return reply({
+      error: `Il faut répondre une fois à chacune des ${dimensionOf.size} questions (reçu : ${answered.size})`,
+    }, 400);
   }
 
   // 4. Calcul : on additionne les notes de chaque profil, puis on les

@@ -112,6 +112,8 @@ class _RiasecScreenState extends State<RiasecScreen> {
         _testing = false;
       });
       _state.refresh(); // l'accueil affiche le nouveau code
+    } on RiasecException catch (e) {
+      if (mounted) setState(() => _error = '${context.tr('riasec.refused')} ${e.message}');
     } catch (_) {
       if (mounted) setState(() => _error = context.tr('riasec.error'));
     } finally {

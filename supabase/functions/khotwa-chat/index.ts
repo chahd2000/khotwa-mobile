@@ -11,7 +11,7 @@
 // Sortie : { reply_text, links: [{ title, url }], suggested_chips: [...] }
 // =====================================================================
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
-import { Alias, findSpecialties, understand, Understanding } from "./nlp.ts";
+import { Alias, findSpecialties, similar, STOPWORDS, tokenize, understand, Understanding } from "./nlp.ts";
 import { Answer, answerOrientation, Context, Lang, OrientationData, tr } from "./orientation.ts";
 import { Texts, TXT } from "./texts.ts";
 
@@ -27,7 +27,8 @@ function reply(body: unknown, status = 200): Response {
 // ---------------------------------------------------------------------
 // ÉTAPE A : choisir le sujet de la question
 // ---------------------------------------------------------------------
-const ORDER = ["documents", "orientation", "news", "resources", "riasec", "greeting"];
+// En cas d'égalité, le premier gagne : « stressé avant le concours » → conseils, pas actualités.
+const ORDER = ["documents", "orientation", "tips", "news", "resources", "riasec", "about", "thanks", "greeting"];
 
 function chooseIntent(u: Understanding, foundSpecs: string[], prev: Context | null): string {
   const score: Record<string, number> = { ...u.intentHits };
@@ -139,6 +140,79 @@ async function answerRiasec(db: SupabaseClient, lang: Lang, t: Texts): Promise<A
   return { text: [t.riasecIntro(attempt.code), ...domains].join("\n"), links: [], context: { intent: "riasec" } };
 }
 
+/**
+ * Mots de la question → mot présent dans les conseils
+ * (« étudier » trouve le conseil « Réviser malin », « dormir » celui sur le sommeil…).
+ */
+const TIP_SYNONYMS: Record<string, string> = {
+  etudier: "reviser", etude: "reviser", apprendre: "reviser", memoriser: "reviser", retenir: "reviser",
+  memoire: "reviser", examen: "reviser", examens: "reviser", methode: "reviser", revision: "reviser", revisions: "reviser",
+  concentrer: "pomodoro", concentration: "pomodoro", procrastination: "pomodoro", organiser: "pomodoro", planning: "pomodoro",
+  dormir: "sommeil", dors: "sommeil", insomnie: "sommeil", angoisse: "stress", anxiete: "stress", peur: "stress", stresse: "stress", deprime: "mentale",
+  fatigue: "epuisement", epuise: "epuisement", argent: "budget", economiser: "budget", depenses: "budget", manger: "budget", courses: "budget",
+  "نقرا": "راجع", "قرايه": "راجع", "نراجع": "راجع", "مراجعه": "راجع", "نرقد": "نوم", "خايف": "توتر", "ستراس": "توتر",
+  "تعبان": "تعب", "فلوس": "ميزانيه", "مصروف": "ميزانيه", "نركز": "تركيز", "سيفي": "cv", "ستاج": "stage",
+};
+
+/** Mots trop courants pour chercher un conseil (« je dois », « pas cher »…). */
+const TIP_STOP = new Set(["dois", "doit", "faut", "faire", "fais", "pas", "plus", "tres", "peux", "peut", "etre", "avoir",
+  "suis", "mal", "cher", "chere", "quand", "pourquoi", "cycle", "annee", "كيفاش", "نعمل", "لازم", "برشا"]);
+/** Mots courts qui comptent quand même. */
+const TIP_SHORT = new Set(["cv", "lmd", "نوم", "تعب"]);
+
+/** Conseils de l'app (table articles) qui répondent à la question, pour le niveau de l'étudiant. */
+async function answerTips(
+  db: SupabaseClient, u: Understanding, lang: Lang, t: Texts, status: string, strict: boolean,
+): Promise<Answer | null> {
+  const { data: rows } = await db.from("articles").select("id, emoji, title, intro, sections, levels, blocks");
+  const all = rows ?? [];
+  const mine = all.filter((a) => !status || (a.levels ?? []).includes(status));
+  const pool = mine.length ? mine : all;
+  const words = [...new Set(u.tokens.filter((w) => !STOPWORDS.has(w) && !TIP_STOP.has(w)).flatMap((w) => [w, TIP_SYNONYMS[w] ?? w]))]
+    .filter((w) => w.length >= 4 || TIP_SHORT.has(w));
+
+  const rank = (list: any[], onlyStrong: boolean) => list.map((a) => {
+    const title = tokenize(`${tr(a.title, "fr")} ${tr(a.title, "ar")}`);
+    // Outils, vidéos et tests du conseil : ils comptent plus que le texte.
+    const extras = tokenize((a.blocks ?? []).map((b: any) =>
+      b.type === "tool" ? b.tool : typeof b.title === "string" ? b.title : `${tr(b.title, "fr")} ${tr(b.title, "ar")}`).join(" "));
+    const body = tokenize([tr(a.intro, "fr"), tr(a.intro, "ar"),
+      ...(a.sections ?? []).flatMap((s: any) => [tr(s.heading, "fr"), tr(s.heading, "ar"), tr(s.body, "fr"), tr(s.body, "ar")])].join(" "));
+    let score = 0;
+    let strong = 0; // points venus du titre, des vidéos ou des outils (pas du texte)
+    for (const w of words) {
+      if (title.some((x) => similar(w, x))) strong += 3;
+      else if (extras.some((x) => similar(w, x))) strong += 2;
+      else if (body.some((x) => similar(w, x))) score += 1;
+    }
+    return { a, score: score + strong, strong };
+  }).filter((x) => (onlyStrong ? x.strong >= 2 : x.score >= 2)).sort((x, y) => y.score - x.score);
+  // D'abord les conseils de son niveau, sinon ceux des autres niveaux (seulement si ça correspond vraiment).
+  let scored = rank(pool, strict);
+  if (!scored.length) scored = rank(all, true);
+
+  const video = (a: any) => (a.blocks ?? []).find((b: any) => b.type === "video");
+  const short = (text: string) => {
+    const first = text.split("\n")[0];
+    return first.length <= 160 ? first : first.slice(0, first.lastIndexOf(" ", 157)) + "…";
+  };
+  const line = (a: any) => `• ${a.emoji ?? "💡"} ${tr(a.title, lang)} : ${short(tr(a.intro, lang))}`;
+  const linksOf = (list: any[]) => list.map(video).filter(Boolean)
+    .map((v: any) => ({ title: `▶ ${v.title}`, url: `https://www.youtube.com/watch?v=${v.youtube}` }));
+
+  if (scored.length) {
+    const best = scored.filter((x) => x.score >= scored[0].score * 0.6).slice(0, 2).map((x) => x.a);
+    return { text: [t.tipsIntro, ...best.map(line), "", t.tipsOpen].join("\n"), links: linksOf(best), context: { intent: "tips" } };
+  }
+  if (strict) return null;
+  const list = pool.slice(0, 6);
+  return {
+    text: [t.tipsList, ...list.map((a) => `• ${a.emoji ?? "💡"} ${tr(a.title, lang)}`), "", t.tipsOpen].join("\n"),
+    links: [],
+    context: { intent: "tips" },
+  };
+}
+
 // ---------------------------------------------------------------------
 // Point d'entrée
 // ---------------------------------------------------------------------
@@ -212,11 +286,22 @@ Deno.serve(async (req) => {
     case "riasec":
       answer = await answerRiasec(db, lang, t);
       break;
+    case "tips":
+      answer = (await answerTips(db, u, lang, t, row?.status ?? "", false))!;
+      break;
+    case "about":
+      answer = { text: t.about, links: [], context: { intent } };
+      break;
+    case "thanks":
+      answer = { text: t.thanks, links: [], context: prev ?? {} };
+      break;
     case "greeting":
       answer = { text: t.hello, links: [], context: { intent } };
       break;
     default:
-      answer = { text: t.help, links: [], context: prev ?? {} };
+      // Dernière chance avant « pas compris » : un conseil de l'app qui parle de ces mots ?
+      answer = (await answerTips(db, u, lang, t, row?.status ?? "", true)) ??
+        { text: t.help, links: [], context: prev ?? {} };
   }
   const chips = answer.chips?.length ? [...answer.chips, ...t.chips.slice(1, 3)] : t.chips;
 

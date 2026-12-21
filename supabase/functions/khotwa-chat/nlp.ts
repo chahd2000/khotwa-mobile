@@ -92,14 +92,30 @@ const INTENT_WORDS: Record<string, string[]> = {
   news: ["actualite", "actualites", "nouvelles", "news", "calendrier", "date limite", "delai", "concours", "militaire", "academie", "douane", "اخبار", "خبر", "مناظره", "مناظرات", "اجال", "عسكريه", "ديوانه"],
   resources: ["site", "sites", "lien", "liens", "ressource", "ressources", "portail", "guide", "pdf", "officiel", "officiels", "موقع", "مواقع", "رابط", "دليل"],
   riasec: ["riasec", "holland", "mon test", "personnalite", "ميولات", "اختبار"],
-  greeting: ["bonjour", "salut", "salam", "aslema", "hello", "bonsoir", "coucou", "عسلامه", "سلام", "مرحبا", "اهلا"],
+  greeting: ["bonjour", "salut", "salam", "aslema", "hello", "bonsoir", "coucou", "hi", "hey", "slt", "bjr", "cc", "ahla", "marhba",
+    "عسلامه", "سلام", "مرحبا", "اهلا", "بونجور"],
+  thanks: ["merci", "mrc", "thanks", "thank you", "parfait", "super", "شكرا", "يعيشك", "مرسي", "بارك الله فيك"],
+  about: ["qui es tu", "tu es qui", "t es qui", "tu fais quoi", "tu sais faire quoi", "tu peux faire quoi", "que peux tu faire",
+    "help", "شكونك", "شنوه تعمل", "شنوه تنجم تعمل", "كيفاش تعاوني"],
+  // Conseils de vie étudiante : méthode, stress, sommeil, budget, stage… (réponse tirée des conseils de l'app).
+  tips: ["etudier", "etude", "reviser", "revision", "revisions", "methode", "conseil", "conseils", "astuce", "astuces",
+    "organiser", "organisation", "planning", "apprendre", "memoriser", "retenir", "memoire", "examen", "examens",
+    "stress", "stresse", "angoisse", "anxiete", "sommeil", "dormir", "insomnie", "fatigue", "fatigué", "epuise", "epuisement",
+    "burn out", "motivation", "motive", "concentrer", "concentration", "pomodoro", "procrastination", "budget", "argent",
+    "economiser", "depenses", "manger", "cv", "stage", "lmd", "credits", "kholle", "kholles", "sante mentale", "deprime",
+    "نقرا", "قرايه", "نراجع", "مراجعه", "نصيحه", "نصايح", "نصائح", "توتر", "ستراس", "خايف", "نوم", "نرقد", "تعب", "تعبان",
+    "فلوس", "مصروف", "ميزانيه", "تركيز", "نركز", "سيفي", "ستاج"],
 };
+
+/** Mots qui demandent la LISTE des spécialités d'une école (« les spécialités de l'ENIT »). */
+const LIST_WORDS = ["specialites", "specialite", "filieres", "filiere", "options", "formations", "parcours",
+  "اختصاصات", "اختصاص", "شعب", "شعبه"].map((w) => tokenize(w)[0]);
 
 /** Type de question sur l'orientation. */
 const QTYPE_WORDS: Record<string, string[]> = {
   threshold: ["dernier rang", "rang", "seuil", "score minimum", "dernier score", "dernier admis", "dernier oriente", "minimum", "ترتيب", "رتبه", "اخر واحد", "اخر سكور", "اقل سكور"],
   chances: ["chance", "chances", "admis", "admissible", "accepte", "est ce que je peux", "حظوظ", "حظ", "ندخل", "نتقبل", "يقبلوني"],
-  location: ["ou se trouve", "ou est", "adresse", "ville", "situe", "situee", "localisation", "وين", "فين", "عنوان", "بلاصتها"],
+  location: ["ou se trouve", "c est ou", "ou est", "adresse", "ville", "situe", "situee", "localisation", "وين", "فين", "عنوان", "بلاصتها"],
   seats: ["places", "nombre de places", "capacite", "بلايص", "مقاعد"],
   formula: ["formule", "calcul", "calculer", "coefficient", "coefficients", "معادله", "نحسب", "ضارب"],
 };
@@ -129,7 +145,7 @@ const SECTION_WORDS: Record<string, string[]> = {
 const TRACKS = ["mp", "pc", "pt", "bg"];
 
 /** Petits mots qui n'aident pas à trouver une école. */
-const STOPWORDS = new Set(
+export const STOPWORDS = new Set(
   ("je j tu il on nous vous le la les l un une des de du d au aux a et ou en dans pour par sur avec est c ce ca " +
     "quel quelle quels quelles qui que quoi comment combien moi mon ma mes ton ta tes veux voudrais voulais " +
     "savoir connaitre donne donner dis dire montre svp stp merci please s il plait bien aussi encore " +
@@ -188,6 +204,9 @@ export function understand(message: string): Understanding {
       sectionTokens.push(...idx.map((i) => tokens[i]));
     }
   }
+
+  // « les spécialités de l'ENIT » : on veut la liste, pas le lieu ni le rang.
+  if (!qtype && tokens.some((t) => LIST_WORDS.includes(t))) qtype = "list";
 
   let track: string | undefined;
   tokens.forEach((t, i) => {

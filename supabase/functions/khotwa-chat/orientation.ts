@@ -117,7 +117,7 @@ export function answerOrientation(
 
   // --- Aucune école précise : les meilleures options selon le profil de l'étudiant.
   if (specIds.length === 0) {
-    if (qtype && qtype !== "chances") return { text: t.which, links: [], context: { intent: "orientation", qtype } };
+    if (qtype && qtype !== "chances" && qtype !== "list") return { text: t.which, links: [], context: { intent: "orientation", qtype } };
     if (!profile) return { text: t.noProfile, links: [], context: { intent: "orientation" } };
     const results = data.specs
       .filter((s) => s.target === (isPrepaStudent ? "PREPA" : "BAC"))
@@ -197,6 +197,16 @@ export function answerOrientation(
     if (!profile) return { text: t.noProfile, links: [], context: { intent: "orientation", qtype: type, specialties: specIds } };
     lines.push(t.chancesTitle);
     for (const s of specs) lines.push(`• ${label(s, lang)} : ${chanceText(chanceFor(s, profile, data, lang, t))}`);
+  } else if (type === "list") {
+    // Toutes les spécialités de l'école (ou des écoles) demandée(s).
+    const byInst = new Map<string, any[]>();
+    for (const s of all) byInst.set(s.institution_id, [...(byInst.get(s.institution_id) ?? []), s]);
+    for (const [, list] of byInst) {
+      if (lines.length) lines.push("");
+      lines.push(t.listTitle(tr(list[0].institutions?.name, lang), list.length));
+      for (const s of list.slice(0, 15)) lines.push(`• ${tr(s.name, lang)}`);
+      if (list.length > 15) lines.push(t.more(list.length - 15));
+    }
   } else if (type === "location") {
     lines.push(t.locationTitle);
     const seen = new Set<string>();
@@ -217,8 +227,9 @@ export function answerOrientation(
       lines.push(`• ${label(s, lang)} : ${formulas.join(" | ")}`);
     }
   }
-  if (type !== "location" && all.length > specs.length) lines.push(t.more(all.length - specs.length));
-  if (type !== "location" && type !== "formula") lines.push("", t.estimate);
+  const descriptive = type === "location" || type === "list";
+  if (!descriptive && all.length > specs.length) lines.push(t.more(all.length - specs.length));
+  if (!descriptive && type !== "formula") lines.push("", t.estimate);
 
   // Questions rapides adaptées à la spécialité dont on parle.
   const name = tr(specs[0].name, lang);

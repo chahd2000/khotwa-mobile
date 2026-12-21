@@ -8,7 +8,13 @@
 export const TXT = {
   fr: {
     hello: "Salut ! Je suis l'assistant de Khotwa. Pose-moi une question sur tes papiers, ton orientation, les actualités ou les sites officiels.",
-    help: "Je n'ai pas bien compris. Essaie par exemple : « dernier rang EPT », « mes chances en médecine », « papiers passeport » ou « dernières actualités ».",
+    help: "Je n'ai pas bien compris 🤔 Je suis un assistant simple : je réponds à partir des informations de Khotwa. Je peux t'aider sur :\n• l'orientation : « dernier rang EPT », « mes chances en médecine », « les spécialités de l'ENIT », « où se trouve SUP'COM »\n• les papiers : « papiers passeport », « papiers bourse »\n• les actualités : « dernières actualités »\n• les conseils : « comment réviser », « gérer le stress », « mon budget », « faire mon CV »\n• ton profil : « mon profil RIASEC », « sites officiels »",
+    about: "Je suis l'assistant de Khotwa 🤖. Je ne suis pas une intelligence artificielle qui sait tout : je cherche les réponses dans les vraies données de l'app (scores, rangs, papiers, actualités, conseils). Essaie par exemple :\n• « mes chances à SUP'COM »\n• « les spécialités de l'ENIT »\n• « papiers CIN »\n• « comment réviser »",
+    thanks: "Avec plaisir ! 😊 Si tu as une autre question, je suis là.",
+    listTitle: (inst: string, n: number) => `Spécialités de ${inst} dans Khotwa (${n}) :`,
+    tipsIntro: "Voici les conseils de Khotwa qui répondent à ta question :",
+    tipsList: "Je n'ai pas trouvé un conseil précis pour ça. Voici les conseils de ton niveau :",
+    tipsOpen: "Ouvre l'onglet Conseils pour les vidéos, les petits tests et les outils (Pomodoro, respiration, budget).",
     docsList: "Voici les démarches que je connais. Écris par exemple « papiers bourse » ou « passeport » :",
     docPapers: "Pièces à préparer :",
     source: "Source officielle",
@@ -48,11 +54,17 @@ export const TXT = {
     chipWhere: (x: string) => `Où se trouve ${x} ?`,
     chipSeats: (x: string) => `Places ${x}`,
     chipPapers: (x: string) => `Papiers ${x}`,
-    chips: ["Papiers bourse", "Dernières actualités", "Spécialités pour mon score", "Sites officiels", "Mon profil RIASEC"],
+    chips: ["Papiers bourse", "Dernières actualités", "Spécialités pour mon score", "Comment réviser ?", "Mon profil RIASEC"],
   },
   ar: {
     hello: "عسلامة! أنا المساعد متاع خطوة. اسألني على أوراقك، التوجيه، الأخبار ولا المواقع الرسمية.",
-    help: "ما فهمتكش مليح. جرّب مثلا: «آخر ترتيب EPT»، «حظوظي في الطب»، «أوراق جواز السفر» ولا «آخر الأخبار».",
+    help: "ما فهمتكش مليح 🤔 أنا مساعد بسيط: نجاوب من المعلومات اللي في خطوة. نجم نعاونك في:\n• التوجيه: «آخر ترتيب EPT»، «حظوظي في الطب»، «اختصاصات ENIT»، «وين SUP'COM»\n• الأوراق: «أوراق جواز السفر»، «أوراق المنحة»\n• الأخبار: «آخر الأخبار»\n• النصائح: «كيفاش نراجع»، «التوتر»، «الميزانية»، «السيفي»\n• البروفيل: «الكود RIASEC متاعي»، «المواقع الرسمية»",
+    about: "أنا المساعد متاع خطوة 🤖. موش ذكاء اصطناعي يعرف كل شي: نلوّج على الجواب في المعلومات الحقيقية متاع التطبيقة (سكورات، ترتيب، أوراق، أخبار، نصائح). جرّب مثلا:\n• «حظوظي في SUP'COM»\n• «اختصاصات ENIT»\n• «أوراق بطاقة التعريف»\n• «كيفاش نراجع»",
+    thanks: "بكل فرحة! 😊 إذا عندك سؤال آخر، أنا هوني.",
+    listTitle: (inst: string, n: number) => `اختصاصات ${inst} في خطوة (${n}):`,
+    tipsIntro: "هاذي النصائح متاع خطوة اللي تجاوب على سؤالك:",
+    tipsList: "ما لقيتش نصيحة بالضبط على هذا. هاذي النصائح متاع مستواك:",
+    tipsOpen: "حلّ صفحة النصائح باش تلقى الفيديوات، الاختبارات الصغيرة والأدوات (Pomodoro، التنفس، الميزانية).",
     docsList: "هاذي الإجراءات اللي نعرفها. اكتب مثلا «أوراق المنحة» ولا «جواز السفر»:",
     docPapers: "الأوراق اللي لازم تحضّرها:",
     source: "المصدر الرسمي",
@@ -92,7 +104,7 @@ export const TXT = {
     chipWhere: (x: string) => `وين ${x}؟`,
     chipSeats: (x: string) => `بلايص ${x}`,
     chipPapers: (x: string) => `أوراق ${x}`,
-    chips: ["أوراق المنحة", "آخر الأخبار", "الاختصاصات حسب السكور متاعي", "المواقع الرسمية", "الكود RIASEC متاعي"],
+    chips: ["أوراق المنحة", "آخر الأخبار", "الاختصاصات حسب السكور متاعي", "كيفاش نراجع؟", "الكود RIASEC متاعي"],
   },
 };
 export type Texts = (typeof TXT)["fr"];

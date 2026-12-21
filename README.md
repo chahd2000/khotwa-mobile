@@ -64,7 +64,7 @@ L'interface est en **français** et en **arabe tunisien** (de droite à gauche).
 | **Conseils** | Des conseils **propres à chaque niveau** (Bac, prépa, licence) : vraies vidéos YouTube, témoignages réels avec leur source, petits tests d'auto-évaluation, outils interactifs (minuteur Pomodoro, respiration guidée, calculateur de budget), numéros d'aide officiels, liens officiels. Statut lu ou non lu. |
 | **Documents** | CIN, passeport, CTI, bourse, foyer, carnet blanc : pièces à cocher, progression, où aller, coût, lien officiel. |
 | **Ressources** | Sites officiels et guides PDF (orientation, concours d'ingénieurs). |
-| **Assistant** | Chatbot en français et en tunisien : papiers, dernier score ou rang d'une école, chances de l'étudiant, actualités, sites, résultat RIASEC. Il tolère les fautes de frappe et se souvient de la question précédente. |
+| **Assistant** | Chatbot en français et en tunisien : papiers, dernier score ou rang d'une école, chances de l'étudiant, liste des spécialités d'une école, actualités, sites, résultat RIASEC, et conseils de vie étudiante (réviser, stress, sommeil, budget, CV…) tirés des conseils du niveau de l'étudiant, avec leurs vidéos. Il répond aussi à « salut », « merci » et « tu fais quoi ? ». Il tolère les fautes de frappe et se souvient de la question précédente. C'est un assistant à règles (mots-clés), pas une IA générative : il ne répond qu'à partir des données de Khotwa. |
 | **Points et badges** | Points pour les actions utiles (lire un conseil, faire le test, compléter un dossier…), 5 badges de Débutant à Champion Khotwa. |
 | **Hors connexion** | Le contenu est gardé sur le téléphone ; les rappels marchent sans Internet. |
 

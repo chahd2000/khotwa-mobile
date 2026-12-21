@@ -4,14 +4,14 @@
 // « C'est quoi le génie civil ? », « quelles matières en section maths ? »,
 // « quels métiers après l'informatique ? », « différence entre MP et PC ? »…
 //
-// 1. D'abord nos propres données (gratuit, toujours disponible) :
-//    domaines d'études (description + métiers + spécialités dans Khotwa),
-//    sections du Bac (matières + coefficients), questions fréquentes.
-// 2. Si l'équipe a ajouté une clé GEMINI_API_KEY dans les secrets Supabase,
-//    une IA (Google Gemini, offre gratuite) répond aux autres questions
-//    d'études, en s'appuyant sur nos données. Sans clé, rien ne change.
+// Tout vient de nos propres données (rien à configurer, aucun service extérieur) :
+//   • faq.ts : la base de connaissances (diplômes, Bac, prépa, licence, matières…) ;
+//   • tables Supabase : domaines d'études (description, métiers, spécialités),
+//     sections du Bac (matières, coefficients), questions fréquentes de l'app.
+// Si rien ne correspond exactement, on propose les questions les plus proches.
 // =====================================================================
-import { similar, STOPWORDS, tokenize, Understanding } from "./nlp.ts";
+import { FAQ, FaqEntry } from "./faq.ts";
+import { NOT_KEYWORDS, similar, STOPWORDS, tokenize, Understanding } from "./nlp.ts";
 import type { Answer, Lang } from "./orientation.ts";
 import type { Texts } from "./texts.ts";
 
@@ -34,7 +34,7 @@ const words = (u: Understanding) =>
   u.tokens.filter((w) => !STOPWORDS.has(w) && !VAGUE.has(w) && (w.length >= 3 || ["mp", "pc", "pt", "bg", "fg"].includes(w)));
 
 /** Le domaine d'études dont parle la question (+3 par mot du nom, +1 par mot de la description). */
-function findDomain(u: Understanding, data: KnowledgeData, status: string): any | null {
+function findDomain(u: Understanding, data: KnowledgeData, status: string): { d: any; score: number } | null {
   const ws = words(u);
   if (!ws.length) return null;
   const target = status === "PREPA" ? "PREPA" : "BAC";
@@ -54,7 +54,41 @@ function findDomain(u: Understanding, data: KnowledgeData, status: string): any 
       bestScore = score;
     }
   }
-  return bestScore >= 3 ? best : null;
+  return bestScore >= 3 ? { d: best, score: bestScore } : null;
+}
+
+// ---------------------------------------------------------------------
+// La base de connaissances (faq.ts)
+// ---------------------------------------------------------------------
+
+type Prepared = { e: FaqEntry; keys: string[][]; q: string[]; exact: string[] };
+const PREPARED: Prepared[] = FAQ.map((e) => ({
+  e,
+  keys: e.keys.map((k) => tokenize(k)).filter((k) => k.length),
+  q: [...new Set([...tokenize(e.q.fr), ...tokenize(e.q.ar)])].filter((w) => w.length >= 4 && !STOPWORDS.has(w) && !VAGUE.has(w)),
+  exact: [tokenize(e.q.fr).join(" "), tokenize(e.q.ar).join(" ")],
+}));
+
+/**
+ * Note chaque entrée : +3 par mot d'une expression-clé trouvée (« genie civil » = 6),
+ * +1 par mot important de la question type, +100 si c'est exactement la question type
+ * (quand l'étudiant touche une suggestion).
+ */
+export function rankFaq(u: Understanding): { e: FaqEntry; score: number }[] {
+  const said = u.tokens.join(" ");
+  const tokens = u.tokens.filter((w) => !NOT_KEYWORDS.has(w));
+  const ws = words(u).filter((w) => !NOT_KEYWORDS.has(w));
+  return PREPARED.map((p) => {
+    let score = p.exact.includes(said) ? 100 : 0;
+    // Une expression compte si tous ses mots sont dans la question, dans n'importe quel ordre :
+    // 3 points par mot écrit exactement, 2 par mot proche (faute de frappe, « orientation » ≈ « réorientation »).
+    for (const k of p.keys) {
+      if (!k.every((kw) => tokens.some((w) => similar(w, kw)))) continue;
+      score += k.reduce((n, kw) => n + (tokens.includes(kw) ? 3 : 2), 0);
+    }
+    for (const w of ws) if (w.length >= 4 && p.q.some((x) => similar(w, x))) score += 1;
+    return { e: p.e, score };
+  }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score);
 }
 
 /** Une question fréquente (table help_entries) qui ressemble à la question. */
@@ -77,8 +111,10 @@ function findFaq(u: Understanding, data: KnowledgeData): any | null {
 export function answerFromData(
   u: Understanding, lang: Lang, t: Texts, status: string, data: KnowledgeData, specs: any[],
 ): Answer | null {
-  // 1. Une section du Bac : ses matières et leurs coefficients dans le score.
-  if (u.section) {
+  const faq = rankFaq(u)[0];
+  // 1. Une section du Bac : ses matières et leurs coefficients (« matières section maths »).
+  const asksSubjects = u.tokens.some((w) => ["matiere", "matieres", "coefficient", "coefficients", "مواد", "ضارب", "ضوارب"].includes(w));
+  if (u.section && asksSubjects) {
     const sec = data.sections.find((s) => s.id === u.section);
     if (sec) {
       const subj = (code: string) => tr(data.subjects[code], lang) || code;
@@ -93,113 +129,70 @@ export function answerFromData(
       return { text: lines.join("\n"), links: [], context: { intent: "knowledge" } };
     }
   }
-  // 2. Un domaine d'études : description, métiers, spécialités dans Khotwa.
-  const d = findDomain(u, data, status);
-  if (d) {
-    const inDomain = specs.filter((s) => s.target === d.target && (s.domain_codes ?? []).includes(d.code));
-    const names = [...new Set(inDomain.map((s) => {
-      const inst = tr(s.institutions?.name, lang);
-      const name = tr(s.name, lang);
-      // Licences : on précise la faculté. Écoles d'ingénieurs : le nom suffit (« ENIT — Génie civil », « EPT »).
-      return s.target === "BAC" && inst && !name.includes(inst) ? `${name} (${inst})` : name;
-    }))];
-    const lines = [`${tr(d.name, lang)}`, "", tr(d.description, lang), "", `${t.careersTitle} ${tr(d.careers, lang)}`];
-    if (names.length) {
-      lines.push("", t.specsTitle(names.length), ...names.slice(0, 8).map((n) => `• ${n}`));
-      if (names.length > 8) lines.push(t.more(names.length - 8));
-    }
-    const first = inDomain[0];
+  // 2. La base de connaissances et les domaines d'études : on garde la meilleure réponse,
+  //    et si un domaine correspond aussi, on ajoute ses métiers et ses spécialités dans Khotwa.
+  const dom = findDomain(u, data, status);
+  const domainPart = dom ? domainLines(dom.d, lang, t, specs) : null;
+  if (faq && faq.score >= 3 && (!dom || faq.score >= dom.score)) {
+    const lines = [tr(faq.e.a, lang)];
+    if (domainPart?.specs.length) lines.push("", ...domainPart.specs);
     return {
       text: lines.join("\n"),
-      links: [],
-      chips: first ? [t.chipChances(tr(first.name, lang)), t.chipRank(tr(first.name, lang))] : [],
-      context: { intent: "knowledge", specialties: inDomain.map((s) => s.id) },
+      links: faq.e.link ? [faq.e.link] : [],
+      chips: domainPart?.chips ?? [],
+      context: { intent: "knowledge", specialties: domainPart?.ids },
     };
   }
-  // 3. Une question fréquente.
+  if (dom && domainPart) {
+    return {
+      text: [...domainPart.head, ...(domainPart.specs.length ? ["", ...domainPart.specs] : [])].join("\n"),
+      links: [],
+      chips: domainPart.chips,
+      context: { intent: "knowledge", specialties: domainPart.ids },
+    };
+  }
+  // 3. Une question fréquente de l'app (table help_entries).
   const f = findFaq(u, data);
   if (f) return { text: `${tr(f.question, lang)}\n\n${tr(f.answer, lang)}`, links: [], context: { intent: "knowledge" } };
   return null;
 }
 
-// ---------------------------------------------------------------------
-// L'IA (facultative)
-// ---------------------------------------------------------------------
-
-/** L'IA est-elle branchée ? (secret GEMINI_API_KEY ajouté dans Supabase) */
-export function aiEnabled(): boolean {
-  return Boolean(Deno.env.get("GEMINI_API_KEY"));
-}
-
-const LEVEL: Record<string, string> = {
-  BAC: "élève de terminale ou bachelier (orientation universitaire après le Bac)",
-  PREPA: "étudiant en classe préparatoire aux écoles d'ingénieurs (concours national)",
-  LICENCE: "étudiant en licence (système LMD)",
-};
-
-function systemPrompt(lang: Lang, status: string, data: KnowledgeData): string {
-  const domains = data.domains.map((d) => `- ${tr(d.name, "fr")} : ${tr(d.description, "fr")} Métiers : ${tr(d.careers, "fr")}`);
-  return [
-    "Tu es l'assistant de Khotwa, une application qui accompagne les élèves et étudiants tunisiens.",
-    `L'utilisateur est ${LEVEL[status] ?? "un élève ou étudiant tunisien"}.`,
-    "Tu réponds à TOUTES les questions liées aux études : Bac et sections, orientation, spécialités, licences, masters, " +
-      "doctorat, classes prépa, écoles d'ingénieurs, médecine, matières et ce qu'on y étudie, métiers et débouchés, " +
-      "méthodes de travail, vie étudiante, démarches universitaires en Tunisie. Explique simplement, de façon concrète et encourageante.",
-    "Règles :",
-    "- Ne donne JAMAIS de chiffre précis de score, de rang, de nombre de places, de frais ou de date limite : dis que Khotwa " +
-      "les donne (« écris par exemple : dernier rang EPT ») ou renvoie vers orientation.tn / le site officiel.",
-    "- Si tu n'es pas sûr d'une information sur une école ou une règle tunisienne, dis-le et conseille de vérifier sur le site officiel.",
-    "- Si la question n'a aucun lien avec les études, réponds en une phrase gentille et propose de parler d'études.",
-    "- Pas de Markdown (pas de ** ni de #). Des phrases courtes ; des listes avec « • » si utile. 150 mots maximum.",
-    lang === "ar"
-      ? "- Réponds en dialecte tunisien (derja), écrit en lettres arabes, comme un grand frère ou une grande sœur."
-      : "- Réponds en français simple, en tutoyant l'étudiant.",
-    "",
-    "Domaines d'études présentés dans Khotwa (données de l'équipe) :",
-    ...domains,
-  ].join("\n");
+/** Description, métiers et spécialités d'un domaine d'études. */
+function domainLines(d: any, lang: Lang, t: Texts, specs: any[]) {
+  const inDomain = specs.filter((s) => s.target === d.target && (s.domain_codes ?? []).includes(d.code));
+  const names = [...new Set(inDomain.map((s) => {
+    const inst = tr(s.institutions?.name, lang);
+    const name = tr(s.name, lang);
+    // Licences : on précise la faculté. Écoles d'ingénieurs : le nom suffit (« ENIT — Génie civil », « EPT »).
+    return s.target === "BAC" && inst && !name.includes(inst) ? `${name} (${inst})` : name;
+  }))];
+  const specLines = names.length
+    ? [t.specsTitle(names.length), ...names.slice(0, 8).map((n) => `• ${n}`), ...(names.length > 8 ? [t.more(names.length - 8)] : [])]
+    : [];
+  const first = inDomain[0];
+  return {
+    head: [tr(d.name, lang), "", tr(d.description, lang), "", `${t.careersTitle} ${tr(d.careers, lang)}`],
+    specs: specLines,
+    ids: inDomain.map((s) => s.id),
+    chips: first ? [t.chipChances(tr(first.name, lang)), t.chipRank(tr(first.name, lang))] : [],
+  };
 }
 
 /**
- * Demande la réponse à Gemini. Renvoie null si l'IA n'est pas branchée,
- * met trop de temps ou refuse (quota) : le chatbot garde alors ses réponses à lui.
+ * Rien d'exact : les questions de la base les plus proches, en boutons.
+ * Si rien n'est proche, des questions de départ adaptées au niveau de l'étudiant.
  */
-export async function askAI(
-  message: string, lang: Lang, status: string, data: KnowledgeData,
-  history: { role: string; text: string }[], hint: string | null,
-): Promise<string | null> {
-  const key = Deno.env.get("GEMINI_API_KEY");
-  if (!key) return null;
-  const models = [Deno.env.get("GEMINI_MODEL") ?? "gemini-2.5-flash", "gemini-2.5-flash-lite"];
-  const contents = [
-    ...history.slice(-6).map((m) => ({ role: m.role === "bot" ? "model" : "user", parts: [{ text: m.text.slice(0, 800) }] })),
-    {
-      role: "user",
-      parts: [{ text: hint ? `${message}\n\n(Infos de Khotwa utiles pour répondre : ${hint.slice(0, 1500)})` : message }],
-    },
-  ];
-  for (const model of [...new Set(models)]) {
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: systemPrompt(lang, status, data) }] },
-          contents,
-          generationConfig: { temperature: 0.4, maxOutputTokens: 700, thinkingConfig: { thinkingBudget: 0 } },
-        }),
-        signal: AbortSignal.timeout(20000),
-      });
-      if (!res.ok) {
-        console.error(`gemini ${model} ${res.status}`, (await res.text()).slice(0, 300));
-        continue; // quota atteint ou modèle indisponible : on essaie le suivant
-      }
-      const json = await res.json();
-      const text = (json.candidates?.[0]?.content?.parts ?? []).map((p: any) => p.text ?? "").join("").trim();
-      if (text) return text.replace(/\*\*/g, "").replace(/^#+\s*/gm, "");
-    } catch (e) {
-      console.error(`gemini ${model}`, String(e));
-    }
-  }
-  return null;
+export function suggestions(u: Understanding, lang: Lang, t: Texts, status: string): Answer {
+  const close = rankFaq(u).slice(0, 4).map((x) => tr(x.e.q, lang));
+  const starters: Record<string, string[]> = {
+    BAC: ["Comment se passe l'orientation universitaire ?", "Je ne sais pas quoi choisir, comment faire ?", "C'est quoi une licence ?", "Comment devenir ingénieur en Tunisie ?"],
+    PREPA: ["Comment se passe le concours national d'ingénieurs ?", "Quelles sont les écoles d'ingénieurs publiques ?", "Quelle différence entre MP et PC ?", "Et si je rate le concours après la prépa ?"],
+    LICENCE: ["C'est quoi un master ?", "C'est quoi le PFE ?", "C'est quoi la session de contrôle (rattrapage) ?", "Comment changer de filière (réorientation) ?"],
+  };
+  const starterQs = (starters[status] ?? starters.BAC).map((fr) => {
+    const e = FAQ.find((x) => x.q.fr === fr);
+    return e ? tr(e.q, lang) : fr;
+  });
+  const chips = close.length ? close : starterQs;
+  return { text: close.length ? t.closeIntro : t.help, links: [], chips, context: { intent: "help" } };
 }

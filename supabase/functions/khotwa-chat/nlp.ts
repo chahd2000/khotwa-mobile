@@ -109,7 +109,7 @@ const INTENT_WORDS: Record<string, string[]> = {
   explain: ["c est quoi", "c quoi", "qu est ce", "explique", "expliquer", "explication", "definition", "difference",
     "differences", "comparer", "comparaison", "debouches", "debouche", "metier", "metiers", "travail", "travailler",
     "salaire", "matiere", "matieres", "programme", "contenu", "duree", "combien d annees", "combien de temps", "choisir",
-    "conseilles", "meilleur", "meilleure", "pourquoi", "avantages", "inconvenients", "niveau", "diplome", "diplomes",
+    "conseilles", "meilleur", "meilleure", "pourquoi", "inconvenients", "niveau", "diplome", "diplomes",
     "شنوه هو", "شنوه هي", "شنيه", "فرق", "خدمه", "نخدم", "يخدم", "مواد", "ماده", "نختار", "اشنوه نقراو", "علاش",
     "شهاده", "قداش من عام"],
 };
@@ -177,6 +177,8 @@ export type Understanding = {
   tokens: string[];
   /** Nombre de mots-clés trouvés pour chaque sujet. */
   intentHits: Record<string, number>;
+  /** Sujets dont au moins un mot-clé est écrit exactement (pas seulement un mot proche). */
+  exactIntents: Set<string>;
   qtype?: string;
   doc?: number;
   section?: string;
@@ -187,10 +189,14 @@ export type Understanding = {
   sectionTokens: string[];
 };
 
+/** Mots courants qui ressemblent à des mots-clés (« se passe » ≠ « passeport ») : jamais pris comme mots-clés. */
+export const NOT_KEYWORDS = new Set(["passe", "passer", "passent", "passes", "dois", "doit"]);
+
 export function understand(message: string): Understanding {
   const tokens = tokenize(message);
-  const used = new Set<number>();
+  const used = new Set<number>(tokens.flatMap((t, i) => (NOT_KEYWORDS.has(t) ? [i] : [])));
   const intentHits: Record<string, number> = {};
+  const exactIntents = new Set<string>();
   let qtype: string | undefined;
   let doc: number | undefined;
   let section: string | undefined;
@@ -212,6 +218,11 @@ export function understand(message: string): Understanding {
     }
   }
 
+  // Sujets dont un mot-clé est écrit exactement (« stressé » oui ; « économie » ≈ « économiser » non).
+  for (const p of PHRASES) {
+    if (p.cat === "intent" && intentHits[p.value] && p.words.every((w) => tokens.includes(w))) exactIntents.add(p.value);
+  }
+
   // « les spécialités de l'ENIT » : on veut la liste, pas le lieu ni le rang.
   if (!qtype && tokens.some((t) => LIST_WORDS.includes(t))) qtype = "list";
 
@@ -224,7 +235,7 @@ export function understand(message: string): Understanding {
   });
 
   const searchTokens = tokens.filter((t, i) => !used.has(i) && !STOPWORDS.has(t) && t.length >= 2);
-  return { tokens, intentHits, qtype, doc, section, track, searchTokens, sectionTokens };
+  return { tokens, intentHits, exactIntents, qtype, doc, section, track, searchTokens, sectionTokens };
 }
 
 // ---------- 5. Trouver l'école ou la spécialité ----------

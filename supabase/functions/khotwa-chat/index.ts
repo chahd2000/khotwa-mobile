@@ -14,7 +14,7 @@ import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { Alias, findSpecialties, similar, STOPWORDS, tokenize, understand, Understanding } from "./nlp.ts";
 import { Answer, answerOrientation, Context, Lang, OrientationData, tr } from "./orientation.ts";
 import { Texts, TXT } from "./texts.ts";
-import { aiEnabled, answerFromData, askAI, KnowledgeData } from "./knowledge.ts";
+import { answerFromData, KnowledgeData, rankFaq, suggestions } from "./knowledge.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -287,7 +287,23 @@ Deno.serve(async (req) => {
       tr(s.institutions?.city, "fr"), tr(s.institutions?.city, "ar")].join(" "),
   }));
   let found = findSpecialties(u, searchable, data.aliases);
-  const intent = chooseIntent(u, found, prev);
+  let intent = chooseIntent(u, found, prev);
+  // Une question de la base de connaissances bien reconnue (« concours de réorientation »,
+  // « prépa ou licence »…) passe avant les actualités, les sites ou les conseils.
+  // Une suggestion touchée (question type exacte) va toujours à sa réponse.
+  const faqScore = rankFaq(u)[0]?.score ?? 0;
+  // Question générale (pas d'école précise ni de chiffre demandé) : la base de connaissances répond.
+  //   « je veux changer de filière », « comment se passe l'orientation » → pas de calcul de chances ;
+  //   « études de médecine », « comptabilité » (sans « score », « rang »…) → l'explication, pas les chiffres.
+  const noNumberAsked = !u.qtype || (u.qtype === "list" && !found.length);
+  const generalQuestion =
+    (intent === "orientation" && noNumberAsked && (!found.length || !(u.intentHits.orientation ?? 0))) ||
+    (intent === "documents" && !u.doc);
+  // (Pour les conseils, il faut une correspondance forte : « stressé avant le concours » reste un conseil.)
+  if (faqScore >= 100 || (faqScore >= 3 && (generalQuestion || ["news", "resources", "help", "greeting"].includes(intent))) ||
+    (intent === "tips" && (faqScore >= 6 || (faqScore >= 3 && !u.exactIntents.has("tips"))))) {
+    intent = "knowledge";
+  }
 
   // 2. Mémoire : compléter avec ce dont on parlait juste avant.
   let qtype = u.qtype;
@@ -329,30 +345,20 @@ Deno.serve(async (req) => {
       break;
     default: {
       // Question de connaissance, ou question que les règles ne reconnaissent pas :
-      // 1) nos données (domaines, sections, FAQ)  2) un conseil de l'app  3) l'IA si elle est branchée  4) le menu.
+      // 1) nos données (base de connaissances, domaines, sections, FAQ)  2) un conseil de l'app
+      // 3) sinon, les questions les plus proches en boutons (jamais un simple « pas compris »).
       const status = row?.status ?? "";
       const knowledge = await loadKnowledge(db);
       const fromData = answerFromData(u, lang, t, status, knowledge, data.specs);
       // Un conseil de l'app seulement si la question parle de conseils (réviser, stress…) ou n'a pas été reconnue.
       const askTips = intent !== "knowledge" || (u.intentHits.tips ?? 0) > 0;
       const tip = fromData || !askTips ? null : await answerTips(db, u, lang, t, status, true);
-      const own = fromData ?? tip;
-      // L'IA répond aux questions de connaissance (même si nos données ont un bout de réponse) et à tout ce qu'on ne sait pas.
-      const useAI = aiEnabled() && (intent === "knowledge" || !own);
-      const ai = useAI ? await askAI(message, lang, status, knowledge, await history(db), own?.text ?? null) : null;
-      if (ai) {
-        answer = {
-          text: `${ai}\n\n${t.aiNote}`,
-          links: own?.links ?? [],
-          chips: own?.chips,
-          context: { ...(own?.context ?? {}), intent: "knowledge" },
-        };
-      } else {
-        answer = own ?? { text: t.help, links: [], context: prev ?? {} };
-      }
+      answer = fromData ?? tip ?? suggestions(u, lang, t, status);
     }
   }
-  const chips = answer.chips?.length ? [...answer.chips, ...t.chips.slice(1, 3)] : t.chips;
+  const chips = answer.context.intent === "help" && answer.chips?.length
+    ? answer.chips
+    : answer.chips?.length ? [...answer.chips, ...t.chips.slice(1, 3)] : t.chips;
 
   // 4. Enregistrer la question et la réponse dans l'historique de l'étudiant.
   const { error } = await db.from("chat_messages").insert([

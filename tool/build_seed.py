@@ -103,7 +103,7 @@ out.append(insert('bac_sections', ['id', 'enum_code', 'name', 'coefficients', 's
                   [[s(x['id']), s(x['enum']), j(x['name']), j(x['coefficients']), arr(x['subjects']), s(i)]
                    for i, x in enumerate(bac['sections'])]))
 
-# Lettres RIASEC de chaque domaine (voir supabase/riasec.sql).
+# Lettres RIASEC de chaque domaine (voir supabase/migrations/20261219170945_test_riasec.sql).
 RIASEC = {
     'bac-art': ['A', 'R'], 'bac-dro': ['E', 'S', 'C'], 'bac-ens': ['S', 'A'], 'bac-ges': ['E', 'C'],
     'bac-inf': ['I', 'C', 'R'], 'bac-ing': ['R', 'I'], 'bac-let': ['A', 'S'], 'bac-san': ['I', 'S'],

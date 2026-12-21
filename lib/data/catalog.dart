@@ -14,7 +14,7 @@ import '../models/specialty.dart';
 /// Données de référence (contenu, orientation, documents).
 ///
 /// En ligne, elles viennent de la base Supabase (voir remote_catalog.dart et
-/// supabase/content.sql) et peuvent changer sans nouvelle APK. Les fichiers
+/// supabase/migrations/20261219161022_contenu.sql) et peuvent changer sans nouvelle APK. Les fichiers
 /// assets/data/ ne sont qu'une copie de secours (mode local, tests, premier
 /// lancement sans Internet).
 class Catalog {

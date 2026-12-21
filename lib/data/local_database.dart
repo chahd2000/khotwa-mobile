@@ -9,7 +9,7 @@ import 'key_value_store.dart';
 ///
 /// Tous les services passent par cette classe. En mode en ligne, les
 /// données de l'étudiant vont dans Supabase (userStore + onSaveStudent),
-/// sans changer les services (voir docs/SUPABASE.md).
+/// sans changer les services (voir docs/BACKEND.md).
 class LocalDatabase {
   LocalDatabase(this.store, {KeyValueStore? userStore, this.onSaveStudent}) : _user = userStore ?? store;
 

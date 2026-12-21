@@ -45,21 +45,9 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Dossier android (s'il n'est pas encore dans le dépôt)
-        run: |
-          if [ ! -d android ]; then
-            flutter create . --project-name khotwa_tn --org tn.supcom.khotwa --platforms android
-          fi
-
-      - name: Nom, icône, accès Internet et ouverture des liens
-        run: |
-          flutter pub get
-          dart run flutter_launcher_icons -f flutter_launcher_icons.yaml
-          # Vérifie que le logo est bien dans le dossier compilé (main) : l'icône par défaut de Flutter pèse ~1 Ko.
-          ls -la android/app/src/main/res/mipmap-xxxhdpi/
-          test "$(stat -c %s android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png)" -gt 5000
-          python3 tool/android_manifest.py android/app/src/main/AndroidManifest.xml
-          python3 tool/android_gradle.py android/app
+      # Même script que sur un PC : dossier android/, logo, manifeste, Gradle.
+      - name: Préparer Android
+        run: python3 tool/setup_android.py
 
       # Les clés Supabase viennent des « secrets » du dépôt (Settings → Secrets → Actions).
       # Sans secrets, l'APK fonctionne en mode local (code affiché à l'écran).

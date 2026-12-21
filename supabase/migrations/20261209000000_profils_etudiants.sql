@@ -1,7 +1,6 @@
 -- =====================================================================
 -- Khotwa · schéma de la base Supabase (PostgreSQL)
--- À coller une seule fois dans Supabase → SQL Editor → New query → Run.
--- Voir docs/SUPABASE.md pour toute la configuration.
+-- 1er fichier à installer (voir docs/BACKEND.md : ordre des fichiers).
 -- =====================================================================
 
 -- ---------------------------------------------------------------------

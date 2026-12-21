@@ -13,7 +13,7 @@
 /// l'écran), ce qui sert aux tests et à une démo sans Internet.
 ///
 /// La clé « anon » est faite pour être dans une app : la sécurité vient des
-/// règles RLS de la base (supabase/schema.sql), pas du secret de cette clé.
+/// règles RLS de la base (supabase/migrations/20261209000000_profils_etudiants.sql), pas du secret de cette clé.
 class BackendConfig {
   BackendConfig._();
 

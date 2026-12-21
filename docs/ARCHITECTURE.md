@@ -3,25 +3,24 @@
 ## Couches
 
 ```
-Écrans (features/*)  ──lisent──▶  AppState (Provider)  ◀──  LocaleController (langue)
-                                     │
-                                     ▼
-                     AuthBackend : SupabaseAuthBackend (en ligne) | LocalAuthBackend (local)
-                                     │
-                                     ▼
-                     Services (logique métier, sans Flutter)
-                                     │
-                     ┌───────────────┴───────────────┐
-                     ▼                               ▼
-          Catalog (assets/data, lecture seule)   LocalDatabase (données de l'étudiant)
-                                                     │
-                                                     ▼
-                                          KeyValueStore (SharedPreferences)
+Écrans (lib/features/*)  ──lisent──▶  AppState (Provider)  ◀──  LocaleController (langue)
+                                           │
+              ┌────────────────────────────┼─────────────────────────────┐
+              ▼                            ▼                             ▼
+   AuthBackend                      Services (Dart pur)           Services « en ligne »
+   Supabase | Local                 règles métier, testés         RiasecService, ChatService,
+   (comptes, code e-mail)           (FG, chances, coffre…)        ResourceService
+              │                            │                             │
+              ▼                            ▼                             ▼
+   Supabase Auth               Catalog (contenu)              Edge Functions (notre code)
+   + tables profiles/user_kv   ← RemoteCatalog (base)         riasec-score · khotwa-chat
+                               ← copie locale / assets/data
 ```
 
 - **Services** : du Dart pur, testable sans téléphone. Toutes les règles métier sont là.
-- **Catalog** : contenu de référence (actualités, articles, spécialités, tests, documents). Il vient du site web.
-- **LocalDatabase** : comptes, codes, sessions, lectures, cases cochées, choix. C'est la seule classe à remplacer pour passer à Firestore.
+- **Catalog** : le contenu (actualités, articles, spécialités, scores, documents). Il est lu en direct dans les tables Supabase par `RemoteCatalog`, gardé en copie sur le téléphone, et `assets/data` sert de secours sans Internet.
+- **LocalDatabase** : données de l'étudiant (lectures, cases cochées, vœux, favoris, récompenses). En ligne, elles sont enregistrées dans la table `user_kv` (une ligne par clé, visible seulement par l'étudiant).
+- **Fonctions serveur** (`supabase/functions/`) : le calcul du test RIASEC et le chatbot. C'est le back-end codé par l'équipe.
 - **AppConfig** : tous les seuils et délais au même endroit (code e-mail, probabilités, bonus de 7 %, points).
 
 ## Correspondance avec le diagramme de classes
@@ -33,7 +32,7 @@
 | | AuthService | `lib/services/auth_service.dart` |
 | | VerificationService | `lib/services/verification_service.dart` |
 | | EmailService, SmtpEmailService (+ DevInboxEmailService pour le mode simulé) | `lib/services/email_service.dart` |
-| | Back-end réel : Supabase Auth (comptes, code e-mail), tables `profiles` et `user_kv` | `lib/services/supabase_backend.dart`, `supabase/schema.sql` |
+| | Back-end réel : Supabase Auth (comptes, code e-mail), tables `profiles` et `user_kv` | `lib/services/supabase_backend.dart`, `supabase/migrations/20261209000000_profils_etudiants.sql` |
 | Profil académique | AcademicProfile, BacProfile, PrepaProfile, LicenceProfile, SubjectGrade | `lib/models/academic_profile.dart` |
 | | BacSection, PrepaTrack | `lib/models/enums.dart` |
 | | FGCalculator | `lib/services/fg_calculator.dart` |
@@ -64,13 +63,18 @@ Les diagrammes de classes d'origine sont dans [docs/uml/](uml/).
 | Inscription avec code (1/3 → 3/3) | `SignUpScreen` → `AuthService.requestSignUp` → `VerifyCodeScreen` → `AuthService.verifyCode` |
 | Connexion | `LoginScreen` → `signIn` (e-mail + mot de passe, sans code) |
 | Mot de passe oublié | `ForgotPasswordScreen` → `requestPasswordReset` → `resetPassword(code, nouveau mot de passe)` |
-| Contenu en direct | `AppState.reloadContent` → `RemoteCatalog.fetch` (tables de `supabase/content.sql`) |
+| Contenu en direct | `AppState.reloadContent` → `RemoteCatalog.fetch` (tables de `supabase/migrations/20261219161022_contenu.sql`) |
 | Accueil et notifications | `HomeScreen`, `PageHeader` (pastille), `showNotificationsSheet` (tout marquer lu) |
 | Actualités | `NewsScreen` (`getNews` : urgentes d'abord) → `NewsDetailScreen` (source) |
 | Conseils, marquer comme lu | `TipsScreen` → `ArticleScreen` → `ContentService.markAsRead` (une seule fois, + points) |
 | Test et spécialités | `openOrientation` → `TestScreen` → `ResultsScreen` → `SpecialtiesScreen` |
 | Coffre de documents | `VaultScreen` → `ChecklistScreen` → `DocumentVaultService.toggleItem` |
-| Profil et déconnexion | `ProfileScreen` → `showConfirmSheet` → `AuthService.logout` (session invalidée) |
+| Test RIASEC | `RiasecCard` → `RiasecScreen` → `RiasecService.submit` → fonction serveur `riasec-score` → table `riasec_attempts` |
+| Chatbot | `ChatScreen` → `ChatService.send` → fonction serveur `khotwa-chat` (nlp.ts → orientation.ts → texts.ts) → table `chat_messages` |
+| Spécialités et ressources | Accueil → `SpecialtiesScreen` (recherche, filtres) · `ResourcesScreen` (table `resources`) |
+| Rappels des dates limites | `NewsDetailScreen` (sauvegarde) → `AppState.syncReminders` → `DeadlineReminders` → `PhoneNotifications` |
+| Points et badges | `AppState.checkRewards` → `RewardService.award` (une fois par action) → `PointsScreen` |
+| Profil et déconnexion | `ProfileScreen` → `showConfirmSheet` → `AuthService.logout` (session invalidée, rappels effacés) |
 
 ## Règles du code e-mail
 

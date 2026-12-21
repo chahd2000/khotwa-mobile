@@ -34,8 +34,9 @@ ios/Flutter/Generated.xcconfig
 ios/Flutter/flutter_export_environment.sh
 **/xcuserdata/
 
-# Secrets Firebase (à ne jamais committer)
+# Secrets (à ne jamais committer)
 .env
+env.json
 **/google-services.json
 **/GoogleService-Info.plist
 
@@ -44,8 +45,13 @@ ios/Flutter/flutter_export_environment.sh
 Thumbs.db
 *.log
 
-# Clés Supabase locales (voir env.example.json)
-env.json
+# Supabase CLI (fichiers locaux)
+supabase/.temp/
+supabase/.branches/
+
+# Dossier généré par tool/setup_android.py
+android/
 
 # Python
 __pycache__/
+node_modules/

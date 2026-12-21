@@ -39,7 +39,7 @@ typedef MailTransport = Future<void> Function({
 
 /// Envoi réel (UML : SmtpEmailService). Il ne contient que le message ;
 /// le transport est injecté, ce qui garde les identifiants SMTP hors de
-/// l'application. Voir docs/SUPABASE.md.
+/// l'application. Voir docs/BACKEND.md.
 class SmtpEmailService implements EmailService {
   SmtpEmailService(this.transport);
 

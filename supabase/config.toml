@@ -1,0 +1,15 @@
+# Configuration de la CLI Supabase (https://supabase.com/docs/guides/cli).
+# Sert à lier le dossier au projet en ligne (supabase link) puis à envoyer
+# la base (supabase db push) et les fonctions serveur (supabase functions deploy).
+project_id = "khotwa"
+
+[db]
+major_version = 17
+
+# Nos deux fonctions serveur : il faut être connecté pour les appeler
+# (le jeton de l'étudiant est vérifié avant d'exécuter le code).
+[functions.riasec-score]
+verify_jwt = true
+
+[functions.khotwa-chat]
+verify_jwt = true

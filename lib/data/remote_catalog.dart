@@ -1,7 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Lit tout le contenu de Khotwa dans la base Supabase (tables publiques
-/// décrites dans supabase/content.sql).
+/// décrites dans supabase/migrations/20261219161022_contenu.sql).
 ///
 /// Le résultat garde la même forme que les anciens fichiers JSON, pour que
 /// [Catalog.fromJson] et tous les écrans restent inchangés.

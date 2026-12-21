@@ -10,7 +10,7 @@ import '../models/enums.dart';
 import 'auth_backend.dart';
 import 'auth_service.dart';
 
-/// Vrai back-end en ligne, avec Supabase (voir docs/SUPABASE.md).
+/// Vrai back-end en ligne, avec Supabase (voir docs/BACKEND.md).
 ///
 /// - **Comptes** : Supabase Auth. Le mot de passe est haché par le serveur
 ///   (bcrypt), jamais stocké dans l'app.
@@ -229,7 +229,7 @@ class SupabaseAuthBackend implements AuthBackend {
   @override
   Future<void> deleteAccount() async {
     try {
-      // Fonction SQL « delete_my_account » (supabase/schema.sql).
+      // Fonction SQL « delete_my_account » (supabase/migrations/20261209000000_profils_etudiants.sql).
       await client.rpc('delete_my_account');
     } catch (err) {
       throw _map(err);

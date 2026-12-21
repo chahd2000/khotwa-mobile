@@ -56,7 +56,8 @@ Les fichiers de [`supabase/migrations/`](../supabase/migrations) s'exécutent **
 | 3 | `20261219170945_test_riasec.sql` | Test RIASEC : profils, 60 questions (18 actives par version), résultats |
 | 4 | `20261219183544_chatbot.sql` | Historique du chat, surnoms des écoles |
 | 5 | `20261219200000_stockage_guides.sql` | Dossier de stockage `guides` |
-| 6 | `seed.sql` (dans `supabase/`) | Le contenu : actualités, spécialités, scores, papiers, conseils… |
+| 6 | `20261221120000_conseils_riches.sql` | Conseils par niveau (`levels`) et contenu riche (`blocks` : vidéos, témoignages, tests, outils, numéros d'aide) |
+| 7 | `seed.sql` (dans `supabase/`) | Le contenu : actualités, spécialités, scores, papiers, conseils… |
 
 Tous les fichiers peuvent être relancés sans erreur. `seed.sql` **remplace** le contenu des tables de contenu : relancé après des modifications faites dans le tableau de bord, il les efface.
 

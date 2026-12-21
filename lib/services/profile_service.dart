@@ -24,14 +24,16 @@ class ProfileService {
 
   Future<ProfileSummary> getProfile(Student s) async {
     final reads = await db.articleReads(s.id);
+    final mine = content.articlesFor(s.status);
     final progress = await vault.getOverallProgress(s);
     return ProfileSummary(
       fullName: s.fullName,
       email: s.email,
       status: s.status,
       points: s.points,
-      articlesRead: reads.length,
-      articlesTotal: content.articles.length,
+      // Conseils lus parmi ceux de son niveau.
+      articlesRead: mine.where((a) => reads.containsKey(a.id)).length,
+      articlesTotal: mine.length,
       documentsPercent: (progress.percent() * 100).round(),
     );
   }

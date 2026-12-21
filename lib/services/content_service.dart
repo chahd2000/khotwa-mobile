@@ -68,13 +68,19 @@ class ContentService {
     return true;
   }
 
-  /// Article de la semaine : tourne chaque semaine dans la liste (règle du site).
-  WeeklyTip getWeeklyTip() {
+  /// Conseils d'un niveau (Bac, Prépa ou Licence).
+  List<Article> articlesFor(StudyStatus status) => [for (final a in articles) if (a.isFor(status)) a];
+
+  /// Conseil de la semaine : tourne chaque semaine dans les conseils du niveau
+  /// de l'étudiant (tous les conseils si aucun niveau n'est donné).
+  WeeklyTip getWeeklyTip([StudyStatus? status]) {
     final now = clock();
     final jan1 = DateTime(now.year, 1, 1);
     final week = now.difference(jan1).inDays ~/ 7;
     final weekStart = DateTime(now.year, now.month, now.day).subtract(Duration(days: now.weekday - 1));
-    return WeeklyTip(article: articles[week % articles.length], weekStart: weekStart);
+    final pool = status == null ? articles : articlesFor(status);
+    final list = pool.isEmpty ? articles : pool;
+    return WeeklyTip(article: list[week % list.length], weekStart: weekStart);
   }
 
   // ---- Favoris (dates limites sauvegardées, repris du site web) ----

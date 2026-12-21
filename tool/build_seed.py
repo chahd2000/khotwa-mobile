@@ -163,9 +163,10 @@ out.append(insert('news', ['id', 'title', 'summary', 'required_docs', 'source', 
 art = load('articles.json')
 out.append(insert('article_categories', ['id', 'name'], [[s(c['id']), j(c['name'])] for c in art['categories']]))
 out.append(insert('articles', ['id', 'category_id', 'emoji', 'reading_minutes', 'title', 'intro', 'sections',
-                               'sources'],
+                               'sources', 'levels', 'blocks'],
                   [[s(a['id']), s(a['categoryId']), s(a.get('emoji')), s(a.get('readingMinutes', 1)), j(a['title']),
-                    j(a['intro']), j(a.get('sections', [])), j(a.get('sources', []))] for a in art['articles']]))
+                    j(a['intro']), j(a.get('sections', [])), j(a.get('sources', [])),
+                    arr(a.get('levels', ['BAC', 'PREPA', 'LICENCE'])), j(a.get('blocks', []))] for a in art['articles']]))
 
 docs = load('documents.json')
 out.append(insert('document_categories', ['id', 'icon', 'name', 'description', 'intro', 'admin_info', 'is_example',

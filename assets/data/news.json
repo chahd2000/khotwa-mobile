@@ -367,5 +367,127 @@
     ],
     "urgent": false,
     "isExample": false
+  },
+  {
+    "id": 10,
+    "title": {
+      "ar": "المناظرات الوطنية للدخول لمراحل تكوين المهندسين: دورة 2027",
+      "fr": "Concours nationaux d'entrée aux cycles d'ingénieurs : session 2027"
+    },
+    "summary": {
+      "ar": "قرار فتح المناظرات يتنشر في الرائد الرسمي في الربيع: في 2026 تنشر نهار 3 أفريل 2026، وكان فيه 3238 بلاصة في الاختصاصات الكل. التسجيل، الرزنامة، الاستدعاءات والنتائج الكل على الموقع الرسمي للمناظرات. تبّع الموقع من مارس باش ما تفوتكش آجال التسجيل.",
+      "fr": "L'arrêté d'ouverture des concours paraît au JORT au printemps : en 2026, il a été publié le 3 avril 2026, avec 3 238 places toutes spécialités confondues. Inscriptions, calendrier des épreuves, convocations et résultats sont tous sur le site officiel des concours. Suis-le dès mars pour ne pas rater la période d'inscription."
+    },
+    "requiredDocs": [
+      {
+        "ar": "التسجيل على الخط في موقع المناظرات",
+        "fr": "Inscription en ligne sur le site des concours"
+      },
+      {
+        "ar": "بطاقة التعريف الوطنية",
+        "fr": "Carte d'identité nationale"
+      },
+      {
+        "ar": "معلوم المشاركة (حسب البلاغ الرسمي)",
+        "fr": "Frais de participation (selon le communiqué officiel)"
+      }
+    ],
+    "source": {
+      "ar": "موقع المناظرات الوطنية للدخول لمراحل تكوين المهندسين",
+      "fr": "Site des concours nationaux d'entrée aux cycles d'ingénieurs"
+    },
+    "sourceUrl": "https://concours-ingenieurs.rnu.tn",
+    "publishedAt": "2026-04-03",
+    "deadline": null,
+    "category": "concours",
+    "categoryName": {
+      "ar": "مناظرات المهندسين",
+      "fr": "Concours d'ingénieurs"
+    },
+    "levels": [
+      "PREPA"
+    ],
+    "urgent": false,
+    "isExample": false
+  },
+  {
+    "id": 11,
+    "title": {
+      "ar": "بعد المناظرة: النتائج، الاختيارات وتأكيد التوجيه",
+      "fr": "Après le concours : résultats, choix et confirmation d'affectation"
+    },
+    "summary": {
+      "ar": "بعد الكتابي والشفاهي، تعمّر اختياراتك (المدارس والشعب) حسب الترتيب متاعك. النتائج النهائية لدورة 2026 تنشرت نهار 12 أوت 2026 على موقع المناظرات. بعد ما تتوجّه، لازم تأكد النتيجة متاعك على نفس الموقع في الآجال، وإلا تخسر البلاصة.",
+      "fr": "Après l'écrit et l'oral, tu saisis tes choix (écoles et filières) selon ton rang. Les résultats définitifs de la session 2026 ont été publiés le 12 août 2026 sur le site des concours. Une fois affecté, tu dois confirmer ton résultat sur ce même site dans les délais, sinon tu perds ta place."
+    },
+    "requiredDocs": [
+      {
+        "ar": "الترتيب متاعك في المناظرة",
+        "fr": "Ton rang au concours"
+      },
+      {
+        "ar": "قائمة اختياراتك مرتّبة",
+        "fr": "Ta liste de choix, classée"
+      },
+      {
+        "ar": "تأكيد التوجيه على الخط",
+        "fr": "Confirmation de l'affectation en ligne"
+      }
+    ],
+    "source": {
+      "ar": "موقع المناظرات الوطنية للدخول لمراحل تكوين المهندسين",
+      "fr": "Site des concours nationaux d'entrée aux cycles d'ingénieurs"
+    },
+    "sourceUrl": "https://concours-ingenieurs.rnu.tn",
+    "publishedAt": "2026-08-12",
+    "deadline": null,
+    "category": "concours",
+    "categoryName": {
+      "ar": "مناظرات المهندسين",
+      "fr": "Concours d'ingénieurs"
+    },
+    "levels": [
+      "PREPA"
+    ],
+    "urgent": false,
+    "isExample": false
+  },
+  {
+    "id": 12,
+    "title": {
+      "ar": "التوجيه الجامعي 2027: الدليل والدورات",
+      "fr": "Orientation universitaire 2027 : le guide et les tours"
+    },
+    "summary": {
+      "ar": "دليل التوجيه الجامعي يتنشر كل صيف على البوابة الرسمية، مع سكورات آخر الموجّهين والمعادلات حسب الشعبة. التوجيه يصير على دورات: تعمّر الرغبات متاعك على الخط في كل دورة، وتثبّت النتيجة. حضّر من توّا: احسب السكور متاعك في Khotwa وشوف الاختصاصات اللي تناسبك.",
+      "fr": "Le guide de l'orientation universitaire est publié chaque été sur le portail officiel, avec les scores des derniers orientés et les formules par section. L'orientation se fait en plusieurs tours : tu saisis tes vœux en ligne à chaque tour, puis tu confirmes ton résultat. Prépare-toi dès maintenant : calcule ton score dans Khotwa et regarde les spécialités qui te correspondent."
+    },
+    "requiredDocs": [
+      {
+        "ar": "رقم بطاقة التعريف وكلمة السر متاع التوجيه",
+        "fr": "Numéro de CIN et code d'accès à l'orientation"
+      },
+      {
+        "ar": "قائمة الرغبات مرتّبة",
+        "fr": "Ta liste de vœux, classée"
+      }
+    ],
+    "source": {
+      "ar": "البوابة الرسمية للتوجيه الجامعي",
+      "fr": "Portail officiel de l'orientation universitaire"
+    },
+    "sourceUrl": "https://www.orientation.tn",
+    "publishedAt": "2026-12-21",
+    "deadline": null,
+    "category": "orientation",
+    "categoryName": {
+      "ar": "التوجيه الجامعي",
+      "fr": "Orientation universitaire"
+    },
+    "levels": [
+      "BAC"
+    ],
+    "urgent": false,
+    "isExample": false
   }
 ]

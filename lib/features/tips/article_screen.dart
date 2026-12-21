@@ -9,6 +9,7 @@ import '../../l10n/labels.dart';
 import '../../l10n/strings.dart';
 import '../../models/content.dart';
 import '../../state/app_state.dart';
+import 'article_blocks.dart';
 
 /// Mode lecture d'un article, avec « marquer comme lu » explicite.
 class ArticleScreen extends StatelessWidget {
@@ -82,6 +83,8 @@ class ArticleScreen extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(s.body.on(context), style: t.bodyLarge),
                 ],
+                // Vidéos, témoignages, tests, outils, liens et numéros d'aide.
+                for (final b in article.blocks) ArticleBlockView(b),
                 const SizedBox(height: 24),
                 Text(context.tr('tips.sources'), style: t.titleMedium),
                 const SizedBox(height: 10),

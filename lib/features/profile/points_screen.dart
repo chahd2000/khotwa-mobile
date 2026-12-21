@@ -123,8 +123,8 @@ class _PointsScreenState extends State<PointsScreen> {
                   icon: Icons.menu_book_rounded,
                   label: context.tr('reward.earn.tips'),
                   points: '+${AppConfig.pointsPerArticle}',
-                  status: '$reads/${state.content.articles.length}',
-                  done: reads >= state.content.articles.length,
+                  status: '$reads/${state.content.articlesFor(student.status).length}',
+                  done: reads >= state.content.articlesFor(student.status).length,
                   onTap: () => _tab(MainShellState.tips),
                 ),
                 _Earn(

@@ -26,7 +26,7 @@ class HomeScreen extends StatelessWidget {
     final state = context.watch<AppState>();
     final student = state.student!;
     final latest = state.content.getLatestNews(1, student.status);
-    final tip = state.content.getWeeklyTip();
+    final tip = state.content.getWeeklyTip(student.status);
     final hasTest = state.orientation.hasTest(student.status);
     final t = Theme.of(context).textTheme;
 

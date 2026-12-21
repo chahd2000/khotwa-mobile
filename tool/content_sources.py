@@ -23,6 +23,8 @@ CAT_ETRANGER = t("القراية في الخارج", "Études à l'étranger")
 CAT_INGENIEUR = t("من الإجازة للهندسة", "De la licence à l'ingénieur")
 CAT_SECURITE = t("الأمن والديوانة", "Sécurité & douane")
 CAT_DEFENSE = t("الأكاديميات العسكرية", "Académies militaires")
+CAT_CONCOURS = t("مناظرات المهندسين", "Concours d'ingénieurs")
+CAT_ORIENTATION = t("التوجيه الجامعي", "Orientation universitaire")
 
 NEWS = [
     {
@@ -228,6 +230,76 @@ NEWS = [
         "levels": ["BAC"],
         "urgent": False, "isExample": False,
     },
+    # ---- Prépa : concours nationaux d'entrée aux cycles d'ingénieurs ----
+    {
+        "id": 10,
+        "title": t("المناظرات الوطنية للدخول لمراحل تكوين المهندسين: دورة 2027",
+                   "Concours nationaux d'entrée aux cycles d'ingénieurs : session 2027"),
+        "summary": t(
+            "قرار فتح المناظرات يتنشر في الرائد الرسمي في الربيع: في 2026 تنشر نهار 3 أفريل 2026، وكان فيه 3238 بلاصة في الاختصاصات الكل. "
+            "التسجيل، الرزنامة، الاستدعاءات والنتائج الكل على الموقع الرسمي للمناظرات. تبّع الموقع من مارس باش ما تفوتكش آجال التسجيل.",
+            "L'arrêté d'ouverture des concours paraît au JORT au printemps : en 2026, il a été publié le 3 avril 2026, avec 3 238 places "
+            "toutes spécialités confondues. Inscriptions, calendrier des épreuves, convocations et résultats sont tous sur le site officiel "
+            "des concours. Suis-le dès mars pour ne pas rater la période d'inscription."),
+        "requiredDocs": [
+            t("التسجيل على الخط في موقع المناظرات", "Inscription en ligne sur le site des concours"),
+            t("بطاقة التعريف الوطنية", "Carte d'identité nationale"),
+            t("معلوم المشاركة (حسب البلاغ الرسمي)", "Frais de participation (selon le communiqué officiel)"),
+        ],
+        "source": t("موقع المناظرات الوطنية للدخول لمراحل تكوين المهندسين", "Site des concours nationaux d'entrée aux cycles d'ingénieurs"),
+        "sourceUrl": "https://concours-ingenieurs.rnu.tn",
+        "publishedAt": "2026-04-03",
+        "deadline": None,
+        "category": "concours", "categoryName": CAT_CONCOURS,
+        "levels": ["PREPA"],
+        "urgent": False, "isExample": False,
+    },
+    {
+        "id": 11,
+        "title": t("بعد المناظرة: النتائج، الاختيارات وتأكيد التوجيه",
+                   "Après le concours : résultats, choix et confirmation d'affectation"),
+        "summary": t(
+            "بعد الكتابي والشفاهي، تعمّر اختياراتك (المدارس والشعب) حسب الترتيب متاعك. النتائج النهائية لدورة 2026 تنشرت نهار 12 أوت 2026 "
+            "على موقع المناظرات. بعد ما تتوجّه، لازم تأكد النتيجة متاعك على نفس الموقع في الآجال، وإلا تخسر البلاصة.",
+            "Après l'écrit et l'oral, tu saisis tes choix (écoles et filières) selon ton rang. Les résultats définitifs de la session 2026 "
+            "ont été publiés le 12 août 2026 sur le site des concours. Une fois affecté, tu dois confirmer ton résultat sur ce même site "
+            "dans les délais, sinon tu perds ta place."),
+        "requiredDocs": [
+            t("الترتيب متاعك في المناظرة", "Ton rang au concours"),
+            t("قائمة اختياراتك مرتّبة", "Ta liste de choix, classée"),
+            t("تأكيد التوجيه على الخط", "Confirmation de l'affectation en ligne"),
+        ],
+        "source": t("موقع المناظرات الوطنية للدخول لمراحل تكوين المهندسين", "Site des concours nationaux d'entrée aux cycles d'ingénieurs"),
+        "sourceUrl": "https://concours-ingenieurs.rnu.tn",
+        "publishedAt": "2026-08-12",
+        "deadline": None,
+        "category": "concours", "categoryName": CAT_CONCOURS,
+        "levels": ["PREPA"],
+        "urgent": False, "isExample": False,
+    },
+    # ---- Bac : orientation universitaire ----
+    {
+        "id": 12,
+        "title": t("التوجيه الجامعي 2027: الدليل والدورات", "Orientation universitaire 2027 : le guide et les tours"),
+        "summary": t(
+            "دليل التوجيه الجامعي يتنشر كل صيف على البوابة الرسمية، مع سكورات آخر الموجّهين والمعادلات حسب الشعبة. "
+            "التوجيه يصير على دورات: تعمّر الرغبات متاعك على الخط في كل دورة، وتثبّت النتيجة. حضّر من توّا: احسب السكور متاعك في Khotwa "
+            "وشوف الاختصاصات اللي تناسبك.",
+            "Le guide de l'orientation universitaire est publié chaque été sur le portail officiel, avec les scores des derniers orientés "
+            "et les formules par section. L'orientation se fait en plusieurs tours : tu saisis tes vœux en ligne à chaque tour, puis tu "
+            "confirmes ton résultat. Prépare-toi dès maintenant : calcule ton score dans Khotwa et regarde les spécialités qui te correspondent."),
+        "requiredDocs": [
+            t("رقم بطاقة التعريف وكلمة السر متاع التوجيه", "Numéro de CIN et code d'accès à l'orientation"),
+            t("قائمة الرغبات مرتّبة", "Ta liste de vœux, classée"),
+        ],
+        "source": t("البوابة الرسمية للتوجيه الجامعي", "Portail officiel de l'orientation universitaire"),
+        "sourceUrl": "https://www.orientation.tn",
+        "publishedAt": "2026-12-21",
+        "deadline": None,
+        "category": "orientation", "categoryName": CAT_ORIENTATION,
+        "levels": ["BAC"],
+        "urgent": False, "isExample": False,
+    }
 ]
 
 
@@ -605,3 +677,12 @@ ARTICLES = [
         ],
     },
 ]
+
+
+# ======================================================================
+# Conseils enrichis : niveaux, vidéos, témoignages, tests, outils
+# (voir tool/content_rich.py). Les textes ci-dessus sont gardés tels quels.
+# ======================================================================
+from content_rich import enrich  # noqa: E402
+
+CATEGORIES, ARTICLES = enrich(CATEGORIES, ARTICLES)

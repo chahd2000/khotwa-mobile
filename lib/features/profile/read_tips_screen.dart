@@ -29,9 +29,10 @@ class ReadTipsScreen extends StatelessWidget {
           builder: (context, snap) {
             if (!snap.hasData) return const Loading();
             final reads = snap.data!;
-            final read = state.content.articles.where((a) => reads.containsKey(a.id)).toList()
+            final mine = state.content.articlesFor(state.student!.status);
+            final read = mine.where((a) => reads.containsKey(a.id)).toList()
               ..sort((a, b) => reads[b.id]!.compareTo(reads[a.id]!));
-            final total = state.content.articles.length;
+            final total = mine.length;
             return ListView(
               padding: const EdgeInsets.all(18),
               children: [

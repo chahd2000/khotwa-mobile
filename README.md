@@ -60,8 +60,8 @@ L'interface est en **français** et en **arabe tunisien** (de droite à gauche).
 | **Accueil** | Carte du test RIASEC, raccourcis (Spécialités, Ressources, Documents avec progression), dernière actualité, conseil de la semaine, notifications. |
 | **Test RIASEC** | 18 affirmations, une version Bac et une version prépa. Résultat : code à 3 lettres expliqué, points forts, domaines conseillés avec « pourquoi », spécialités en Tunisie. Calcul fait par le serveur. |
 | **Spécialités** | Toutes les spécialités du niveau de l'étudiant, avec recherche, filtres (domaine, région, ville, chance) et estimation **Sûr · Probable · Incertain · Peu probable**. Liste ordonnée de vœux. |
-| **Actualités** | Concours et dates limites, urgentes d'abord, filtres, source officielle. Une actualité sauvegardée déclenche un **rappel la veille et le jour même**, dans la barre de notifications du téléphone. |
-| **Conseils** | Articles de vie universitaire, temps de lecture, statut lu ou non lu. |
+| **Actualités** | Concours et dates limites, urgentes d'abord, filtres (le filtre « Mon niveau » ne propose que les catégories qui ont des actualités pour ton niveau), source officielle. Une actualité sauvegardée déclenche un **rappel la veille et le jour même**, dans la barre de notifications du téléphone. |
+| **Conseils** | Des conseils **propres à chaque niveau** (Bac, prépa, licence) : vraies vidéos YouTube, témoignages réels avec leur source, petits tests d'auto-évaluation, outils interactifs (minuteur Pomodoro, respiration guidée, calculateur de budget), numéros d'aide officiels, liens officiels. Statut lu ou non lu. |
 | **Documents** | CIN, passeport, CTI, bourse, foyer, carnet blanc : pièces à cocher, progression, où aller, coût, lien officiel. |
 | **Ressources** | Sites officiels et guides PDF (orientation, concours d'ingénieurs). |
 | **Assistant** | Chatbot en français et en tunisien : papiers, dernier score ou rang d'une école, chances de l'étudiant, actualités, sites, résultat RIASEC. Il tolère les fautes de frappe et se souvient de la question précédente. |

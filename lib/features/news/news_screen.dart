@@ -26,6 +26,9 @@ class NewsScreen extends StatefulWidget {
 class _NewsScreenState extends State<NewsScreen> {
   late String _filter = widget.initialFilter ?? 'all';
   bool _mine = true;
+
+  /// Filtre réellement affiché (« Tout » si la catégorie choisie n'a rien pour ce niveau).
+  String _shown = 'all';
   bool _openOnly = true;
   final _query = TextEditingController();
 
@@ -40,12 +43,20 @@ class _NewsScreenState extends State<NewsScreen> {
     final state = context.watch<AppState>();
     final student = state.student!;
     final now = DateTime.now();
-    final categories = <String, L10nText>{for (final n in state.catalog.news) n.category: n.categoryName};
+    // Catégories proposées : seulement celles qui ont des actualités pour le
+    // niveau de l'étudiant quand « Mon niveau » est coché. Ainsi, toucher une
+    // catégorie affiche toujours quelque chose.
+    final categories = <String, L10nText>{
+      for (final n in state.catalog.news)
+        if (!_mine || n.levels.contains(student.status)) n.category: n.categoryName,
+    };
+    final filter = _filter == 'all' || _filter == 'urgent' || categories.containsKey(_filter) ? _filter : 'all';
+    _shown = filter;
     final q = _query.text.trim().toLowerCase();
 
     final list = state.content.getNews().where((n) {
-      if (_filter == 'urgent' && !state.content.isUrgent(n)) return false;
-      if (_filter != 'all' && _filter != 'urgent' && n.category != _filter) return false;
+      if (filter == 'urgent' && !state.content.isUrgent(n)) return false;
+      if (filter != 'all' && filter != 'urgent' && n.category != filter) return false;
       if (_mine && !n.levels.contains(student.status)) return false;
       if (_openOnly && !n.isOpen(now)) return false;
       if (q.isNotEmpty && !'${n.title.all} ${n.source.all} ${n.summary.all}'.toLowerCase().contains(q)) return false;
@@ -100,7 +111,16 @@ class _NewsScreenState extends State<NewsScreen> {
                     selected: _mine,
                     selectedColor: AppColors.blueSoft,
                     labelStyle: TextStyle(color: _mine ? AppColors.blue : AppColors.navy, fontWeight: FontWeight.w700),
-                    onSelected: (v) => setState(() => _mine = v),
+                    onSelected: (v) => setState(() {
+                      _mine = v;
+                      // La catégorie choisie n'existe pas pour mon niveau : retour à « Tout ».
+                      if (v &&
+                          _filter != 'all' &&
+                          _filter != 'urgent' &&
+                          !state.catalog.news.any((n) => n.category == _filter && n.levels.contains(student.status))) {
+                        _filter = 'all';
+                      }
+                    }),
                   ),
                   FilterChip(
                     label: Text(context.tr('news.openOnly')),
@@ -124,7 +144,7 @@ class _NewsScreenState extends State<NewsScreen> {
   }
 
   Widget _chip(String id, String label) {
-    final selected = _filter == id;
+    final selected = _shown == id;
     return Padding(
       padding: const EdgeInsetsDirectional.only(end: 8),
       child: ChoiceChip(

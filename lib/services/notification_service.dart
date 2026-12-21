@@ -42,7 +42,7 @@ class NotificationService {
       ));
     }
 
-    final tip = content.getWeeklyTip();
+    final tip = content.getWeeklyTip(student.status);
     final tipId = 'tip-${tip.weekStart.toIso8601String().substring(0, 10)}';
     out.add(AppNotification(
       id: tipId,

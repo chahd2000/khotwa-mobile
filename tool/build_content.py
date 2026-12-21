@@ -35,6 +35,9 @@ def convert(o):
     if is_l10n(o):
         return {k: v for k, v in o.items() if k != 'en'}
     if isinstance(o, dict):
+        if o.get('type') == 'video':
+            # Titre d'origine de la vidéo YouTube : on le garde tel quel, sans traduction.
+            return {k: (v if k == 'title' else convert(v)) for k, v in o.items()}
         return {k: convert(v) for k, v in o.items()}
     if isinstance(o, list):
         return [convert(v) for v in o]
@@ -98,8 +101,8 @@ def check(o, path):
     elif isinstance(o, list):
         for i, v in enumerate(o):
             check(v, f'{path}[{i}]')
-    elif isinstance(o, str) and is_ar(o):
-        left.append(path)
+    elif isinstance(o, str) and is_ar(o) and not path.endswith('].title'):
+        left.append(path)  # (les titres d'origine des vidéos restent tels quels)
 
 
 for name in sorted(os.listdir(DATA)):

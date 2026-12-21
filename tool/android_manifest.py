@@ -41,6 +41,15 @@ if 'android:scheme="https"' not in xml:
     else:
         xml = xml.replace("</manifest>", "    <queries>" + LINKS + "\n    </queries>\n</manifest>", 1)
 
+# Appeler un numéro d'aide depuis un conseil (lien tel:).
+DIAL = """
+        <intent>
+            <action android:name="android.intent.action.DIAL"/>
+            <data android:scheme="tel"/>
+        </intent>"""
+if 'android:scheme="tel"' not in xml:
+    xml = xml.replace("<queries>", "<queries>" + DIAL, 1)
+
 if "android.permission.RECEIVE_BOOT_COMPLETED" not in xml:
     xml = xml.replace(
         "<application",

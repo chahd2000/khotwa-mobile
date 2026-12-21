@@ -93,6 +93,8 @@ class RemoteCatalog {
               'intro': a['intro'],
               'sections': a['sections'],
               'sources': a['sources'],
+              'levels': a['levels'],
+              'blocks': a['blocks'],
             }
         ],
       },

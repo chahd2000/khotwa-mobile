@@ -48,6 +48,13 @@
         "ar": "الراحة",
         "fr": "Bien-être"
       }
+    },
+    {
+      "id": 8,
+      "name": {
+        "ar": "منهجية القراية",
+        "fr": "Méthode de travail"
+      }
     }
   ],
   "articles": [
@@ -55,7 +62,7 @@
       "id": 1,
       "emoji": "💸",
       "categoryId": 2,
-      "readingMinutes": 3,
+      "readingMinutes": 7,
       "title": {
         "ar": "كيفاش ما تصرفش مصروف شهر كامل في جمعة وحدة؟",
         "fr": "Comment ne pas dépenser l'argent du mois en une semaine ?"
@@ -107,13 +114,159 @@
           },
           "url": null
         }
+      ],
+      "levels": [
+        "LICENCE"
+      ],
+      "blocks": [
+        {
+          "type": "tool",
+          "tool": "budget"
+        },
+        {
+          "type": "video",
+          "youtube": "M4WzkeOoNZs",
+          "title": "15 Conseils budget pour les étudiants",
+          "lang": "fr"
+        },
+        {
+          "type": "testimony",
+          "who": {
+            "ar": "أريان، طالبة في العلوم السياسية (UQAM)",
+            "fr": "Ariane, étudiante en science politique (UQAM)"
+          },
+          "text": {
+            "ar": "جرّبت «تقنية الكرّاس الصغير»: تكتب كل مصروف باش تعرف وين تمشي فلوسها.",
+            "fr": "Elle teste la « technique du petit cahier » : noter chaque dépense pour savoir où part son argent."
+          },
+          "url": "https://www.youtube.com/shorts/HyVAfBwaT0k"
+        },
+        {
+          "type": "quiz",
+          "title": {
+            "ar": "الميزانية متاعك تكمّل الشهر؟",
+            "fr": "Ton budget tient-il le mois ?"
+          },
+          "intro": null,
+          "questions": [
+            {
+              "ar": "ما نعرفش بالضبط وين مشات فلوسي الشهر اللي فات.",
+              "fr": "Je ne sais pas exactement où est passé mon argent le mois dernier."
+            },
+            {
+              "ar": "نشري ماكلة جاهزة ولا livraison أكثر من مرتين في الجمعة.",
+              "fr": "J'achète à manger tout prêt ou en livraison plus de 2 fois par semaine."
+            },
+            {
+              "ar": "نكمّل الفلوس قبل آخر الشهر.",
+              "fr": "Je n'ai plus d'argent avant la fin du mois."
+            },
+            {
+              "ar": "نشري حاجات ما كنتش ناوي عليها.",
+              "fr": "J'achète des choses que je n'avais pas prévues."
+            },
+            {
+              "ar": "ما نخبّي حتى شي للطوارئ.",
+              "fr": "Je ne mets rien de côté pour les imprévus."
+            }
+          ],
+          "options": [
+            {
+              "label": {
+                "ar": "أبداً",
+                "fr": "Jamais"
+              },
+              "score": 0
+            },
+            {
+              "label": {
+                "ar": "ساعات",
+                "fr": "Parfois"
+              },
+              "score": 1
+            },
+            {
+              "label": {
+                "ar": "برشا",
+                "fr": "Souvent"
+              },
+              "score": 2
+            },
+            {
+              "label": {
+                "ar": "ديما",
+                "fr": "Presque toujours"
+              },
+              "score": 3
+            }
+          ],
+          "results": [
+            {
+              "min": 0,
+              "max": 4,
+              "title": {
+                "ar": "Budget pro 💪",
+                "fr": "Budget de pro 💪"
+              },
+              "text": {
+                "ar": "كمّل هكا، وجرّب تخبّي 20٪ كل شهر.",
+                "fr": "Continue, et essaie de mettre 20 % de côté chaque mois."
+              }
+            },
+            {
+              "min": 5,
+              "max": 9,
+              "title": {
+                "ar": "مش خايب، أما فما ثغرات",
+                "fr": "Pas mal, mais il y a des fuites"
+              },
+              "text": {
+                "ar": "استعمل الحاسبة هوني: تعرف قداش تنجم تصرف في النهار وما تفوتوش.",
+                "fr": "Utilise le calculateur ci-dessus : tu sauras combien dépenser par jour, et tu ne le dépasses pas."
+              }
+            },
+            {
+              "min": 10,
+              "max": 15,
+              "title": {
+                "ar": "المصروف يطير 💸",
+                "fr": "L'argent s'envole 💸"
+              },
+              "text": {
+                "ar": "ابدا بالحاجة البسيطة: اكتب كل مصروف لمدة جمعة، وحضّر الماكلة من الدار 3 مرات في الجمعة.",
+                "fr": "Commence simple : note chaque dépense pendant une semaine, et prépare à manger à la maison 3 fois par semaine."
+              }
+            }
+          ]
+        },
+        {
+          "type": "tips",
+          "title": {
+            "ar": "حيل سريعة",
+            "fr": "Astuces express"
+          },
+          "items": [
+            {
+              "ar": "أول ما يوصل المصروف، خبّي 20٪ في بلاصة ما تمسّهاش.",
+              "fr": "Dès que l'argent arrive, mets 20 % de côté là où tu n'y touches pas."
+            },
+            {
+              "ar": "اكتب كل مصروف في التليفون لمدة جمعة: توّلّي تشوف وين تطير الفلوس.",
+              "fr": "Note chaque dépense sur ton téléphone pendant une semaine : tu verras où part l'argent."
+            },
+            {
+              "ar": "قبل كل شراء: «نحتاجها توّا ولا نجم نستنى 3 أيام؟»",
+              "fr": "Avant chaque achat : « j'en ai besoin maintenant, ou ça peut attendre 3 jours ? »"
+            }
+          ]
+        }
       ]
     },
     {
       "id": 2,
       "emoji": "🥖",
       "categoryId": 3,
-      "readingMinutes": 3,
+      "readingMinutes": 5,
       "title": {
         "ar": "كيفاش عديت جمعة كاملة بـ10 دنانير؟",
         "fr": "Comment j'ai tenu une semaine avec 10 dinars"
@@ -165,13 +318,57 @@
           },
           "url": null
         }
+      ],
+      "levels": [
+        "LICENCE"
+      ],
+      "blocks": [
+        {
+          "type": "video",
+          "youtube": "A1A3W5bfzJ0",
+          "title": "Etudiant précaire : faire ses courses pour moins de 10 euros par semaine",
+          "lang": "fr",
+          "note": {
+            "ar": "في فرنسا، أما الحيل (قائمة، ماكلة بسيطة، منتوجات أساسية) تنفع في تونس زادة.",
+            "fr": "Tourné en France, mais les astuces (liste, plats simples, produits de base) marchent aussi en Tunisie."
+          }
+        },
+        {
+          "type": "tips",
+          "title": {
+            "ar": "حيل سريعة",
+            "fr": "Astuces express"
+          },
+          "items": [
+            {
+              "ar": "مقرونة، كسكسي، عدس، لوبيا، بيض: ماكلة رخيصة وتشبّع.",
+              "fr": "Pâtes, couscous, lentilles, haricots, œufs : pas cher et nourrissant."
+            },
+            {
+              "ar": "اطيب برشا مرة وحدة وقسّم على 3 أيام.",
+              "fr": "Cuisine en grande quantité une fois et partage sur 3 jours."
+            },
+            {
+              "ar": "شري من السوق في آخر النهار: الأسوام تهبط.",
+              "fr": "Fais le marché en fin de journée : les prix baissent."
+            },
+            {
+              "ar": "المطعم الجامعي أرخص من أي sandwich.",
+              "fr": "Le restaurant universitaire coûte moins cher que n'importe quel sandwich."
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "tool": "budget"
+        }
       ]
     },
     {
       "id": 3,
       "emoji": "🎫",
       "categoryId": 1,
-      "readingMinutes": 3,
+      "readingMinutes": 4,
       "title": {
         "ar": "Carte étudiant: juste un outil باش تسطّر بيها ولا عندها قيمة أكبر؟",
         "fr": "Carte étudiant : simple bout de plastique ou vrai bon plan ?"
@@ -230,13 +427,47 @@
           },
           "url": "https://www.ichtirak.poste.tn"
         }
+      ],
+      "levels": [
+        "LICENCE"
+      ],
+      "blocks": [
+        {
+          "type": "tips",
+          "title": {
+            "ar": "حيل سريعة",
+            "fr": "Astuces express"
+          },
+          "items": [
+            {
+              "ar": "خبّي تصويرة البطاقة في التليفون، تنفعك كي تنساها.",
+              "fr": "Garde une photo de ta carte sur ton téléphone, utile si tu l'oublies."
+            },
+            {
+              "ar": "قبل ما تخلّص في مكتبة، قاعة رياضة ولا سينما: اسأل «فما تعريفة طلبة؟»",
+              "fr": "Avant de payer en librairie, salle de sport ou cinéma : demande « il y a un tarif étudiant ? »"
+            },
+            {
+              "ar": "اشتراك النقل يتشرى على الخط من غير طابور.",
+              "fr": "L'abonnement de transport s'achète en ligne, sans faire la queue."
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "label": {
+            "ar": "شوف المواقع والأدلة الرسمية",
+            "fr": "Voir les sites et guides officiels"
+          },
+          "target": "resources"
+        }
       ]
     },
     {
       "id": 4,
       "emoji": "🍅",
       "categoryId": 6,
-      "readingMinutes": 2,
+      "readingMinutes": 7,
       "title": {
         "ar": "طريقة Pomodoro",
         "fr": "La méthode Pomodoro"
@@ -277,13 +508,155 @@
           },
           "url": "https://www.pomodorotechnique.com"
         }
+      ],
+      "levels": [
+        "BAC",
+        "PREPA",
+        "LICENCE"
+      ],
+      "blocks": [
+        {
+          "type": "tool",
+          "tool": "pomodoro"
+        },
+        {
+          "type": "video",
+          "youtube": "Ckf7lmx5_Ic",
+          "title": "La méthode Pomodoro",
+          "lang": "fr"
+        },
+        {
+          "type": "video",
+          "youtube": "RlidoiSrpB0",
+          "title": "Revision techniques: The Pomodoro technique",
+          "lang": "en"
+        },
+        {
+          "type": "quiz",
+          "title": {
+            "ar": "التركيز متاعك وين وصل؟",
+            "fr": "Où en est ta concentration ?"
+          },
+          "intro": null,
+          "questions": [
+            {
+              "ar": "نشوف التليفون وأنا نراجع.",
+              "fr": "Je regarde mon téléphone pendant que je révise."
+            },
+            {
+              "ar": "نأجّل المراجعة للدقيقة الأخيرة.",
+              "fr": "Je repousse mes révisions à la dernière minute."
+            },
+            {
+              "ar": "نقعد قدام الكراس أما ما نخدمش بالحق.",
+              "fr": "Je reste devant mon cahier sans vraiment travailler."
+            },
+            {
+              "ar": "نخدم برشا حوايج في نفس الوقت.",
+              "fr": "Je fais plusieurs choses à la fois."
+            },
+            {
+              "ar": "نوصل لآخر النهار وأنا عيان وما كمّلتش.",
+              "fr": "J'arrive en fin de journée épuisé(e) sans avoir fini."
+            }
+          ],
+          "options": [
+            {
+              "label": {
+                "ar": "أبداً",
+                "fr": "Jamais"
+              },
+              "score": 0
+            },
+            {
+              "label": {
+                "ar": "ساعات",
+                "fr": "Parfois"
+              },
+              "score": 1
+            },
+            {
+              "label": {
+                "ar": "برشا",
+                "fr": "Souvent"
+              },
+              "score": 2
+            },
+            {
+              "label": {
+                "ar": "ديما",
+                "fr": "Presque toujours"
+              },
+              "score": 3
+            }
+          ],
+          "results": [
+            {
+              "min": 0,
+              "max": 4,
+              "title": {
+                "ar": "مركّز 🎯",
+                "fr": "Concentré(e) 🎯"
+              },
+              "text": {
+                "ar": "طريقة خدمتك مليحة. Pomodoro ينجم يعاونك تحافظ عليها.",
+                "fr": "Ta façon de travailler est bonne. Pomodoro peut t'aider à la garder."
+              }
+            },
+            {
+              "min": 5,
+              "max": 9,
+              "title": {
+                "ar": "التركيز يطيح ساعات",
+                "fr": "La concentration flanche parfois"
+              },
+              "text": {
+                "ar": "جرّب 4 دورات Pomodoro اليوم، والتليفون في بيت أخرى.",
+                "fr": "Essaie 4 cycles Pomodoro aujourd'hui, téléphone dans une autre pièce."
+              }
+            },
+            {
+              "min": 10,
+              "max": 15,
+              "title": {
+                "ar": "التشتيت غالبك",
+                "fr": "Les distractions gagnent"
+              },
+              "text": {
+                "ar": "ابدا صغير: دورة وحدة 25 دقيقة على مهمة وحدة. النجاح الصغير يعطيك دفعة للي بعدو.",
+                "fr": "Commence petit : un seul cycle de 25 minutes sur une seule tâche. Une petite réussite donne de l'élan pour la suite."
+              }
+            }
+          ]
+        },
+        {
+          "type": "tips",
+          "title": {
+            "ar": "حيل سريعة",
+            "fr": "Astuces express"
+          },
+          "items": [
+            {
+              "ar": "قبل ما تبدا، اكتب المهمة بالضبط: «تمرين 3 و4 متاع الدالات» موش «نراجع».",
+              "fr": "Avant de commencer, écris la tâche précise : « exercices 3 et 4 sur les fonctions », pas « réviser »."
+            },
+            {
+              "ar": "التليفون في بيت أخرى ولا في وضع الطيران.",
+              "fr": "Téléphone dans une autre pièce ou en mode avion."
+            },
+            {
+              "ar": "في الراحة: قوم، تمشّى، اشرب ماء. موش سكرول.",
+              "fr": "Pendant la pause : lève-toi, marche, bois de l'eau. Pas de scroll."
+            }
+          ]
+        }
       ]
     },
     {
       "id": 5,
       "emoji": "🫁",
       "categoryId": 6,
-      "readingMinutes": 2,
+      "readingMinutes": 8,
       "title": {
         "ar": "كيفاش تقلل التوتر قبل المناظرة",
         "fr": "Réduire le stress avant le concours"
@@ -324,13 +697,215 @@
           },
           "url": "https://www.ulaval.ca/mon-equilibre-ul/mes-habitudes-de-vie/coherence-cardiaque"
         }
+      ],
+      "levels": [
+        "BAC",
+        "PREPA"
+      ],
+      "blocks": [
+        {
+          "type": "tool",
+          "tool": "breathing"
+        },
+        {
+          "type": "video",
+          "youtube": "0eMnSuLPwv0",
+          "title": "Cohérence cardiaque guidée (5 minutes)",
+          "lang": "fr",
+          "by": "Yohann Benhaddouche, psychologue"
+        },
+        {
+          "type": "video",
+          "youtube": "MepDpceB-28",
+          "title": "Tuto de cohérence cardiaque, 5 minutes de respiration pour 4 heures de sérénité.",
+          "lang": "fr"
+        },
+        {
+          "type": "quiz",
+          "title": {
+            "ar": "وين وصل التوتر متاعك؟",
+            "fr": "Où en est ton stress ?"
+          },
+          "intro": {
+            "ar": "فكّر في الجمعتين اللي فاتو وجاوب بصراحة.",
+            "fr": "Pense aux deux dernières semaines et réponds franchement."
+          },
+          "questions": [
+            {
+              "ar": "نلقى صعوبة باش نرقد ولا نفيق برشا في الليل.",
+              "fr": "J'ai du mal à m'endormir ou je me réveille souvent la nuit."
+            },
+            {
+              "ar": "نحس روحي متوتر ولا معصّب على حاجات صغيرة.",
+              "fr": "Je me sens tendu(e) ou irritable pour des petites choses."
+            },
+            {
+              "ar": "المخ متاعي ما يحبس يخمّم في الامتحانات.",
+              "fr": "Mon esprit tourne sans arrêt autour des examens."
+            },
+            {
+              "ar": "نأجّل المراجعة خاطر نخاف ما ننجحش.",
+              "fr": "Je repousse mes révisions parce que j'ai peur d'échouer."
+            },
+            {
+              "ar": "نحس بوجيعة في الكرش، الراس ولا قلبي يدق بالزربة.",
+              "fr": "J'ai mal au ventre, à la tête, ou le cœur qui bat vite."
+            },
+            {
+              "ar": "نحس اللي ما عنديش وقت لحتى حاجة تفرّحني.",
+              "fr": "J'ai l'impression de n'avoir plus de temps pour ce qui me fait du bien."
+            }
+          ],
+          "options": [
+            {
+              "label": {
+                "ar": "أبداً",
+                "fr": "Jamais"
+              },
+              "score": 0
+            },
+            {
+              "label": {
+                "ar": "ساعات",
+                "fr": "Parfois"
+              },
+              "score": 1
+            },
+            {
+              "label": {
+                "ar": "برشا",
+                "fr": "Souvent"
+              },
+              "score": 2
+            },
+            {
+              "label": {
+                "ar": "ديما",
+                "fr": "Presque toujours"
+              },
+              "score": 3
+            }
+          ],
+          "results": [
+            {
+              "min": 0,
+              "max": 5,
+              "title": {
+                "ar": "التوتر تحت السيطرة 🙂",
+                "fr": "Stress sous contrôle 🙂"
+              },
+              "text": {
+                "ar": "عندك شوية توتر وهذا عادي قبل الامتحانات. حافظ على النوم والراحة والحركة.",
+                "fr": "Un peu de stress, c'est normal avant les examens. Garde ton sommeil, tes pauses et un peu d'activité physique."
+              }
+            },
+            {
+              "min": 6,
+              "max": 11,
+              "title": {
+                "ar": "توتر متوسط: وقت باش تهتم بروحك",
+                "fr": "Stress modéré : prends soin de toi"
+              },
+              "text": {
+                "ar": "جرّب تمرين التنفس هوني 3 مرات في النهار، قسّم المراجعة بـPomodoro، واحكي مع حد تثق فيه.",
+                "fr": "Essaie l'exercice de respiration ci-dessus 3 fois par jour, découpe tes révisions avec Pomodoro et parles-en à quelqu'un de confiance."
+              }
+            },
+            {
+              "min": 12,
+              "max": 18,
+              "title": {
+                "ar": "توتر عالي: ما تبقاش وحدك",
+                "fr": "Stress élevé : ne reste pas seul(e)"
+              },
+              "text": {
+                "ar": "التوتر قاعد يأثّر على حياتك. احكي مع عايلتك، صاحبك، ولا طبيب. الأرقام اللي تحت مجانية وفيها مختصين يسمعوك.",
+                "fr": "Le stress pèse sur ton quotidien. Parle à ta famille, à un ami ou à un médecin. Les numéros ci-dessous sont gratuits, avec des professionnels pour t'écouter."
+              }
+            }
+          ]
+        },
+        {
+          "type": "tips",
+          "title": {
+            "ar": "حيل سريعة",
+            "fr": "Astuces express"
+          },
+          "items": [
+            {
+              "ar": "نهار الامتحان: فطور خفيف، ووصل بكري بـ20 دقيقة.",
+              "fr": "Le jour J : petit-déjeuner léger, et arrive 20 minutes en avance."
+            },
+            {
+              "ar": "قبل ما تبدا الامتحان: 3 أنفاس بطاء، وبعد اقرا الأسئلة الكل.",
+              "fr": "Avant de commencer : 3 respirations lentes, puis lis tout le sujet."
+            },
+            {
+              "ar": "تعطّلت في سؤال؟ عدّيه وارجعلو في الآخر.",
+              "fr": "Bloqué(e) sur une question ? Passe et reviens-y à la fin."
+            }
+          ]
+        },
+        {
+          "type": "help",
+          "title": {
+            "ar": "إذا تحس روحك موش لاباس، احكي مع حد",
+            "fr": "Si ça ne va pas, parles-en à quelqu'un"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "رقم أخضر للتلامذة: إنصات ودعم نفسي",
+                "fr": "Numéro vert des élèves : écoute et soutien psychologique"
+              },
+              "phone": "80106080",
+              "note": {
+                "ar": "من الاثنين للجمعة، 9:30 لـ15:30",
+                "fr": "Du lundi au vendredi, 9h30 à 15h30"
+              }
+            },
+            {
+              "label": {
+                "ar": "الخط الأخضر 1809: إنصات وتوجيه",
+                "fr": "Ligne verte 1809 : écoute et orientation"
+              },
+              "phone": "1809",
+              "note": {
+                "ar": "24/24 و7/7، للأطفال والعائلات",
+                "fr": "24 h/24, 7 j/7, pour les jeunes et les familles"
+              }
+            },
+            {
+              "label": {
+                "ar": "وزارة الصحة: استشارة نفسية مجانية",
+                "fr": "Ministère de la Santé : consultation psychologique gratuite"
+              },
+              "phone": "80105050",
+              "note": {
+                "ar": "رقم أخضر مجاني، مع أخصائيين نفسانيين",
+                "fr": "Numéro vert gratuit, avec des psychologues"
+              }
+            },
+            {
+              "label": {
+                "ar": "حالة استعجالية: SAMU",
+                "fr": "Urgence : SAMU"
+              },
+              "phone": "190",
+              "note": {
+                "ar": "إذا فما خطر عليك ولا على حد آخر",
+                "fr": "En cas de danger pour toi ou quelqu'un d'autre"
+              }
+            }
+          ]
+        }
       ]
     },
     {
       "id": 6,
       "emoji": "🧭",
       "categoryId": 5,
-      "readingMinutes": 2,
+      "readingMinutes": 7,
       "title": {
         "ar": "رتّب رغباتك في التوجيه",
         "fr": "Classe bien tes vœux d'orientation"
@@ -360,13 +935,149 @@
           },
           "url": "https://www.orientation.tn"
         }
+      ],
+      "levels": [
+        "BAC"
+      ],
+      "blocks": [
+        {
+          "type": "video",
+          "youtube": "Aqzd6V1j2JE",
+          "title": "دليل التوجيه الجامعي في تونس 2024",
+          "lang": "ar",
+          "note": {
+            "ar": "شرح بالتونسي للدليل الجامعي ولدورات التوجيه.",
+            "fr": "Explication en tunisien du guide universitaire et des tours d'orientation."
+          }
+        },
+        {
+          "type": "video",
+          "youtube": "1iz-NPv69jY",
+          "title": "كيفية إختيار تخصص جامعي باكالوريا 2022 - تونس",
+          "lang": "ar"
+        },
+        {
+          "type": "quiz",
+          "title": {
+            "ar": "حاضر للرغبات متاعك؟",
+            "fr": "Es-tu prêt(e) pour tes vœux ?"
+          },
+          "intro": null,
+          "questions": [
+            {
+              "ar": "نعرف السكور متاعي (ولا السكور المتوقّع).",
+              "fr": "Je connais mon score (ou mon score estimé)."
+            },
+            {
+              "ar": "قارنت السكور متاعي بسكورات آخر الموجّهين.",
+              "fr": "J'ai comparé mon score aux scores des derniers orientés."
+            },
+            {
+              "ar": "نعرف شنوّة يعجبني (عملت اختبار RIASEC).",
+              "fr": "Je sais ce qui me plaît (j'ai fait le test RIASEC)."
+            },
+            {
+              "ar": "عندي اختيارات «حلم» واختيارات «مضمونة».",
+              "fr": "J'ai des choix « rêve » et des choix « sûrs »."
+            },
+            {
+              "ar": "حكيت مع مستشار توجيه ولا طالب في الشعبة.",
+              "fr": "J'ai parlé à un conseiller d'orientation ou à un étudiant de la filière."
+            }
+          ],
+          "options": [
+            {
+              "label": {
+                "ar": "لا مازال",
+                "fr": "Pas encore"
+              },
+              "score": 0
+            },
+            {
+              "label": {
+                "ar": "شوية",
+                "fr": "En partie"
+              },
+              "score": 1
+            },
+            {
+              "label": {
+                "ar": "إي",
+                "fr": "Oui"
+              },
+              "score": 2
+            }
+          ],
+          "results": [
+            {
+              "min": 0,
+              "max": 4,
+              "title": {
+                "ar": "مازال الوقت، ابدا توّا",
+                "fr": "Il est temps de commencer"
+              },
+              "text": {
+                "ar": "ابدا باختبار RIASEC، وبعد شوف الاختصاصات اللي تناسب السكور متاعك.",
+                "fr": "Commence par le test RIASEC, puis regarde les spécialités qui correspondent à ton score."
+              }
+            },
+            {
+              "min": 5,
+              "max": 7,
+              "title": {
+                "ar": "في الطريق الصحيح",
+                "fr": "Sur la bonne voie"
+              },
+              "text": {
+                "ar": "زيد قارن الأرقام واحكي مع حد يعرف الشعبة قبل ما تثبّت.",
+                "fr": "Compare encore les chiffres et parle à quelqu'un qui connaît la filière avant de valider."
+              }
+            },
+            {
+              "min": 8,
+              "max": 10,
+              "title": {
+                "ar": "حاضر 🎓",
+                "fr": "Prêt(e) 🎓"
+              },
+              "text": {
+                "ar": "رتّب رغباتك من الأحب للأضمن، وبالتوفيق!",
+                "fr": "Classe tes vœux du plus souhaité au plus sûr, et bonne chance !"
+              }
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "label": {
+            "ar": "شوف الاختصاصات اللي تناسب السكور متاعك",
+            "fr": "Voir les spécialités pour mon score"
+          },
+          "target": "specialties"
+        },
+        {
+          "type": "links",
+          "title": {
+            "ar": "روابط رسمية",
+            "fr": "Liens officiels"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "البوابة الرسمية للتوجيه الجامعي",
+                "fr": "Portail officiel de l'orientation universitaire"
+              },
+              "url": "https://www.orientation.tn"
+            }
+          ]
+        }
       ]
     },
     {
       "id": 7,
       "emoji": "🤝",
       "categoryId": 5,
-      "readingMinutes": 1,
+      "readingMinutes": 5,
       "title": {
         "ar": "ما تقررش وإنت تحت الضغط",
         "fr": "Ne décide pas sous la pression"
@@ -375,7 +1086,30 @@
         "ar": "كلّم مستشار إعلام وتوجيه قبل ما تثبّت رغباتك، موش برك الأهل والصحاب.",
         "fr": "Parle à un conseiller d'information et d'orientation avant de valider tes vœux, pas seulement à ta famille et tes amis."
       },
-      "sections": [],
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "الأهل يحبو مصلحتك، أما القرار متاعك",
+            "fr": "Ta famille veut ton bien, mais la décision est à toi"
+          },
+          "body": {
+            "ar": "اسمع النصائح، أما اسأل روحك: «نحب نقرا هالمواد 3 ولا 5 سنين؟». الشعبة اللي تعجبك تخدم فيها خير.",
+            "fr": "Écoute les conseils, mais demande-toi : « ai-je envie d'étudier ces matières pendant 3 ou 5 ans ? ». On réussit mieux dans une filière qui nous plaît."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "قبل ما تثبّت: ثلاثة أسئلة",
+            "fr": "Avant de valider : trois questions"
+          },
+          "body": {
+            "ar": "1. شنوّة المواد في السنة الأولى؟ 2. شنوّة الخدمة بعد الشهادة؟ 3. وين بالضبط (مدينة، سكن، مصاريف)؟",
+            "fr": "1. Quelles matières en première année ? 2. Quels métiers après le diplôme ? 3. Où exactement (ville, logement, coûts) ?"
+          }
+        }
+      ],
       "sources": [
         {
           "label": {
@@ -384,13 +1118,40 @@
           },
           "url": "https://www.orientation.tn"
         }
+      ],
+      "levels": [
+        "BAC"
+      ],
+      "blocks": [
+        {
+          "type": "video",
+          "youtube": "kV8G6UeDcvw",
+          "title": "الطريقة الصح لاختيار التخصص الجامعي (بدون ما تتأثر بكلام الناس)",
+          "lang": "ar"
+        },
+        {
+          "type": "action",
+          "label": {
+            "ar": "اعمل اختبار RIASEC باش تعرف شنوّة يعجبك",
+            "fr": "Fais le test RIASEC pour savoir ce qui te plaît"
+          },
+          "target": "riasec"
+        },
+        {
+          "type": "action",
+          "label": {
+            "ar": "اسأل المساعد على اختصاص",
+            "fr": "Pose une question à l'assistant sur une spécialité"
+          },
+          "target": "chat"
+        }
       ]
     },
     {
       "id": 8,
       "emoji": "📁",
       "categoryId": 4,
-      "readingMinutes": 1,
+      "readingMinutes": 4,
       "title": {
         "ar": "حضّر ملف المناظرة",
         "fr": "Prépare ton dossier de concours"
@@ -399,7 +1160,30 @@
         "ar": "اجمع كشوفات النقاط، نسخة الشهادة، الـCV ونسخة بطاقة التعريف قبل ما يتحلّ التسجيل في المناظرة الخاصة لمرحلة المهندسين.",
         "fr": "Rassemble relevés de notes, copie du diplôme, CV et copie de la CIN avant l'ouverture du concours spécifique d'accès au cycle ingénieur."
       },
-      "sections": [],
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "شكون ينجم يترشّح؟",
+            "fr": "Qui peut candidater ?"
+          },
+          "body": {
+            "ar": "المناظرات الخاصة للدخول لمرحلة المهندسين مفتوحة لبعض الإجازات حسب الاختصاص. الشروط والأماكن تتنشر كل عام في بلاغ المؤسسة.",
+            "fr": "Les concours spécifiques d'accès au cycle ingénieur sont ouverts à certaines licences selon la spécialité. Conditions et places sont publiées chaque année dans le communiqué de l'école."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "كيفاش يتحسب الملف؟",
+            "fr": "Comment le dossier est-il évalué ?"
+          },
+          "body": {
+            "ar": "عادة على النتائج متاعك في الإجازة (المعدلات والترتيب)، وساعات بامتحان ولا مقابلة. كل ما تكون النتائج مستقرة، كل ما يكون الملف أقوى.",
+            "fr": "En général sur tes résultats de licence (moyennes et rang), parfois avec un examen ou un entretien. Des résultats réguliers rendent le dossier plus solide."
+          }
+        }
+      ],
       "sources": [
         {
           "label": {
@@ -408,13 +1192,63 @@
           },
           "url": "https://enit.rnu.tn/formation/"
         }
+      ],
+      "levels": [
+        "LICENCE"
+      ],
+      "blocks": [
+        {
+          "type": "tips",
+          "title": {
+            "ar": "قائمة الملف",
+            "fr": "Checklist du dossier"
+          },
+          "items": [
+            {
+              "ar": "كشوفات النقاط متاع السنوات الكل",
+              "fr": "Relevés de notes de toutes les années"
+            },
+            {
+              "ar": "نسخة من الشهادة ولا شهادة نجاح",
+              "fr": "Copie du diplôme ou attestation de réussite"
+            },
+            {
+              "ar": "CV بصفحة وحدة",
+              "fr": "CV d'une page"
+            },
+            {
+              "ar": "نسخة بطاقة التعريف",
+              "fr": "Copie de la CIN"
+            },
+            {
+              "ar": "رسالة دوافع إذا طلبوها",
+              "fr": "Lettre de motivation si elle est demandée"
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "title": {
+            "ar": "روابط رسمية",
+            "fr": "Liens officiels"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "وزارة التعليم العالي والبحث العلمي",
+                "fr": "Ministère de l'Enseignement supérieur"
+              },
+              "url": "https://www.mes.tn"
+            }
+          ]
+        }
       ]
     },
     {
       "id": 9,
       "emoji": "😴",
       "categoryId": 7,
-      "readingMinutes": 1,
+      "readingMinutes": 5,
       "title": {
         "ar": "نعس قبل ما تزيد تقرا",
         "fr": "Dors avant de réviser encore"
@@ -423,7 +1257,30 @@
         "ar": "النوم يعاون المخ باش يثبّت اللي قريتو في الذاكرة الطويلة. ليلة نوم مليحة خير من ساعة مراجعة زايدة.",
         "fr": "Le sommeil aide le cerveau à fixer ce que tu as appris dans la mémoire à long terme. Une bonne nuit vaut mieux qu'une heure de révision en plus."
       },
-      "sections": [],
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "علاش النوم يعاون الحفظ؟",
+            "fr": "Pourquoi le sommeil aide à retenir ?"
+          },
+          "body": {
+            "ar": "في الليل، المخ يعاود يلعب اللي تعلّمتو في النهار ويخزنو في الذاكرة الطويلة. السهر قبل الامتحان يخلّيك تنسى أكثر.",
+            "fr": "La nuit, le cerveau rejoue ce que tu as appris dans la journée et le range dans la mémoire à long terme. Une nuit blanche avant l'examen te fait oublier davantage."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "روتين بسيط",
+            "fr": "Une routine simple"
+          },
+          "body": {
+            "ar": "نفس وقت النوم كل ليلة، التليفون بعيد على الفرش، والضو مطفي. 7 لـ9 سوايع.",
+            "fr": "La même heure de coucher chaque soir, le téléphone loin du lit, la lumière éteinte. 7 à 9 heures."
+          }
+        }
+      ],
       "sources": [
         {
           "label": {
@@ -431,6 +1288,1237 @@
             "fr": "Inserm (2011) : le sommeil joue un rôle clé dans la mémorisation des informations importantes"
           },
           "url": "https://www.ipubli.inserm.fr/handle/10608/13848"
+        }
+      ],
+      "levels": [
+        "BAC",
+        "PREPA",
+        "LICENCE"
+      ],
+      "blocks": [
+        {
+          "type": "video",
+          "youtube": "rxEtYrVzb1M",
+          "title": "Elargir la porte d’entrée de notre mémoire",
+          "lang": "fr",
+          "by": "Stéphanie Mazza · TEDxClermont"
+        },
+        {
+          "type": "video",
+          "youtube": "5MuIMqhT8DM",
+          "title": "Sleep Is Your Superpower | Matt Walker | TED",
+          "lang": "en",
+          "note": {
+            "ar": "فيه ترجمة بالعربي وبالفرنسي في YouTube.",
+            "fr": "Sous-titres français et arabe disponibles sur YouTube."
+          }
+        },
+        {
+          "type": "quiz",
+          "title": {
+            "ar": "النوم متاعك يعاونك في المراجعة؟",
+            "fr": "Ton sommeil t'aide-t-il à réviser ?"
+          },
+          "intro": {
+            "ar": "جاوب على الجمعة اللي فاتت.",
+            "fr": "Réponds pour la semaine dernière."
+          },
+          "questions": [
+            {
+              "ar": "نرقد أقل من 7 سوايع في الليل.",
+              "fr": "Je dors moins de 7 heures par nuit."
+            },
+            {
+              "ar": "نقعد على التليفون في الفرش قبل ما نرقد.",
+              "fr": "Je reste sur mon téléphone au lit avant de dormir."
+            },
+            {
+              "ar": "نسهر للصباح باش نراجع قبل الامتحان.",
+              "fr": "Je passe des nuits blanches à réviser avant un examen."
+            },
+            {
+              "ar": "نشرب قهوة ولا مشروبات طاقة بعد العشية.",
+              "fr": "Je bois du café ou des boissons énergisantes après 16 h."
+            },
+            {
+              "ar": "نرقد ونفيق في أوقات مختلفة برشا من نهار لنهار.",
+              "fr": "Je me couche et me lève à des heures très différentes d'un jour à l'autre."
+            }
+          ],
+          "options": [
+            {
+              "label": {
+                "ar": "أبداً",
+                "fr": "Jamais"
+              },
+              "score": 0
+            },
+            {
+              "label": {
+                "ar": "ساعات",
+                "fr": "Parfois"
+              },
+              "score": 1
+            },
+            {
+              "label": {
+                "ar": "برشا",
+                "fr": "Souvent"
+              },
+              "score": 2
+            },
+            {
+              "label": {
+                "ar": "ديما",
+                "fr": "Presque toujours"
+              },
+              "score": 3
+            }
+          ],
+          "results": [
+            {
+              "min": 0,
+              "max": 4,
+              "title": {
+                "ar": "النوم صاحبك 🌙",
+                "fr": "Ton sommeil est ton allié 🌙"
+              },
+              "text": {
+                "ar": "عادات مليحة! المخ متاعك يثبّت اللي قريتو كي ترقد.",
+                "fr": "Bonnes habitudes ! Ton cerveau fixe ce que tu as appris pendant que tu dors."
+              }
+            },
+            {
+              "min": 5,
+              "max": 9,
+              "title": {
+                "ar": "فما ما يتحسّن",
+                "fr": "À améliorer"
+              },
+              "text": {
+                "ar": "بدّل حاجة وحدة هالجمعة: التليفون خارج الفرش، ولا نفس وقت النوم كل ليلة.",
+                "fr": "Change une seule chose cette semaine : le téléphone hors du lit, ou la même heure de coucher chaque soir."
+              }
+            },
+            {
+              "min": 10,
+              "max": 15,
+              "title": {
+                "ar": "النوم قاعد يخسّرك نقاط",
+                "fr": "Ton sommeil te fait perdre des points"
+              },
+              "text": {
+                "ar": "السهر يقلّل من الحفظ. خطّط المراجعة بكري باش ما تسهرش، وإذا ما تنجمش ترقد حتى كي تحب، احكي مع طبيب.",
+                "fr": "Les nuits courtes réduisent la mémorisation. Planifie tes révisions plus tôt pour ne pas veiller, et si tu n'arrives pas à dormir même en le voulant, parles-en à un médecin."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "emoji": "🧠",
+      "categoryId": 8,
+      "readingMinutes": 7,
+      "levels": [
+        "BAC",
+        "PREPA"
+      ],
+      "title": {
+        "ar": "راجع بالعقل: التذكّر النشيط والتكرار المتباعد",
+        "fr": "Réviser malin : rappel actif et répétition espacée"
+      },
+      "intro": {
+        "ar": "إعادة القراية تعطيك إحساس اللي فهمت، أما ما تخلّيكش تتفكّر. الطرق اللي تخدم بالحق: تسأل روحك، وتعاود في أوقات متباعدة.",
+        "fr": "Relire donne l'impression d'avoir compris, mais ne fait pas retenir. Ce qui marche vraiment : se tester, et revoir à intervalles espacés."
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "التذكّر النشيط",
+            "fr": "Le rappel actif"
+          },
+          "body": {
+            "ar": "سكّر الكراس واكتب كل اللي تتفكّرو، ولا جاوب على أسئلة. المجهود اللي تعملو باش تتفكّر هو اللي يثبّت المعلومة.",
+            "fr": "Ferme ton cahier et écris tout ce dont tu te souviens, ou réponds à des questions. C'est l'effort pour se souvenir qui fixe l'information."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "التكرار المتباعد",
+            "fr": "La répétition espacée"
+          },
+          "body": {
+            "ar": "عاود الدرس نهار بعد، جمعة بعد، وشهر بعد. كل مرة تقرب تنسى وتتفكّر، الذاكرة تولّي أقوى.",
+            "fr": "Revois un cours le lendemain, une semaine après, puis un mois après. Chaque fois que tu te rappelles juste avant d'oublier, la mémoire se renforce."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "ar": "Stanislas Dehaene، Collège de France، الدرس 3: المشاركة النشيطة وتصحيح الأخطاء",
+            "fr": "Stanislas Dehaene, Collège de France, cours 3 : l'engagement actif et la correction des erreurs"
+          },
+          "url": "https://www.college-de-france.fr/media/stanislas-dehaene/UPL8196986955284719122_Cours_3_Fondements_cognitifs_des_apprentissages_scolaires.pdf"
+        },
+        {
+          "label": {
+            "ar": "Stanislas Dehaene، الدرس 4: تثبيت التعلّم والنوم («وزّع التعلّم: كل يوم!»)",
+            "fr": "Stanislas Dehaene, cours 4 : consolidation des apprentissages et sommeil (« distribuer l'apprentissage : tous les jours ! »)"
+          },
+          "url": "https://www.college-de-france.fr/media/stanislas-dehaene/UPL7143779355244762204_Cours_4_Fondements_cognitifs_des_apprentissages_scolaires.pdf"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "video",
+          "youtube": "MO-ne1TdqPc",
+          "title": "La mémoire #4 - Retenir à long terme avec la répétition espacée (Anki)",
+          "lang": "fr"
+        },
+        {
+          "type": "video",
+          "youtube": "IBuCKV6Dfcs",
+          "title": "Méthode de révision : la répétition espacée",
+          "lang": "fr"
+        },
+        {
+          "type": "quiz",
+          "title": {
+            "ar": "كيفاش تراجع؟",
+            "fr": "Comment révises-tu ?"
+          },
+          "intro": null,
+          "questions": [
+            {
+              "ar": "نسكّر الكراس ونحاول نفسّر الدرس من راسي.",
+              "fr": "Je ferme mon cahier et j'essaie d'expliquer le cours de tête."
+            },
+            {
+              "ar": "نعاود الدرس بعد نهار، بعد جمعة، وبعد شهر.",
+              "fr": "Je revois un cours après un jour, une semaine, puis un mois."
+            },
+            {
+              "ar": "نحلّ تمارين ومواضيع امتحانات قديمة.",
+              "fr": "Je fais des exercices et des sujets d'anciens examens."
+            },
+            {
+              "ar": "نعمل أسئلة لروحي على كل درس.",
+              "fr": "Je me fabrique des questions sur chaque cours."
+            },
+            {
+              "ar": "نخلط المواد ونبدّل بينهم في نفس النهار.",
+              "fr": "J'alterne plusieurs matières dans la même journée."
+            }
+          ],
+          "options": [
+            {
+              "label": {
+                "ar": "أبداً",
+                "fr": "Jamais"
+              },
+              "score": 0
+            },
+            {
+              "label": {
+                "ar": "ساعات",
+                "fr": "Parfois"
+              },
+              "score": 1
+            },
+            {
+              "label": {
+                "ar": "ديما",
+                "fr": "Souvent"
+              },
+              "score": 2
+            }
+          ],
+          "results": [
+            {
+              "min": 0,
+              "max": 3,
+              "title": {
+                "ar": "تقرا برشا وتحفظ شوية",
+                "fr": "Tu relis beaucoup, tu retiens peu"
+              },
+              "text": {
+                "ar": "إعادة القراية وحدها ما تكفيش. جرّب: سكّر الكراس، واكتب اللي تتفكّرو.",
+                "fr": "Relire ne suffit pas. Essaie : ferme ton cahier et écris tout ce dont tu te souviens."
+              }
+            },
+            {
+              "min": 4,
+              "max": 7,
+              "title": {
+                "ar": "بديت تستعمل الطرق الصحيحة",
+                "fr": "Tu utilises déjà de bonnes méthodes"
+              },
+              "text": {
+                "ar": "زيد التكرار المتباعد: رزنامة فيها نهار 1، نهار 7، نهار 30.",
+                "fr": "Ajoute la répétition espacée : un planning J1, J7, J30."
+              }
+            },
+            {
+              "min": 8,
+              "max": 10,
+              "title": {
+                "ar": "مراجعة على كيف العلم 🧠",
+                "fr": "Révision version scientifique 🧠"
+              },
+              "text": {
+                "ar": "تخدم بأحسن الطرق المعروفة. ما تنساش النوم!",
+                "fr": "Tu utilises les méthodes les plus efficaces connues. N'oublie pas le sommeil !"
+              }
+            }
+          ]
+        },
+        {
+          "type": "tips",
+          "title": {
+            "ar": "حيل سريعة",
+            "fr": "Astuces express"
+          },
+          "items": [
+            {
+              "ar": "في آخر كل درس، اكتب 3 أسئلة على ورقة. هاذي المراجعة متاعك الجاية.",
+              "fr": "À la fin de chaque cours, écris 3 questions sur une fiche : c'est ta prochaine révision."
+            },
+            {
+              "ar": "حلّ مواضيع امتحانات قديمة في الوقت الحقيقي.",
+              "fr": "Fais des sujets d'anciens examens en temps réel."
+            },
+            {
+              "ar": "فسّر الدرس لصاحبك: إذا ما تنجمش تفسّر، مازلت ما فهمتش.",
+              "fr": "Explique le cours à un ami : si tu n'y arrives pas, tu n'as pas encore compris."
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "tool": "pomodoro"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "emoji": "🏗️",
+      "categoryId": 6,
+      "readingMinutes": 7,
+      "levels": [
+        "PREPA"
+      ],
+      "title": {
+        "ar": "تعيش التحضيري: الإيقاع، الـkhôlles والتعاون",
+        "fr": "Tenir en prépa : rythme, khôlles et entraide"
+      },
+      "intro": {
+        "ar": "عامين من الخدمة الكبيرة. اللي ينجحو موش ديما اللي يخدمو أكثر، أما اللي ينظّمو وقتهم ويحافظو على صحتهم.",
+        "fr": "Deux ans de travail intense. Ceux qui réussissent ne sont pas toujours ceux qui travaillent le plus, mais ceux qui s'organisent et préservent leur santé."
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "الدرس قبل التمارين",
+            "fr": "Le cours avant les exercices"
+          },
+          "body": {
+            "ar": "تعلّم الدرس (التعريفات، النظريات، البراهين) قبل ما تحل التمارين. التمارين تولّي أسهل برشا.",
+            "fr": "Apprends le cours (définitions, théorèmes, démonstrations) avant de te lancer dans les exercices : ils deviennent bien plus faciles."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "الـkhôlle موش امتحان، هي تمرين",
+            "fr": "La khôlle n'est pas un examen, c'est un entraînement"
+          },
+          "body": {
+            "ar": "الغلطة في الـkhôlle تعلّمك. اكتب الملاحظات متاع الأستاذ وعاود التمرين وحدك بعدها.",
+            "fr": "Une erreur en khôlle t'apprend quelque chose. Note les remarques de l'examinateur et refais l'exercice seul(e) ensuite."
+          }
+        },
+        {
+          "order": 3,
+          "heading": {
+            "ar": "التعاون يربّح",
+            "fr": "L'entraide fait gagner"
+          },
+          "body": {
+            "ar": "مجموعة صغيرة تخدم مع بعضها تفهم أكثر. فسّر لصحابك وخليهم يفسّرولك.",
+            "fr": "Un petit groupe qui travaille ensemble comprend mieux. Explique aux autres et laisse-les t'expliquer."
+          }
+        }
+      ],
+      "sources": [],
+      "blocks": [
+        {
+          "type": "video",
+          "youtube": "KAJs5Wuln5s",
+          "title": "Tous nos conseils pour réussir sa prépa scientifique",
+          "lang": "fr",
+          "note": {
+            "ar": "نصائح أستاذ رياضيات في التحضيري.",
+            "fr": "Les conseils d'un professeur de mathématiques en prépa."
+          }
+        },
+        {
+          "type": "video",
+          "youtube": "VV2RDlds008",
+          "title": "أحسن Prepa في تونس؟ ⚡ IPEIM & FSM 🥊 IPEIT 🥊IPEIEM",
+          "lang": "ar",
+          "note": {
+            "ar": "مقارنة بين المعاهد التحضيرية في تونس.",
+            "fr": "Comparaison des instituts préparatoires tunisiens."
+          }
+        },
+        {
+          "type": "testimony",
+          "who": {
+            "ar": "ليو، طالب في PCSI (Thotis)",
+            "fr": "Léo, élève en PCSI (Thotis)"
+          },
+          "text": {
+            "ar": "يحكي على التحضيري PCSI: المواد، البرنامج، والآفاق بعدها، وعلى التجربة متاعو.",
+            "fr": "Il présente la prépa PCSI : matières, programme, débouchés, et raconte son expérience."
+          },
+          "url": "https://www.youtube.com/watch?v=RIqFQaxRJXk"
+        },
+        {
+          "type": "tips",
+          "title": {
+            "ar": "حيل سريعة",
+            "fr": "Astuces express"
+          },
+          "items": [
+            {
+              "ar": "نصف نهار راحة في الجمعة: موش وقت ضايع، هو اللي يخلّيك تكمّل.",
+              "fr": "Une demi-journée de repos par semaine : ce n'est pas du temps perdu, c'est ce qui te fait tenir."
+            },
+            {
+              "ar": "حضّر كرّاس فيه الغلطات متاعك وعاودو قبل كل DS.",
+              "fr": "Tiens un carnet de tes erreurs et relis-le avant chaque DS."
+            },
+            {
+              "ar": "ما تقارنش روحك ديما بالأول في القسم: قارن روحك بروحك.",
+              "fr": "Ne te compare pas sans cesse au premier de la classe : compare-toi à toi-même."
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "title": {
+            "ar": "روابط رسمية",
+            "fr": "Liens officiels"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "المناظرات الوطنية للدخول لمراحل تكوين المهندسين",
+                "fr": "Concours nationaux d'entrée aux cycles d'ingénieurs"
+              },
+              "url": "https://concours-ingenieurs.rnu.tn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "emoji": "🔋",
+      "categoryId": 7,
+      "readingMinutes": 6,
+      "levels": [
+        "PREPA"
+      ],
+      "title": {
+        "ar": "التعب في التحضيري: كيفاش تفهم العلامات",
+        "fr": "Épuisement en prépa : repérer les signaux"
+      },
+      "intro": {
+        "ar": "التعب الكبير ما يجيش في نهار. يبدا بالنوم اللي ما يرتّحش، وبالمواد اللي ما عادش تعجبك. كي تفهمو بكري، تنجم توقفو.",
+        "fr": "L'épuisement n'arrive pas d'un coup. Il commence par un sommeil qui ne repose plus, des matières qu'on n'aime plus. Repéré tôt, on peut l'arrêter."
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "وقتاش تشعل الضو الأحمر؟",
+            "fr": "Quand s'alarmer ?"
+          },
+          "body": {
+            "ar": "إذا العلامات تقعد أكثر من جمعتين، ولا تمنعك تنعس، تاكل ولا تشوف الناس.",
+            "fr": "Quand les signaux durent plus de deux semaines, ou t'empêchent de dormir, de manger ou de voir du monde."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "شنوّة تعمل؟",
+            "fr": "Que faire ?"
+          },
+          "body": {
+            "ar": "احكي مع حد: عايلتك، صاحبك، أستاذ، طبيب. وخفّف شوية: الصحة متاعك أهم من أي ترتيب.",
+            "fr": "Parles-en : famille, ami, professeur, médecin. Et ralentis : ta santé compte plus que n'importe quel classement."
+          }
+        }
+      ],
+      "sources": [],
+      "blocks": [
+        {
+          "type": "quiz",
+          "title": {
+            "ar": "علامات التعب في التحضيري",
+            "fr": "Les signaux d'épuisement en prépa"
+          },
+          "intro": {
+            "ar": "موش تشخيص: هاذي أسئلة باش تنتبه لروحك.",
+            "fr": "Ce n'est pas un diagnostic : ces questions t'aident à te surveiller."
+          },
+          "questions": [
+            {
+              "ar": "نفيق عيان حتى بعد الرقاد.",
+              "fr": "Je me réveille fatigué(e) même après avoir dormi."
+            },
+            {
+              "ar": "ولّيت ما نحبّش المواد اللي كنت نحبها.",
+              "fr": "Je n'aime plus les matières que j'aimais avant."
+            },
+            {
+              "ar": "نحس اللي مهما نخدم موش كافي.",
+              "fr": "J'ai l'impression que quoi que je fasse, ce n'est jamais assez."
+            },
+            {
+              "ar": "بطّلت نخرج ونشوف صحابي وعايلتي.",
+              "fr": "J'ai arrêté de voir mes amis et ma famille."
+            },
+            {
+              "ar": "نبكي ولا نتقلّق بلا سبب واضح.",
+              "fr": "Je pleure ou je m'énerve sans raison claire."
+            },
+            {
+              "ar": "نخمّم نبطّل التحضيري.",
+              "fr": "Je pense à abandonner la prépa."
+            }
+          ],
+          "options": [
+            {
+              "label": {
+                "ar": "أبداً",
+                "fr": "Jamais"
+              },
+              "score": 0
+            },
+            {
+              "label": {
+                "ar": "ساعات",
+                "fr": "Parfois"
+              },
+              "score": 1
+            },
+            {
+              "label": {
+                "ar": "برشا",
+                "fr": "Souvent"
+              },
+              "score": 2
+            },
+            {
+              "label": {
+                "ar": "ديما",
+                "fr": "Presque toujours"
+              },
+              "score": 3
+            }
+          ],
+          "results": [
+            {
+              "min": 0,
+              "max": 5,
+              "title": {
+                "ar": "الحمل محمول",
+                "fr": "La charge est supportable"
+              },
+              "text": {
+                "ar": "حافظ على نهار راحة في الجمعة وعلى النوم: هوما اللي يخلّيوك تكمّل عامين.",
+                "fr": "Garde une demi-journée de repos par semaine et ton sommeil : ce sont eux qui te font tenir deux ans."
+              }
+            },
+            {
+              "min": 6,
+              "max": 11,
+              "title": {
+                "ar": "انتبه: التعب يكبر",
+                "fr": "Attention : la fatigue s'installe"
+              },
+              "text": {
+                "ar": "خفّف شوية: نوم، رياضة، وقت مع الناس اللي تحبهم. احكي مع أستاذ تثق فيه على كيفاش تنظّم الخدمة.",
+                "fr": "Ralentis un peu : sommeil, sport, temps avec tes proches. Parle à un professeur de confiance de l'organisation de ton travail."
+              }
+            },
+            {
+              "min": 12,
+              "max": 18,
+              "title": {
+                "ar": "ما تبقاش وحدك",
+                "fr": "Ne reste pas seul(e)"
+              },
+              "text": {
+                "ar": "العلامات هاذي تستاهل تحكي فيها مع مختص. اطلب المساعدة، هذا موش ضعف. الأرقام اللي تحت مجانية.",
+                "fr": "Ces signaux méritent d'en parler à un professionnel. Demander de l'aide n'est pas une faiblesse. Les numéros ci-dessous sont gratuits."
+              }
+            }
+          ]
+        },
+        {
+          "type": "testimony",
+          "who": {
+            "ar": "طالب في PCSI يحكي على شهر ماي",
+            "fr": "Un élève de PCSI raconte son mois de mai"
+          },
+          "text": {
+            "ar": "يعمل حصيلة الشهر ويقول اللي يحس روحو قريب من الـburn-out مع الجمعات اللي جاية.",
+            "fr": "Il fait le bilan du mois et dit se sentir proche du burn-out avec les semaines à venir."
+          },
+          "url": "https://www.youtube.com/watch?v=5fX88ZwXZKA"
+        },
+        {
+          "type": "tool",
+          "tool": "breathing"
+        },
+        {
+          "type": "help",
+          "title": {
+            "ar": "إذا تحس روحك موش لاباس، احكي مع حد",
+            "fr": "Si ça ne va pas, parles-en à quelqu'un"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "وزارة الصحة: استشارة نفسية مجانية",
+                "fr": "Ministère de la Santé : consultation psychologique gratuite"
+              },
+              "phone": "80105050",
+              "note": {
+                "ar": "رقم أخضر مجاني، مع أخصائيين نفسانيين",
+                "fr": "Numéro vert gratuit, avec des psychologues"
+              }
+            },
+            {
+              "label": {
+                "ar": "حالة استعجالية: SAMU",
+                "fr": "Urgence : SAMU"
+              },
+              "phone": "190",
+              "note": {
+                "ar": "إذا فما خطر عليك ولا على حد آخر",
+                "fr": "En cas de danger pour toi ou quelqu'un d'autre"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "emoji": "💼",
+      "categoryId": 4,
+      "readingMinutes": 6,
+      "levels": [
+        "LICENCE"
+      ],
+      "title": {
+        "ar": "لقى stage واعمل CV حتى من غير تجربة",
+        "fr": "Trouver un stage et faire son CV, même sans expérience"
+      },
+      "intro": {
+        "ar": "«يطلبو تجربة باش تلقى أول خدمة»... أما الـCV متاع طالب يتبنى بالمشاريع، النوادي، والمهارات. وفي المؤسسة متاعك فما شكون يعاونك.",
+        "fr": "« On demande de l'expérience pour trouver un premier emploi »… Mais un CV d'étudiant se construit avec des projets, des clubs et des compétences. Et ton établissement a un service pour t'aider."
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "شنوّة تحط في CV متاع طالب؟",
+            "fr": "Que mettre dans un CV d'étudiant ?"
+          },
+          "body": {
+            "ar": "المشاريع متاع القراية، النوادي والجمعيات، الخدمات الصغيرة، اللغات والبرامج اللي تعرفهم. صفحة وحدة، واضحة.",
+            "fr": "Les projets d'études, les clubs et associations, les petits boulots, les langues et logiciels maîtrisés. Une seule page, claire."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "مركز 4C في مؤسستك",
+            "fr": "Le centre 4C de ton établissement"
+          },
+          "body": {
+            "ar": "الجامعات التونسية فيها «مراكز المهن وإشهاد الكفاءات» (4C): ورشات CV، تحضير مقابلات، أيام المهن وstages. اسأل عليه في الإدارة.",
+            "fr": "Les universités tunisiennes ont des « Centres de carrière et de certification des compétences » (4C) : ateliers CV, préparation aux entretiens, journées carrières et stages. Renseigne-toi à l'administration."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "ar": "مقال L'Economiste Maghrébin على مراكز 4C",
+            "fr": "L'Economiste Maghrébin : les centres 4C et l'employabilité des étudiants"
+          },
+          "url": "https://www.leconomistemaghrebin.com/2018/11/26/universite-la-plateforme-www-4c-tn-est-desormais-operationnelle/"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "video",
+          "youtube": "9QJh3AYhZ7Q",
+          "title": "CV étudiant pour STAGE // CV sans expériences",
+          "lang": "fr"
+        },
+        {
+          "type": "video",
+          "youtube": "77tHeiPtDkY",
+          "title": "Comment Ecrire son CV quand on a pas d'expérience? Top conseils-كيف اكتب السيرة الذاتية حديثي التخرج",
+          "lang": "fr"
+        },
+        {
+          "type": "tips",
+          "title": {
+            "ar": "حيل سريعة",
+            "fr": "Astuces express"
+          },
+          "items": [
+            {
+              "ar": "ابعث كل ترشح بإيمايل قصير وموجّه للشركة، موش نفس الرسالة للكل.",
+              "fr": "Envoie chaque candidature avec un e-mail court adapté à l'entreprise, pas le même message à tous."
+            },
+            {
+              "ar": "اعمل حساب LinkedIn بتصويرة واضحة واكتب شنوّة تقرا.",
+              "fr": "Crée un profil LinkedIn avec une photo nette et ce que tu étudies."
+            },
+            {
+              "ar": "اسأل الأساتذة والطلبة اللي قبلك وين عملو الـstage متاعهم.",
+              "fr": "Demande aux enseignants et aux anciens étudiants où ils ont fait leur stage."
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "label": {
+            "ar": "اسأل المساعد",
+            "fr": "Poser une question à l'assistant"
+          },
+          "target": "chat"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "emoji": "🎓",
+      "categoryId": 4,
+      "readingMinutes": 6,
+      "levels": [
+        "LICENCE"
+      ],
+      "title": {
+        "ar": "فهم نظام «إمد» (LMD): السداسيات والأرصدة",
+        "fr": "Comprendre le système LMD : semestres et crédits"
+      },
+      "intro": {
+        "ar": "إجازة، ماجستير، دكتوراه. الإجازة فيها 6 سداسيات، وكل سداسي فيه وحدات تعليمية بأرصدة. كي تفهم النظام، تعرف كيفاش تنجح.",
+        "fr": "Licence, Master, Doctorat. La licence compte 6 semestres, chacun composé d'unités d'enseignement qui valent des crédits. Comprendre le système, c'est savoir comment valider."
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "الأرصدة",
+            "fr": "Les crédits"
+          },
+          "body": {
+            "ar": "كل سداسي يساوي 30 رصيد، والإجازة كاملة 180. الوحدة اللي تنجح فيها تعطيك الأرصدة متاعها.",
+            "fr": "Chaque semestre vaut 30 crédits, la licence complète 180. Une unité validée te rapporte ses crédits."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "ثبّت في القانون الداخلي متاع مؤسستك",
+            "fr": "Vérifie le règlement de ton établissement"
+          },
+          "body": {
+            "ar": "قواعد التعويض بين المواد، الدورة الثانية والارتقاء تتبدّل من مؤسسة لمؤسسة: اطلب نظام الامتحانات من الإدارة.",
+            "fr": "Les règles de compensation entre matières, de session de rattrapage et de passage changent selon les établissements : demande le règlement des examens à l'administration."
+          }
+        }
+      ],
+      "sources": [],
+      "blocks": [
+        {
+          "type": "video",
+          "youtube": "pCGfR0w4Xh4",
+          "title": "Explication Système L.M.D",
+          "lang": "fr",
+          "note": {
+            "ar": "الشرح عام، موش خاص بتونس.",
+            "fr": "Explication générale, pas propre à la Tunisie."
+          }
+        },
+        {
+          "type": "video",
+          "youtube": "kPJPAQJVZ1w",
+          "title": "Le Système LMD : النظام البيداغوجي الجامعي",
+          "lang": "ar"
+        },
+        {
+          "type": "tips",
+          "title": {
+            "ar": "حيل سريعة",
+            "fr": "Astuces express"
+          },
+          "items": [
+            {
+              "ar": "في أول السداسي، اعرف ضارب كل مادة.",
+              "fr": "Dès le début du semestre, repère le coefficient de chaque matière."
+            },
+            {
+              "ar": "المراقبة المستمرة تحسب: ما تفلّتش التمارين والـDS.",
+              "fr": "Le contrôle continu compte : ne rate pas les TD et les DS."
+            },
+            {
+              "ar": "خبّي كشوفات النقاط الكل: تلزمك للماجستير وللمناظرات.",
+              "fr": "Garde tous tes relevés de notes : ils servent pour le master et les concours."
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "title": {
+            "ar": "روابط رسمية",
+            "fr": "Liens officiels"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "وزارة التعليم العالي والبحث العلمي",
+                "fr": "Ministère de l'Enseignement supérieur"
+              },
+              "url": "https://www.mes.tn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "emoji": "💚",
+      "categoryId": 7,
+      "readingMinutes": 6,
+      "levels": [
+        "BAC",
+        "PREPA",
+        "LICENCE"
+      ],
+      "title": {
+        "ar": "اعتني بالصحة النفسية متاعك",
+        "fr": "Prendre soin de sa santé mentale"
+      },
+      "intro": {
+        "ar": "الضغط، الوحدة، الخوف من المستقبل: برشا طلبة يحسّو بيها. الحكي عليها موش ضعف، وفي تونس فما أرقام مجانية فيها مختصين يسمعوك.",
+        "fr": "Pression, solitude, peur de l'avenir : beaucoup d'étudiants les ressentent. En parler n'est pas une faiblesse, et en Tunisie des numéros gratuits te mettent en contact avec des professionnels."
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "الأساسيات اللي تحميك",
+            "fr": "Les bases qui protègent"
+          },
+          "body": {
+            "ar": "النوم، الحركة، الماكلة المنظمة، والوقت مع الناس اللي تحبهم. هاذوما موش رفاهية، هوما اللي يخلّيوك تخدم.",
+            "fr": "Le sommeil, le mouvement, des repas réguliers et du temps avec tes proches. Ce n'est pas un luxe : c'est ce qui te permet de travailler."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "وقتاش تطلب المساعدة؟",
+            "fr": "Quand demander de l'aide ?"
+          },
+          "body": {
+            "ar": "إذا الحزن ولا القلق يقعد أكثر من جمعتين، ولا يمنعك من القراية، النوم ولا الماكلة، احكي مع مختص.",
+            "fr": "Si la tristesse ou l'anxiété durent plus de deux semaines, ou t'empêchent d'étudier, de dormir ou de manger, parles-en à un professionnel."
+          }
+        }
+      ],
+      "sources": [
+        {
+          "label": {
+            "ar": "La Presse: إطلاق الاستشارات النفسية المجانية (80105050)",
+            "fr": "La Presse : lancement des consultations psychologiques gratuites (80105050)"
+          },
+          "url": "https://www.lapresse.tn/2025/02/27/lancement-des-consultations-psychiatriques-gratuites-plusieurs-appels-des-le-premier-jour/"
+        },
+        {
+          "label": {
+            "ar": "Tuniscope: رقم أخضر للتلامذة 80106080",
+            "fr": "Tuniscope : numéro vert de soutien psychologique pour les élèves (80106080)"
+          },
+          "url": "https://www.tuniscope.com/article/443302/actualites/tunisie/eleves-en-tunisie-040209"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "quiz",
+          "title": {
+            "ar": "وين وصل التوتر متاعك؟",
+            "fr": "Où en est ton stress ?"
+          },
+          "intro": {
+            "ar": "فكّر في الجمعتين اللي فاتو وجاوب بصراحة.",
+            "fr": "Pense aux deux dernières semaines et réponds franchement."
+          },
+          "questions": [
+            {
+              "ar": "نلقى صعوبة باش نرقد ولا نفيق برشا في الليل.",
+              "fr": "J'ai du mal à m'endormir ou je me réveille souvent la nuit."
+            },
+            {
+              "ar": "نحس روحي متوتر ولا معصّب على حاجات صغيرة.",
+              "fr": "Je me sens tendu(e) ou irritable pour des petites choses."
+            },
+            {
+              "ar": "المخ متاعي ما يحبس يخمّم في الامتحانات.",
+              "fr": "Mon esprit tourne sans arrêt autour des examens."
+            },
+            {
+              "ar": "نأجّل المراجعة خاطر نخاف ما ننجحش.",
+              "fr": "Je repousse mes révisions parce que j'ai peur d'échouer."
+            },
+            {
+              "ar": "نحس بوجيعة في الكرش، الراس ولا قلبي يدق بالزربة.",
+              "fr": "J'ai mal au ventre, à la tête, ou le cœur qui bat vite."
+            },
+            {
+              "ar": "نحس اللي ما عنديش وقت لحتى حاجة تفرّحني.",
+              "fr": "J'ai l'impression de n'avoir plus de temps pour ce qui me fait du bien."
+            }
+          ],
+          "options": [
+            {
+              "label": {
+                "ar": "أبداً",
+                "fr": "Jamais"
+              },
+              "score": 0
+            },
+            {
+              "label": {
+                "ar": "ساعات",
+                "fr": "Parfois"
+              },
+              "score": 1
+            },
+            {
+              "label": {
+                "ar": "برشا",
+                "fr": "Souvent"
+              },
+              "score": 2
+            },
+            {
+              "label": {
+                "ar": "ديما",
+                "fr": "Presque toujours"
+              },
+              "score": 3
+            }
+          ],
+          "results": [
+            {
+              "min": 0,
+              "max": 5,
+              "title": {
+                "ar": "التوتر تحت السيطرة 🙂",
+                "fr": "Stress sous contrôle 🙂"
+              },
+              "text": {
+                "ar": "عندك شوية توتر وهذا عادي قبل الامتحانات. حافظ على النوم والراحة والحركة.",
+                "fr": "Un peu de stress, c'est normal avant les examens. Garde ton sommeil, tes pauses et un peu d'activité physique."
+              }
+            },
+            {
+              "min": 6,
+              "max": 11,
+              "title": {
+                "ar": "توتر متوسط: وقت باش تهتم بروحك",
+                "fr": "Stress modéré : prends soin de toi"
+              },
+              "text": {
+                "ar": "جرّب تمرين التنفس هوني 3 مرات في النهار، قسّم المراجعة بـPomodoro، واحكي مع حد تثق فيه.",
+                "fr": "Essaie l'exercice de respiration ci-dessus 3 fois par jour, découpe tes révisions avec Pomodoro et parles-en à quelqu'un de confiance."
+              }
+            },
+            {
+              "min": 12,
+              "max": 18,
+              "title": {
+                "ar": "توتر عالي: ما تبقاش وحدك",
+                "fr": "Stress élevé : ne reste pas seul(e)"
+              },
+              "text": {
+                "ar": "التوتر قاعد يأثّر على حياتك. احكي مع عايلتك، صاحبك، ولا طبيب. الأرقام اللي تحت مجانية وفيها مختصين يسمعوك.",
+                "fr": "Le stress pèse sur ton quotidien. Parle à ta famille, à un ami ou à un médecin. Les numéros ci-dessous sont gratuits, avec des professionnels pour t'écouter."
+              }
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "tool": "breathing"
+        },
+        {
+          "type": "testimony",
+          "who": {
+            "ar": "طالب يحكي على burn-out عاشو",
+            "fr": "Un étudiant raconte un burn-out vécu"
+          },
+          "text": {
+            "ar": "يحكي على فترة صعيبة عاشها مؤخراً ويعطي نصائح باش غيرو ما يوصلش لهوني.",
+            "fr": "Il raconte une période difficile vécue récemment et donne ses conseils pour éviter d'en arriver là."
+          },
+          "url": "https://www.youtube.com/watch?v=08r3YILDC58"
+        },
+        {
+          "type": "help",
+          "title": {
+            "ar": "إذا تحس روحك موش لاباس، احكي مع حد",
+            "fr": "Si ça ne va pas, parles-en à quelqu'un"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "رقم أخضر للتلامذة: إنصات ودعم نفسي",
+                "fr": "Numéro vert des élèves : écoute et soutien psychologique"
+              },
+              "phone": "80106080",
+              "note": {
+                "ar": "من الاثنين للجمعة، 9:30 لـ15:30",
+                "fr": "Du lundi au vendredi, 9h30 à 15h30"
+              }
+            },
+            {
+              "label": {
+                "ar": "الخط الأخضر 1809: إنصات وتوجيه",
+                "fr": "Ligne verte 1809 : écoute et orientation"
+              },
+              "phone": "1809",
+              "note": {
+                "ar": "24/24 و7/7، للأطفال والعائلات",
+                "fr": "24 h/24, 7 j/7, pour les jeunes et les familles"
+              }
+            },
+            {
+              "label": {
+                "ar": "وزارة الصحة: استشارة نفسية مجانية",
+                "fr": "Ministère de la Santé : consultation psychologique gratuite"
+              },
+              "phone": "80105050",
+              "note": {
+                "ar": "رقم أخضر مجاني، مع أخصائيين نفسانيين",
+                "fr": "Numéro vert gratuit, avec des psychologues"
+              }
+            },
+            {
+              "label": {
+                "ar": "حالة استعجالية: SAMU",
+                "fr": "Urgence : SAMU"
+              },
+              "phone": "190",
+              "note": {
+                "ar": "إذا فما خطر عليك ولا على حد آخر",
+                "fr": "En cas de danger pour toi ou quelqu'un d'autre"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "emoji": "🔍",
+      "categoryId": 5,
+      "readingMinutes": 7,
+      "levels": [
+        "BAC"
+      ],
+      "title": {
+        "ar": "اعرف روحك قبل ما تختار",
+        "fr": "Se connaître avant de choisir"
+      },
+      "intro": {
+        "ar": "قبل ما تختار شعبة، اعرف شنوّة يعجبك تعمل: تخدم بيديك، تحل مشاكل، تبدع، تعاون الناس، تقود، ولا تنظّم؟ هذا اللي يقيسو اختبار RIASEC.",
+        "fr": "Avant de choisir une filière, découvre ce que tu aimes faire : travailler de tes mains, résoudre des problèmes, créer, aider, diriger ou organiser ? C'est ce que mesure le test RIASEC."
+      },
+      "sections": [
+        {
+          "order": 1,
+          "heading": {
+            "ar": "الميولات قبل الموضة",
+            "fr": "Les goûts avant la mode"
+          },
+          "body": {
+            "ar": "الشعبة «المطلوبة» ما تنفعكش إذا ما تعجبكش موادها. الاختبار يعطيك فكرة، والأرقام تقلك وين تنجم توصل.",
+            "fr": "Une filière « à la mode » ne t'aidera pas si ses matières ne te plaisent pas. Le test te donne une piste, les chiffres te disent où tu peux aller."
+          }
+        },
+        {
+          "order": 2,
+          "heading": {
+            "ar": "جرّب قبل ما تقرّر",
+            "fr": "Teste avant de décider"
+          },
+          "body": {
+            "ar": "تفرّج فيديوات على المهن، احكي مع طلبة في الشعبة، وزور المؤسسة في الأبواب المفتوحة كي يكون ممكن.",
+            "fr": "Regarde des vidéos sur les métiers, parle à des étudiants de la filière, et visite l'établissement lors des portes ouvertes quand c'est possible."
+          }
+        }
+      ],
+      "sources": [],
+      "blocks": [
+        {
+          "type": "action",
+          "label": {
+            "ar": "اعمل اختبار RIASEC (18 جملة)",
+            "fr": "Faire le test RIASEC (18 affirmations)"
+          },
+          "target": "riasec"
+        },
+        {
+          "type": "video",
+          "youtube": "kV8G6UeDcvw",
+          "title": "الطريقة الصح لاختيار التخصص الجامعي (بدون ما تتأثر بكلام الناس)",
+          "lang": "ar"
+        },
+        {
+          "type": "quiz",
+          "title": {
+            "ar": "حاضر للرغبات متاعك؟",
+            "fr": "Es-tu prêt(e) pour tes vœux ?"
+          },
+          "intro": null,
+          "questions": [
+            {
+              "ar": "نعرف السكور متاعي (ولا السكور المتوقّع).",
+              "fr": "Je connais mon score (ou mon score estimé)."
+            },
+            {
+              "ar": "قارنت السكور متاعي بسكورات آخر الموجّهين.",
+              "fr": "J'ai comparé mon score aux scores des derniers orientés."
+            },
+            {
+              "ar": "نعرف شنوّة يعجبني (عملت اختبار RIASEC).",
+              "fr": "Je sais ce qui me plaît (j'ai fait le test RIASEC)."
+            },
+            {
+              "ar": "عندي اختيارات «حلم» واختيارات «مضمونة».",
+              "fr": "J'ai des choix « rêve » et des choix « sûrs »."
+            },
+            {
+              "ar": "حكيت مع مستشار توجيه ولا طالب في الشعبة.",
+              "fr": "J'ai parlé à un conseiller d'orientation ou à un étudiant de la filière."
+            }
+          ],
+          "options": [
+            {
+              "label": {
+                "ar": "لا مازال",
+                "fr": "Pas encore"
+              },
+              "score": 0
+            },
+            {
+              "label": {
+                "ar": "شوية",
+                "fr": "En partie"
+              },
+              "score": 1
+            },
+            {
+              "label": {
+                "ar": "إي",
+                "fr": "Oui"
+              },
+              "score": 2
+            }
+          ],
+          "results": [
+            {
+              "min": 0,
+              "max": 4,
+              "title": {
+                "ar": "مازال الوقت، ابدا توّا",
+                "fr": "Il est temps de commencer"
+              },
+              "text": {
+                "ar": "ابدا باختبار RIASEC، وبعد شوف الاختصاصات اللي تناسب السكور متاعك.",
+                "fr": "Commence par le test RIASEC, puis regarde les spécialités qui correspondent à ton score."
+              }
+            },
+            {
+              "min": 5,
+              "max": 7,
+              "title": {
+                "ar": "في الطريق الصحيح",
+                "fr": "Sur la bonne voie"
+              },
+              "text": {
+                "ar": "زيد قارن الأرقام واحكي مع حد يعرف الشعبة قبل ما تثبّت.",
+                "fr": "Compare encore les chiffres et parle à quelqu'un qui connaît la filière avant de valider."
+              }
+            },
+            {
+              "min": 8,
+              "max": 10,
+              "title": {
+                "ar": "حاضر 🎓",
+                "fr": "Prêt(e) 🎓"
+              },
+              "text": {
+                "ar": "رتّب رغباتك من الأحب للأضمن، وبالتوفيق!",
+                "fr": "Classe tes vœux du plus souhaité au plus sûr, et bonne chance !"
+              }
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "label": {
+            "ar": "شوف الاختصاصات وحظوظك",
+            "fr": "Voir les spécialités et mes chances"
+          },
+          "target": "specialties"
+        },
+        {
+          "type": "links",
+          "title": {
+            "ar": "روابط رسمية",
+            "fr": "Liens officiels"
+          },
+          "items": [
+            {
+              "label": {
+                "ar": "البوابة الرسمية للتوجيه الجامعي",
+                "fr": "Portail officiel de l'orientation universitaire"
+              },
+              "url": "https://www.orientation.tn"
+            }
+          ]
         }
       ]
     }

@@ -124,6 +124,8 @@ class Article {
     required this.readingMinutes,
     required this.sections,
     this.sources = const [],
+    this.levels = StudyStatus.values,
+    this.blocks = const [],
   });
 
   final int id;
@@ -136,6 +138,14 @@ class Article {
 
   /// Sources vérifiables de l'article (vide tant qu'elles ne sont pas fournies).
   final List<ArticleSource> sources;
+
+  /// Niveaux concernés (Bac, Prépa, Licence) : chaque étudiant ne voit que les siens.
+  final List<StudyStatus> levels;
+
+  /// Contenu enrichi : vidéos, témoignages, tests, outils, liens, numéros d'aide.
+  final List<ArticleBlock> blocks;
+
+  bool isFor(StudyStatus status) => levels.contains(status);
 
   factory Article.fromJson(Map<String, dynamic> j, Map<int, ArticleCategory> categories) => Article(
         id: j['id'] as int,
@@ -150,7 +160,205 @@ class Article {
         sources: (j['sources'] as List? ?? const [])
             .map((s) => ArticleSource.fromJson(Map<String, dynamic>.from(s as Map)))
             .toList(),
+        levels: j['levels'] == null
+            ? StudyStatus.values
+            : [for (final l in j['levels'] as List) StudyStatus.fromCode(l as String)],
+        blocks: [
+          for (final b in j['blocks'] as List? ?? const [])
+            if (ArticleBlock.fromJson(Map<String, dynamic>.from(b as Map)) case final block?) block,
+        ],
       );
+}
+
+// ---------------------------------------------------------------------------
+// Blocs de contenu d'un conseil
+// ---------------------------------------------------------------------------
+
+/// Un bloc de contenu riche dans un conseil. Le type vient du champ « type »
+/// du JSON ; un type inconnu est ignoré (une ancienne app ne plante pas).
+sealed class ArticleBlock {
+  const ArticleBlock();
+
+  static ArticleBlock? fromJson(Map<String, dynamic> j) => switch (j['type']) {
+        'video' => VideoBlock.fromJson(j),
+        'testimony' => TestimonyBlock.fromJson(j),
+        'quiz' => QuizBlock.fromJson(j),
+        'tool' => ToolBlock.fromJson(j),
+        'tips' => TipsBlock.fromJson(j),
+        'links' => LinksBlock.fromJson(j),
+        'help' => HelpBlock.fromJson(j),
+        'action' => ActionBlock.fromJson(j),
+        _ => null,
+      };
+}
+
+L10nText? _maybe(Object? v) => v == null ? null : L10nText.from(v);
+
+/// Vidéo YouTube : miniature, titre, chaîne ; s'ouvre dans YouTube.
+class VideoBlock extends ArticleBlock {
+  const VideoBlock({required this.youtubeId, required this.title, this.by, this.lang, this.note});
+
+  final String youtubeId;
+  final String title;
+  final String? by;
+
+  /// Langue de la vidéo : fr, ar, en.
+  final String? lang;
+  final L10nText? note;
+
+  String get url => 'https://www.youtube.com/watch?v=$youtubeId';
+  String get thumbnail => 'https://img.youtube.com/vi/$youtubeId/hqdefault.jpg';
+
+  factory VideoBlock.fromJson(Map<String, dynamic> j) => VideoBlock(
+        youtubeId: j['youtube'] as String,
+        title: j['title'] as String,
+        by: j['by'] as String?,
+        lang: j['lang'] as String?,
+        note: _maybe(j['note']),
+      );
+}
+
+/// Témoignage réel : qui, ce qu'il raconte (résumé), lien vers la source.
+class TestimonyBlock extends ArticleBlock {
+  const TestimonyBlock({required this.who, required this.text, this.url});
+
+  final L10nText who;
+  final L10nText text;
+  final String? url;
+
+  factory TestimonyBlock.fromJson(Map<String, dynamic> j) =>
+      TestimonyBlock(who: L10nText.from(j['who']), text: L10nText.from(j['text']), url: j['url'] as String?);
+}
+
+/// Auto-évaluation : questions notées, puis un résultat selon le total.
+class QuizBlock extends ArticleBlock {
+  const QuizBlock({
+    required this.title,
+    this.intro,
+    required this.questions,
+    required this.options,
+    required this.results,
+  });
+
+  final L10nText title;
+  final L10nText? intro;
+  final List<L10nText> questions;
+  final List<QuizOption> options;
+  final List<QuizResult> results;
+
+  int get maxScore => questions.length * options.map((o) => o.score).reduce((a, b) => a > b ? a : b);
+
+  /// Résultat correspondant à un total.
+  QuizResult resultFor(int total) =>
+      results.firstWhere((r) => total >= r.min && total <= r.max, orElse: () => results.last);
+
+  factory QuizBlock.fromJson(Map<String, dynamic> j) => QuizBlock(
+        title: L10nText.from(j['title']),
+        intro: _maybe(j['intro']),
+        questions: [for (final q in j['questions'] as List) L10nText.from(q)],
+        options: [
+          for (final o in j['options'] as List)
+            QuizOption(label: L10nText.from((o as Map)['label']), score: o['score'] as int),
+        ],
+        results: [
+          for (final r in j['results'] as List)
+            QuizResult(
+              min: (r as Map)['min'] as int,
+              max: r['max'] as int,
+              title: L10nText.from(r['title']),
+              text: L10nText.from(r['text']),
+            ),
+        ],
+      );
+}
+
+class QuizOption {
+  const QuizOption({required this.label, required this.score});
+
+  final L10nText label;
+  final int score;
+}
+
+class QuizResult {
+  const QuizResult({required this.min, required this.max, required this.title, required this.text});
+
+  final int min;
+  final int max;
+  final L10nText title;
+  final L10nText text;
+}
+
+/// Outil interactif dans l'app : minuteur Pomodoro, respiration guidée, budget.
+class ToolBlock extends ArticleBlock {
+  const ToolBlock(this.tool);
+
+  /// pomodoro · breathing · budget
+  final String tool;
+
+  factory ToolBlock.fromJson(Map<String, dynamic> j) => ToolBlock(j['tool'] as String);
+}
+
+/// Liste d'astuces courtes.
+class TipsBlock extends ArticleBlock {
+  const TipsBlock({required this.title, required this.items});
+
+  final L10nText title;
+  final List<L10nText> items;
+
+  factory TipsBlock.fromJson(Map<String, dynamic> j) =>
+      TipsBlock(title: L10nText.from(j['title']), items: [for (final i in j['items'] as List) L10nText.from(i)]);
+}
+
+/// Liens officiels ou utiles.
+class LinksBlock extends ArticleBlock {
+  const LinksBlock({required this.title, required this.items});
+
+  final L10nText title;
+  final List<ArticleSource> items;
+
+  factory LinksBlock.fromJson(Map<String, dynamic> j) => LinksBlock(
+        title: L10nText.from(j['title']),
+        items: [for (final i in j['items'] as List) ArticleSource.fromJson(Map<String, dynamic>.from(i as Map))],
+      );
+}
+
+/// Numéros d'aide (appel en un appui).
+class HelpBlock extends ArticleBlock {
+  const HelpBlock({required this.title, required this.items});
+
+  final L10nText title;
+  final List<HelpLine> items;
+
+  factory HelpBlock.fromJson(Map<String, dynamic> j) => HelpBlock(
+        title: L10nText.from(j['title']),
+        items: [
+          for (final i in j['items'] as List)
+            HelpLine(
+              label: L10nText.from((i as Map)['label']),
+              phone: i['phone'] as String,
+              note: _maybe(i['note']),
+            ),
+        ],
+      );
+}
+
+class HelpLine {
+  const HelpLine({required this.label, required this.phone, this.note});
+
+  final L10nText label;
+  final String phone;
+  final L10nText? note;
+}
+
+/// Bouton vers un écran de l'app : riasec · specialties · documents · chat · resources.
+class ActionBlock extends ArticleBlock {
+  const ActionBlock({required this.label, required this.target});
+
+  final L10nText label;
+  final String target;
+
+  factory ActionBlock.fromJson(Map<String, dynamic> j) =>
+      ActionBlock(label: L10nText.from(j['label']), target: j['target'] as String);
 }
 
 /// Article mis en avant pour la semaine.

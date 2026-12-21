@@ -27,8 +27,14 @@ class _TipsScreenState extends State<TipsScreen> {
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     final student = state.student!;
-    final tip = state.content.getWeeklyTip();
-    final articles = state.catalog.articles.where((a) => _category == null || a.category.id == _category).toList();
+    final tip = state.content.getWeeklyTip(student.status);
+    // Seulement les conseils du niveau de l'étudiant (Bac, Prépa ou Licence).
+    final mine = state.content.articlesFor(student.status);
+    final categories = [
+      for (final c in state.catalog.articleCategories)
+        if (mine.any((a) => a.category.id == c.id)) c,
+    ];
+    final articles = mine.where((a) => _category == null || a.category.id == _category).toList();
 
     return SafeArea(
       bottom: false,
@@ -36,8 +42,9 @@ class _TipsScreenState extends State<TipsScreen> {
         key: ValueKey(state.version),
         future: state.content.readArticles(student),
         builder: (context, snap) {
-          final read = snap.data ?? const <int, DateTime>{};
-          final total = state.catalog.articles.length;
+          final all = snap.data ?? const <int, DateTime>{};
+          final read = {for (final a in mine) if (all.containsKey(a.id)) a.id: all[a.id]!};
+          final total = mine.length;
           return ContentRefresh(
               child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
@@ -87,7 +94,7 @@ class _TipsScreenState extends State<TipsScreen> {
                 child: Row(
                   children: [
                     _chip(null, context.tr('common.all')),
-                    for (final c in state.catalog.articleCategories) _chip(c.id, c.name.on(context)),
+                    for (final c in categories) _chip(c.id, c.name.on(context)),
                   ],
                 ),
               ),
@@ -149,11 +156,18 @@ class _ArticleTile extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(article.title.on(context), style: const TextStyle(fontWeight: FontWeight.w800, height: 1.45)),
                   const SizedBox(height: 4),
-                  Row(
+                  Wrap(
+                    spacing: 10,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
-                      const Icon(Icons.schedule_rounded, size: 14, color: AppColors.faint),
-                      const SizedBox(width: 4),
-                      Text(readingLabel(context, article.readingMinutes), style: Theme.of(context).textTheme.bodySmall),
+                      _Meta(Icons.schedule_rounded, readingLabel(context, article.readingMinutes)),
+                      // Ce que contient le conseil : vidéos, test, outil.
+                      if (article.blocks.whereType<VideoBlock>().isNotEmpty)
+                        _Meta(Icons.play_circle_outline_rounded,
+                            context.tr('tips.videos', {'n': article.blocks.whereType<VideoBlock>().length})),
+                      if (article.blocks.whereType<QuizBlock>().isNotEmpty) _Meta(Icons.quiz_outlined, context.tr('tips.hasQuiz')),
+                      if (article.blocks.whereType<ToolBlock>().isNotEmpty) _Meta(Icons.handyman_outlined, context.tr('tips.hasTool')),
                     ],
                   ),
                 ],
@@ -162,5 +176,22 @@ class _ArticleTile extends StatelessWidget {
             const Icon(Icons.chevron_right_rounded, color: AppColors.faint),
           ],
         ),
+      );
+}
+
+class _Meta extends StatelessWidget {
+  const _Meta(this.icon, this.text);
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: AppColors.faint),
+          const SizedBox(width: 4),
+          Text(text, style: Theme.of(context).textTheme.bodySmall),
+        ],
       );
 }

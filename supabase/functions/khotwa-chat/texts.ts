@@ -14,11 +14,7 @@ export const TXT = {
     specsTitle: (n: number) => `Dans Khotwa, ${n} spécialité(s) de ce domaine :`,
     closeIntro: "Voici les questions qui s'en rapprochent le plus : touche celle qui t'intéresse 👇",
     help: "Voici ce que je peux faire pour toi 🙂 :\n• comprendre une filière : « c'est quoi le génie civil », « matières section maths », « métiers de l'informatique »\n• l'orientation : « dernier rang EPT », « mes chances en médecine », « les spécialités de l'ENIT », « où se trouve SUP'COM »\n• les papiers : « papiers passeport », « papiers bourse »\n• les actualités : « dernières actualités »\n• les conseils : « comment réviser », « gérer le stress », « mon budget », « faire mon CV »\n• ton profil : « mon profil RIASEC », « sites officiels »",
-    about: "Je suis l'assistant de Khotwa. Je réponds à partir des informations de l'application : scores, rangs, papiers, actualités, conseils, filières et matières. Essaie par exemple :
-• « mes chances à SUP'COM »
-• « les spécialités de l'ENIT »
-• « papiers CIN »
-• « c'est quoi une licence »",
+    about: "Je suis l'assistant de Khotwa. Je réponds à partir des informations de l'application : scores, rangs, papiers, actualités, conseils, filières et matières. Essaie par exemple :\n• « mes chances à SUP'COM »\n• « les spécialités de l'ENIT »\n• « papiers CIN »\n• « c'est quoi une licence »",
     thanks: "Avec plaisir ! 😊 Si tu as une autre question, je suis là.",
     listTitle: (inst: string, n: number) => `Spécialités de ${inst} dans Khotwa (${n}) :`,
     tipsIntro: "Voici les conseils de Khotwa qui répondent à ta question :",
@@ -73,11 +69,7 @@ export const TXT = {
     specsTitle: (n: number) => `في خطوة، ${n} اختصاص(ات) في الميدان هذا:`,
     closeIntro: "هاذي الأسئلة الأقرب لسؤالك: انزل على اللي يهمّك 👇",
     help: "هاذا شنوّة نجم نعمللك 🙂:\n• تفهم شعبة: «شنوّة هو الهندسة المدنية»، «مواد شعبة رياضيات»، «خدمة الإعلامية»\n• التوجيه: «آخر ترتيب EPT»، «حظوظي في الطب»، «اختصاصات ENIT»، «وين SUP'COM»\n• الأوراق: «أوراق جواز السفر»، «أوراق المنحة»\n• الأخبار: «آخر الأخبار»\n• النصائح: «كيفاش نراجع»، «التوتر»، «الميزانية»، «السيفي»\n• البروفيل: «الكود RIASEC متاعي»، «المواقع الرسمية»",
-    about: "أنا المساعد متاع خطوة. نجاوب من المعلومات اللي في التطبيقة: سكورات، ترتيب، أوراق، أخبار، نصائح، شعب ومواد. جرّب مثلا:
-• «حظوظي في SUP'COM»
-• «اختصاصات ENIT»
-• «أوراق بطاقة التعريف»
-• «شنوّة هي الإجازة»",
+    about: "أنا المساعد متاع خطوة. نجاوب من المعلومات اللي في التطبيقة: سكورات، ترتيب، أوراق، أخبار، نصائح، شعب ومواد. جرّب مثلا:\n• «حظوظي في SUP'COM»\n• «اختصاصات ENIT»\n• «أوراق بطاقة التعريف»\n• «شنوّة هي الإجازة»",
     thanks: "بكل فرحة! 😊 إذا عندك سؤال آخر، أنا هوني.",
     listTitle: (inst: string, n: number) => `اختصاصات ${inst} في خطوة (${n}):`,
     tipsIntro: "هاذي النصائح متاع خطوة اللي تجاوب على سؤالك:",

@@ -377,7 +377,7 @@ class _MatchCard extends StatelessWidget {
     return Row(
       children: [
         _num(context, context.tr(match.bonusApplied ? 'spec.yourScoreBonus' : 'spec.yourScore'), '${match.studentScore}'),
-        _num(context, context.tr('spec.lastAdmitted', {'year': c.year}), '${c.minScore}'),
+        _num(context, context.tr('spec.lastAdmitted'), '${c.minScore}'),
         _num(context, context.tr('spec.gap'), '${diff > 0 ? "+" : ""}$diff'),
       ],
     );
@@ -388,7 +388,7 @@ class _MatchCard extends StatelessWidget {
     return Row(
       children: [
         _num(context, context.tr('spec.yourRank'), '#${match.studentRank}'),
-        _num(context, context.tr('spec.lastRank', {'year': c.year}), '#${c.maxRank}'),
+        _num(context, context.tr('spec.lastRank'), '#${c.maxRank}'),
         _num(context, context.tr('spec.seats'), '${c.seats ?? "—"}'),
       ],
     );

@@ -155,7 +155,6 @@ export function answerOrientation(
   const specs = all.slice(0, 6);
   const type = qtype ?? "threshold";
   const lines: string[] = [];
-  const year = Math.max(0, ...specs.flatMap((s) => (s.admission_criteria ?? []).map((c: any) => c.year)));
   // Section du Bac : celle de la question, sinon celle du profil.
   const mySection = u.section ?? data.sections.find((x) => x.enum_code === profile?.section)?.id;
   const forSection = (crit: any[]) =>
@@ -168,14 +167,14 @@ export function answerOrientation(
     const bac = specs.filter((s) => s.target === "BAC");
     const value = (c: any, v: unknown) => (type === "seats" ? (c.seats ?? t.noSeats) : v);
     if (type === "seats") lines.push(t.seatsTitle);
-    if (prepa.length && type === "threshold") lines.push(t.thresholdPrepa(year));
+    if (prepa.length && type === "threshold") lines.push(t.thresholdPrepa);
     for (const s of prepa) {
       const crit = forTrack(latest(s.admission_criteria ?? [])).sort((a, b) => a.track.localeCompare(b.track));
       lines.push(`• ${label(s, lang)} : ${crit.map((c) => `${c.track} ${value(c, c.max_rank)}`).join(" · ") || t.noSeats}`);
     }
     if (bac.length && type === "threshold") {
       if (prepa.length) lines.push("");
-      lines.push(t.thresholdBac(year));
+      lines.push(t.thresholdBac);
     }
     for (const s of bac) {
       const crit = forSection(latest(s.admission_criteria ?? []));

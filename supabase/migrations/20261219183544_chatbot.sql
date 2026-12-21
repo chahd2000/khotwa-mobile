@@ -3,7 +3,7 @@
 --
 -- Les réponses sont fabriquées par la fonction serveur khotwa-chat
 -- (supabase/functions/khotwa-chat/index.ts) à partir des tables de
--- contenu : aucune IA payante, chaque réponse vient de notre base.
+-- contenu : chaque réponse vient de notre base.
 -- =====================================================================
 create table if not exists public.chat_messages (
   id          bigint generated always as identity primary key,

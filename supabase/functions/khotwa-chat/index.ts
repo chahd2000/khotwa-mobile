@@ -235,13 +235,6 @@ async function answerTips(
   };
 }
 
-/** Les derniers messages de l'étudiant et du chatbot (pour que l'IA suive la conversation). */
-async function history(db: SupabaseClient): Promise<{ role: string; text: string }[]> {
-  const { data } = await db.from("chat_messages").select("role, text")
-    .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(6);
-  return (data ?? []).reverse();
-}
-
 // ---------------------------------------------------------------------
 // Point d'entrée
 // ---------------------------------------------------------------------

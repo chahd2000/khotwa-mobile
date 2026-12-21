@@ -64,7 +64,7 @@ L'interface est en **français** et en **arabe tunisien** (de droite à gauche).
 | **Conseils** | Des conseils **propres à chaque niveau** (Bac, prépa, licence) : vraies vidéos YouTube, témoignages réels avec leur source, petits tests d'auto-évaluation, outils interactifs (minuteur Pomodoro, respiration guidée, calculateur de budget), numéros d'aide officiels, liens officiels. Statut lu ou non lu. |
 | **Documents** | CIN, passeport, CTI, bourse, foyer, carnet blanc : pièces à cocher, progression, où aller, coût, lien officiel. |
 | **Ressources** | Sites officiels et guides PDF (orientation, concours d'ingénieurs). |
-| **Assistant** | Chatbot en français et en tunisien : papiers, dernier score ou rang d'une école, chances de l'étudiant, liste des spécialités d'une école, actualités, sites, résultat RIASEC, et conseils de vie étudiante (réviser, stress, sommeil, budget, CV…) tirés des conseils du niveau de l'étudiant, avec leurs vidéos. Il répond aussi à « salut », « merci » et « tu fais quoi ? ». Il tolère les fautes de frappe et se souvient de la question précédente. Il explique aussi les domaines d'études (description, métiers, spécialités) et les matières et coefficients de chaque section du Bac. Il a aussi sa propre base de connaissances (plus de 60 questions-réponses en français et en tunisien : diplômes, Bac, orientation, prépa et concours, licence, matières, métiers, choisir sa voie) et, quand rien ne correspond exactement, il propose les questions les plus proches en boutons. Tout vient des données de Khotwa : aucune IA ni service extérieur. |
+| **Assistant** | Chatbot en français et en tunisien : papiers, dernier score ou rang d'une école, chances de l'étudiant, liste des spécialités d'une école, actualités, sites, résultat RIASEC, et conseils de vie étudiante (réviser, stress, sommeil, budget, CV…) tirés des conseils du niveau de l'étudiant, avec leurs vidéos. Il répond aussi à « salut », « merci » et « tu fais quoi ? ». Il tolère les fautes de frappe et se souvient de la question précédente. Il explique aussi les domaines d'études (description, métiers, spécialités) et les matières et coefficients de chaque section du Bac. Il a aussi sa propre base de connaissances (plus de 60 questions-réponses en français et en tunisien : diplômes, Bac, orientation, prépa et concours, licence, matières, métiers, choisir sa voie) et, quand rien ne correspond exactement, il propose les questions les plus proches en boutons. Toutes les réponses viennent des données de Khotwa. |
 | **Points et badges** | Points pour les actions utiles (lire un conseil, faire le test, compléter un dossier…), 5 badges de Débutant à Champion Khotwa. |
 | **Hors connexion** | Le contenu est gardé sur le téléphone ; les rappels marchent sans Internet. |
 
@@ -139,11 +139,11 @@ khotwa-mobile/
 
 ## Essayer l'application (APK)
 
-Pas besoin de rien installer : depuis un téléphone Android, connecté au compte GitHub qui a accès au dépôt, télécharger
+Depuis un téléphone Android, télécharger
 
-**https://github.com/chahd2000/khotwa-mobile/releases/latest/download/Khotwa.apk**
+**https://github.com/chahd2000/khotwa-mobile/releases/download/v1.0/Khotwa.apk**
 
-puis l'ouvrir. La première fois, Android demande d'autoriser l'installation depuis cette source. Cet APK est reconstruit automatiquement à chaque envoi sur `main`, et il est déjà branché sur notre backend.
+puis l'ouvrir. La première fois, Android demande d'autoriser l'installation depuis cette source. Cet APK est déjà relié à notre backend Supabase.
 
 ## Installer et exécuter le frontend
 
@@ -254,7 +254,7 @@ Les tests couvrent notamment :
 
 Le backend a été testé en l'installant sur une base vide : les migrations et le contenu s'appliquent sans erreur et peuvent être relancés, et les règles RLS empêchent un visiteur de modifier le contenu et un étudiant de lire les données d'un autre. La compréhension du chatbot se teste sans serveur avec [`tool/chat_nlp_check.mts`](tool/chat_nlp_check.mts).
 
-**Intégration continue** ([`.github/workflows/flutter.yml`](.github/workflows/flutter.yml)) : à chaque envoi, GitHub lance l'analyse et les tests ; sur `main`, il prépare Android avec le même script que sur un PC, fabrique l'APK et le publie dans la release `apk-latest`.
+**Intégration continue** ([`.github/workflows/flutter.yml`](.github/workflows/flutter.yml)) : à chaque envoi, GitHub lance l'analyse et les tests ; sur `main`, il prépare Android avec le même script que sur un PC, fabrique l'APK et le publie dans la release `v1.0`.
 
 ## Sécurité
 

@@ -13,7 +13,6 @@
   <img alt="Android" src="https://img.shields.io/badge/plateforme-Android-3DDC84?logo=android">
   <img alt="Langues" src="https://img.shields.io/badge/langues-FR%20·%20arabe%20tunisien-1D3557">
   <img alt="Supabase" src="https://img.shields.io/badge/back--end-Supabase-3ECF8E?logo=supabase">
-  <a href="../../actions/workflows/flutter.yml"><img alt="CI" src="../../actions/workflows/flutter.yml/badge.svg"></a>
 </p>
 
 > Projet du module **Développement Mobile** · SUP'COM · encadré par **Dr. Maroua Nouioua** · année 2026/2027

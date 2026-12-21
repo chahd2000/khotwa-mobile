@@ -14,6 +14,7 @@ import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { Alias, findSpecialties, similar, STOPWORDS, tokenize, understand, Understanding } from "./nlp.ts";
 import { Answer, answerOrientation, Context, Lang, OrientationData, tr } from "./orientation.ts";
 import { Texts, TXT } from "./texts.ts";
+import { aiEnabled, answerFromData, askAI, KnowledgeData } from "./knowledge.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -36,6 +37,11 @@ function chooseIntent(u: Understanding, foundSpecs: string[], prev: Context | nu
   score.orientation = (score.orientation ?? 0) + (foundSpecs.length ? 2 : 0) + (u.qtype ? 1 : 0);
   // « et en PC ? » juste après une question d'orientation.
   if ((u.track || u.section) && prev?.intent === "orientation") score.orientation += 1;
+
+  // « C'est quoi… », « quels métiers… » sans demande de chiffre (rang, chances…) : question de connaissance.
+  // (Sauf « meilleur score ENIT » : un mot d'orientation + une école → réponse chiffrée.)
+  const orientationWithSchool = (u.intentHits.orientation ?? 0) > 0 && foundSpecs.length > 0;
+  if ((score.explain ?? 0) > 0 && !u.qtype && !u.doc && !orientationWithSchool) return "knowledge";
 
   let best = "help";
   let bestScore = 0;
@@ -78,11 +84,27 @@ async function answerDocuments(db: SupabaseClient, docId: number | undefined, la
   return { text: lines.join("\n"), links, chips, context: { intent: "documents", doc: doc.id } };
 }
 
+/** Domaines, sections, matières et questions fréquentes (pour les questions de connaissance). */
+async function loadKnowledge(db: SupabaseClient): Promise<KnowledgeData> {
+  const [domains, sections, subjects, faq] = await Promise.all([
+    db.from("domains").select("id, code, target, name, description, careers"),
+    db.from("bac_sections").select("id, name, coefficients, subjects"),
+    db.from("subjects").select("code, label"),
+    db.from("help_entries").select("question, answer"),
+  ]);
+  return {
+    domains: domains.data ?? [],
+    sections: sections.data ?? [],
+    subjects: Object.fromEntries((subjects.data ?? []).map((x) => [x.code, x.label])),
+    faq: faq.data ?? [],
+  };
+}
+
 /** Toutes les données d'orientation dont on a besoin, lues en une fois. */
 async function loadOrientation(db: SupabaseClient): Promise<OrientationData & { aliases: Alias[] }> {
   const [specs, sections, regions, aliases] = await Promise.all([
     db.from("specialties").select(
-      "id, target, name, geo_bonus, institution_id, institutions(name, city, region_group), " +
+      "id, target, name, geo_bonus, domain_codes, institution_id, institutions(name, city, region_group), " +
         "admission_criteria(year, section, track, min_score, max_rank, seats, formula, extra_coefficients)",
     ),
     db.from("bac_sections").select("id, enum_code, name, coefficients"),
@@ -213,6 +235,13 @@ async function answerTips(
   };
 }
 
+/** Les derniers messages de l'étudiant et du chatbot (pour que l'IA suive la conversation). */
+async function history(db: SupabaseClient): Promise<{ role: string; text: string }[]> {
+  const { data } = await db.from("chat_messages").select("role, text")
+    .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(6);
+  return (data ?? []).reverse();
+}
+
 // ---------------------------------------------------------------------
 // Point d'entrée
 // ---------------------------------------------------------------------
@@ -298,10 +327,30 @@ Deno.serve(async (req) => {
     case "greeting":
       answer = { text: t.hello, links: [], context: { intent } };
       break;
-    default:
-      // Dernière chance avant « pas compris » : un conseil de l'app qui parle de ces mots ?
-      answer = (await answerTips(db, u, lang, t, row?.status ?? "", true)) ??
-        { text: t.help, links: [], context: prev ?? {} };
+    default: {
+      // Question de connaissance, ou question que les règles ne reconnaissent pas :
+      // 1) nos données (domaines, sections, FAQ)  2) un conseil de l'app  3) l'IA si elle est branchée  4) le menu.
+      const status = row?.status ?? "";
+      const knowledge = await loadKnowledge(db);
+      const fromData = answerFromData(u, lang, t, status, knowledge, data.specs);
+      // Un conseil de l'app seulement si la question parle de conseils (réviser, stress…) ou n'a pas été reconnue.
+      const askTips = intent !== "knowledge" || (u.intentHits.tips ?? 0) > 0;
+      const tip = fromData || !askTips ? null : await answerTips(db, u, lang, t, status, true);
+      const own = fromData ?? tip;
+      // L'IA répond aux questions de connaissance (même si nos données ont un bout de réponse) et à tout ce qu'on ne sait pas.
+      const useAI = aiEnabled() && (intent === "knowledge" || !own);
+      const ai = useAI ? await askAI(message, lang, status, knowledge, await history(db), own?.text ?? null) : null;
+      if (ai) {
+        answer = {
+          text: `${ai}\n\n${t.aiNote}`,
+          links: own?.links ?? [],
+          chips: own?.chips,
+          context: { ...(own?.context ?? {}), intent: "knowledge" },
+        };
+      } else {
+        answer = own ?? { text: t.help, links: [], context: prev ?? {} };
+      }
+    }
   }
   const chips = answer.chips?.length ? [...answer.chips, ...t.chips.slice(1, 3)] : t.chips;
 

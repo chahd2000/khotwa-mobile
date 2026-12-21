@@ -105,6 +105,13 @@ const INTENT_WORDS: Record<string, string[]> = {
     "economiser", "depenses", "manger", "cv", "stage", "lmd", "credits", "kholle", "kholles", "sante mentale", "deprime",
     "نقرا", "قرايه", "نراجع", "مراجعه", "نصيحه", "نصايح", "نصائح", "توتر", "ستراس", "خايف", "نوم", "نرقد", "تعب", "تعبان",
     "فلوس", "مصروف", "ميزانيه", "تركيز", "نركز", "سيفي", "ستاج"],
+  // Questions de connaissance : « c'est quoi… », « différence entre… », « quels métiers… », « quelles matières… ».
+  explain: ["c est quoi", "c quoi", "qu est ce", "explique", "expliquer", "explication", "definition", "difference",
+    "differences", "comparer", "comparaison", "debouches", "debouche", "metier", "metiers", "travail", "travailler",
+    "salaire", "matiere", "matieres", "programme", "contenu", "duree", "combien d annees", "combien de temps", "choisir",
+    "conseilles", "meilleur", "meilleure", "pourquoi", "avantages", "inconvenients", "niveau", "diplome", "diplomes",
+    "شنوه هو", "شنوه هي", "شنيه", "فرق", "خدمه", "نخدم", "يخدم", "مواد", "ماده", "نختار", "اشنوه نقراو", "علاش",
+    "شهاده", "قداش من عام"],
 };
 
 /** Mots qui demandent la LISTE des spécialités d'une école (« les spécialités de l'ENIT »). */

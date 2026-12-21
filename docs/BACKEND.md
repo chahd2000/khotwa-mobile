@@ -190,7 +190,7 @@ La connexion, elle, ne demande **pas** de code : e-mail et mot de passe suffisen
 
 ## 7. Déployer les fonctions serveur
 
-Les deux fonctions sont dans [`supabase/functions/`](../supabase/functions). Supabase leur donne automatiquement l'adresse du projet et la clé publique : il n'y a **aucun secret à configurer**. Elles s'exécutent avec le jeton de l'étudiant connecté, donc les règles RLS s'appliquent aussi à elles.
+Les deux fonctions sont dans [`supabase/functions/`](../supabase/functions). Supabase leur donne automatiquement l'adresse du projet et la clé publique : il n'y a **aucun secret obligatoire** (un seul secret facultatif, pour l'IA du chatbot : voir plus bas). Elles s'exécutent avec le jeton de l'étudiant connecté, donc les règles RLS s'appliquent aussi à elles.
 
 ```bash
 npx supabase login                           # si ce n'est pas déjà fait
@@ -207,6 +207,24 @@ Contrôle : Supabase → **Edge Functions** affiche `riasec-score` et `khotwa-ch
 |---|---|---|
 | `riasec-score` | `{ "answers": [ { "question_id": 1, "score": 4 }, … ] } (score de 1 à 5)` | `{ code, scores, recommended_domains, recommended_specialties }` |
 | `khotwa-chat` | `{ "message": "dernier rang EPT", "lang": "fr" }` | `{ reply_text, links, suggested_chips }` |
+
+### Option : brancher l'IA du chatbot (gratuit)
+
+Sans rien faire, le chatbot répond avec nos données : chiffres d'orientation, papiers, actualités, conseils, domaines d'études (description, métiers, spécialités), matières et coefficients des sections du Bac, questions fréquentes.
+
+Pour qu'il réponde aussi à **toutes les autres questions d'études** (une matière, « différence entre MP et PC », « que faire après une licence de maths ? »…), on peut brancher Google Gemini (offre gratuite) :
+
+1. Sur **aistudio.google.com**, se connecter avec le Gmail d'équipe → **Get API key** → **Create API key**. Copier la clé.
+2. Supabase → projet → **Edge Functions → Secrets** (ou *Project Settings → Edge Functions*) → **Add new secret** :
+   nom `GEMINI_API_KEY`, valeur = la clé. Enregistrer. *(Ne jamais mettre cette clé dans l'app, sur GitHub ou dans un message.)*
+3. C'est tout : la fonction `khotwa-chat` la lit au prochain message. Facultatif : un secret `GEMINI_MODEL` pour changer de modèle (par défaut `gemini-2.5-flash`, puis `gemini-2.5-flash-lite` si le quota gratuit est atteint).
+
+Comment ça marche ([`knowledge.ts`](../supabase/functions/khotwa-chat/knowledge.ts)) :
+- les questions chiffrées (rang, score, chances, places, papiers, actualités) restent **toujours** calculées avec nos tables, jamais par l'IA ;
+- l'IA reçoit la question, le niveau de l'étudiant (Bac, prépa ou licence), les derniers messages et nos données utiles ; elle a pour consigne de ne jamais inventer de chiffre et de renvoyer vers les sites officiels ;
+- ses réponses portent la mention « 🤖 Réponse de l'assistant IA » ; si Google ne répond pas, le chatbot donne sa réponse habituelle.
+
+Vie privée : aucune donnée personnelle (nom, e-mail, notes) n'est envoyée, seulement le texte des questions. Avec l'offre gratuite, Google peut utiliser ces textes pour améliorer ses produits : le dire aux utilisateurs, ou passer à l'offre payante pour l'éviter.
 
 ## 8. Brancher l'application
 

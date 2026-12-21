@@ -8,7 +8,12 @@
 export const TXT = {
   fr: {
     hello: "Salut ! Je suis l'assistant de Khotwa. Pose-moi une question sur tes papiers, ton orientation, les actualités ou les sites officiels.",
-    help: "Je n'ai pas bien compris 🤔 Je suis un assistant simple : je réponds à partir des informations de Khotwa. Je peux t'aider sur :\n• l'orientation : « dernier rang EPT », « mes chances en médecine », « les spécialités de l'ENIT », « où se trouve SUP'COM »\n• les papiers : « papiers passeport », « papiers bourse »\n• les actualités : « dernières actualités »\n• les conseils : « comment réviser », « gérer le stress », « mon budget », « faire mon CV »\n• ton profil : « mon profil RIASEC », « sites officiels »",
+    sectionTitle: (sec: string) => `Section ${sec} : les matières du Bac`,
+    coefTitle: "Coefficients dans le calcul de ton score (FG) :",
+    careersTitle: "Métiers :",
+    specsTitle: (n: number) => `Dans Khotwa, ${n} spécialité(s) de ce domaine :`,
+    aiNote: "🤖 Réponse de l'assistant IA : vérifie toujours les chiffres et les dates sur les sites officiels.",
+    help: "Je n'ai pas encore la réponse à ça dans Khotwa 🙂 Voici ce que je peux faire pour toi :\n• comprendre une filière : « c'est quoi le génie civil », « matières section maths », « métiers de l'informatique »\n• l'orientation : « dernier rang EPT », « mes chances en médecine », « les spécialités de l'ENIT », « où se trouve SUP'COM »\n• les papiers : « papiers passeport », « papiers bourse »\n• les actualités : « dernières actualités »\n• les conseils : « comment réviser », « gérer le stress », « mon budget », « faire mon CV »\n• ton profil : « mon profil RIASEC », « sites officiels »",
     about: "Je suis l'assistant de Khotwa 🤖. Je ne suis pas une intelligence artificielle qui sait tout : je cherche les réponses dans les vraies données de l'app (scores, rangs, papiers, actualités, conseils). Essaie par exemple :\n• « mes chances à SUP'COM »\n• « les spécialités de l'ENIT »\n• « papiers CIN »\n• « comment réviser »",
     thanks: "Avec plaisir ! 😊 Si tu as une autre question, je suis là.",
     listTitle: (inst: string, n: number) => `Spécialités de ${inst} dans Khotwa (${n}) :`,
@@ -58,7 +63,12 @@ export const TXT = {
   },
   ar: {
     hello: "عسلامة! أنا المساعد متاع خطوة. اسألني على أوراقك، التوجيه، الأخبار ولا المواقع الرسمية.",
-    help: "ما فهمتكش مليح 🤔 أنا مساعد بسيط: نجاوب من المعلومات اللي في خطوة. نجم نعاونك في:\n• التوجيه: «آخر ترتيب EPT»، «حظوظي في الطب»، «اختصاصات ENIT»، «وين SUP'COM»\n• الأوراق: «أوراق جواز السفر»، «أوراق المنحة»\n• الأخبار: «آخر الأخبار»\n• النصائح: «كيفاش نراجع»، «التوتر»، «الميزانية»، «السيفي»\n• البروفيل: «الكود RIASEC متاعي»، «المواقع الرسمية»",
+    sectionTitle: (sec: string) => `شعبة ${sec}: المواد متاع الباك`,
+    coefTitle: "الضوارب في حساب السكور (FG) متاعك:",
+    careersTitle: "الخدمات:",
+    specsTitle: (n: number) => `في خطوة، ${n} اختصاص(ات) في الميدان هذا:`,
+    aiNote: "🤖 جواب المساعد بالذكاء الاصطناعي: ديما ثبّت الأرقام والتواريخ في المواقع الرسمية.",
+    help: "مازال ما عنديش الجواب على هذا في خطوة 🙂 هاذا شنوّة نجم نعمللك:\n• تفهم شعبة: «شنوّة هو الهندسة المدنية»، «مواد شعبة رياضيات»، «خدمة الإعلامية»\n• التوجيه: «آخر ترتيب EPT»، «حظوظي في الطب»، «اختصاصات ENIT»، «وين SUP'COM»\n• الأوراق: «أوراق جواز السفر»، «أوراق المنحة»\n• الأخبار: «آخر الأخبار»\n• النصائح: «كيفاش نراجع»، «التوتر»، «الميزانية»، «السيفي»\n• البروفيل: «الكود RIASEC متاعي»، «المواقع الرسمية»",
     about: "أنا المساعد متاع خطوة 🤖. موش ذكاء اصطناعي يعرف كل شي: نلوّج على الجواب في المعلومات الحقيقية متاع التطبيقة (سكورات، ترتيب، أوراق، أخبار، نصائح). جرّب مثلا:\n• «حظوظي في SUP'COM»\n• «اختصاصات ENIT»\n• «أوراق بطاقة التعريف»\n• «كيفاش نراجع»",
     thanks: "بكل فرحة! 😊 إذا عندك سؤال آخر، أنا هوني.",
     listTitle: (inst: string, n: number) => `اختصاصات ${inst} في خطوة (${n}):`,
